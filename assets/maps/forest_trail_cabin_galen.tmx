@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="38" height="32" tilewidth="24" tileheight="24" infinite="0" nextlayerid="22" nextobjectid="37">
+ <properties>
+  <property name="bgm" value="bgm_house"/>
+  <property name="step_sound" value="wood"/>
+ </properties>
+ <tileset firstgid="1" name="forest_trail_cabin_galen" tilewidth="24" tileheight="24" tilecount="672" columns="32">
+  <image source="tilesets/forest_trail_cabin_galen.png" width="768" height="504"/>
+ </tileset>
+ <tileset firstgid="673" source="tilesets/fsm_flame06.tsx"/>
+ <tileset firstgid="1441" source="tilesets/fsm_dungeon01_a2.tsx"/>
+ <tileset firstgid="2209" source="tilesets/fsm_forest01_e.tsx"/>
+ <layer id="2" name="under0_none" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20PBxQAAAAA/BoTAAAB
+  </data>
+ </layer>
+ <layer id="1" name="under1_ground" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztlNlOFEEUhk/3hQuzCMyIgLyAt64k6rWiAjNubPoWrrwCzAAzahQG7vVCn8FdBAdBUSOg3nqtD+BXqS67GOwEp1tNTFfy5T/nr07XmT/V44iIExMTE1MnIzAKBUuLAf7vajHEXCuQoDgBXZ5+9PxR6kvoMroIJ0XvGz2GHocu1Yv25/D3iv+eeud6CUmK/WiLK9IIs55fwL+MvkOX4JTo54y24jXwfAKSrvbn8fZ5+7Mh80pRpHjvLmhy/byK+FfQ9+gH6Bb9XDf1Aeo2tN320Vf0VViIIK80RZr3tkIzZCALY/hX2b8G12EY3kIP/kH0EHTaPvRCDvIR5LWDohHamKUddkMHjONNQAnKcEPloM5Gc5CH03AGlsXfNxo2rzloommG19SLsASPRffGD9Kz6ltwN/ph85pX98L6nXfRN2iJswqwlXoKHmwRuQ8r7HdY+Z1T3wTPTcLhCPN6CFXrd95z9H0pc04RtlFXYIGZqrDK/pqV73l193luCo5EmNcjWX8vfirnjMB26ga4jd9HPwhDYFYffg99BY5GmFfQPdrj5TWmvgG4g9/v+nmZ1U/diz8NM+7fy2uSfsDS2rwG8HP0eVdrhv6r8+fyuskZt9S9oa84vk7DjJXXIPUQXPA0Czud8Hk9gafwDJ77x23Mr0bNWoU1uOho/QQtEeSVhBSk4YV13reEyPdE8P9WUF6f8b5IuLzGYQJKlpqVYeBsUja9TF5mlUPM9SvqXSYvs6KcKcxctSue69/OFRPzP/AD5625fQ==
+  </data>
+ </layer>
+ <layer id="3" name="under2_fireplace" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztzrsNgDAUQ1FLqZIdwhZ8lkjC/ruAcEeLKPKae6Rb2xIAAIiyJmlzuztS9JtX85fuhjsn/rqydOd5e1/VIi0l+gUAAAD+egCJLgSJ
+  </data>
+ </layer>
+ <layer id="4" name="under3_table" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztziEBAEAIBLDzhHz6p6AB4g1mS7AEAIDNq6TregEAwK8BO8YA1g==
+  </data>
+ </layer>
+ <layer id="5" name="under4_none" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20PBxQAAAAA/BoTAAAB
+  </data>
+ </layer>
+ <layer id="6" name="under5_none" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20PBxQAAAAA/BoTAAAB
+  </data>
+ </layer>
+ <layer id="7" name="over6_objects" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJzt0lEKgCAQBNDNc9adSk9lR6jLtEEfCy0iQrti82AQxI9hkAgAAAAARjAHoiV4t3jLnN27hOLgnN4lFNZ71f4b671qd7DeK3FWzsaJhVO+k/vee8cPek0Nkbvl566HXnLf1FEvLX/pBTCCC4TzF/w=
+  </data>
+ </layer>
+ <layer id="8" name="over7_none" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20PBxQAAAAA/BoTAAAB
+  </data>
+ </layer>
+ <layer id="9" name="over8_none" width="38" height="32">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20PBxQAAAAA/BoTAAAB
+  </data>
+ </layer>
+ <objectgroup color="#0055ff" id="11" name="sound">
+  <object id="1" name="carpet" x="336" y="336" width="192" height="144"/>
+  <object id="3" name="sand" x="558" y="444" width="186" height="156"/>
+  <object id="30" name="carpet" x="588" y="336">
+   <polygon points="0,0 6,24 -12,72 -12,84 12,84 18,78 30,96 42,96 54,78 60,84 84,84 84,72 66,24 72,0 60,0 36,6 12,0"/>
+  </object>
+ </objectgroup>
+ <objectgroup color="#aa0000" id="12" name="collision">
+  <object id="5" x="192" y="0" width="720" height="288"/>
+  <object id="6" x="0" y="0" width="192" height="768"/>
+  <object id="7" x="720" y="288" width="192" height="480"/>
+  <object id="8" x="192" y="552" width="432" height="216"/>
+  <object id="9" x="672" y="432" width="48" height="96"/>
+  <object id="10" x="624" y="624" width="48" height="144"/>
+  <object id="11" x="288" y="312" width="48" height="72"/>
+  <object id="12" x="288" y="504" width="48" height="48"/>
+  <object id="13" x="528" y="408" width="48" height="144"/>
+  <object id="14" x="192" y="312" width="48" height="72"/>
+  <object id="16" x="192" y="288" width="240" height="24"/>
+  <object id="17" x="480" y="288" width="96" height="24"/>
+  <object id="18" x="576" y="288" width="48" height="48"/>
+  <object id="19" x="624" y="288" width="96" height="36"/>
+  <object id="20" x="384" y="372" width="96" height="60"/>
+  <object id="22" x="192" y="485" width="48" height="67"/>
+  <object id="27" x="672" y="552" width="48" height="216"/>
+  <object id="28" x="378" y="504" width="6" height="48"/>
+  <object id="31" x="396" y="432" width="72" height="36"/>
+  <object id="32" x="396" y="342" width="72" height="30"/>
+  <object id="33" x="240" y="490" width="48" height="62"/>
+ </objectgroup>
+ <objectgroup color="#5500ff" id="13" name="rest">
+  <object id="34" name="note_bed01" x="192" y="312" width="48" height="72"/>
+  <object id="35" name="note_bookcase" x="240" y="264" width="48" height="48"/>
+  <object id="36" name="note_shelves" x="336" y="264" width="96" height="48"/>
+ </objectgroup>
+ <objectgroup color="#55ff7f" id="14" name="npc"/>
+ <objectgroup color="#55aaff" id="15" name="spawn">
+  <object id="23" name="forest_trail_west" x="624" y="576" width="48" height="24"/>
+  <object id="24" name="forest_trail_cabin_galen_b1" x="336" y="504" width="42" height="24"/>
+ </objectgroup>
+ <objectgroup color="#ffff7f" id="16" name="portal">
+  <object id="25" name="forest_trail_west" x="624" y="600" width="48" height="24"/>
+  <object id="26" name="forest_trail_cabin_galen_b1" x="336" y="534" width="42" height="18"/>
+ </objectgroup>
+ <objectgroup color="#ffff00" id="18" name="quest"/>
+ <objectgroup color="#ff55ff" id="19" name="event"/>
+ <objectgroup color="#aaff00" id="20" name="scheduled"/>
+ <objectgroup color="#000000" id="21" name="direction_north">
+  <object id="29" x="348" y="504" width="24" height="48"/>
+ </objectgroup>
+</map>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="34" height="26" tilewidth="24" tileheight="24" infinite="0" nextlayerid="23" nextobjectid="28">
+ <properties>
+  <property name="bgm" value="bgm_cellar"/>
+  <property name="lightmap_player" value="light_player"/>
+  <property name="step_sound" value="wood"/>
+ </properties>
+ <tileset firstgid="1" name="forest_trail_cabin_galen_b1" tilewidth="24" tileheight="24" tilecount="308" columns="22">
+  <image source="tilesets/forest_trail_cabin_galen_b1.png" width="528" height="336"/>
+ </tileset>
+ <tileset firstgid="309" source="tilesets/fsm_flame05.tsx"/>
+ <tileset firstgid="357" source="tilesets/fsm_dungeon01_a2.tsx"/>
+ <tileset firstgid="1125" source="tilesets/fsm_forest01_e.tsx"/>
+ <layer id="2" name="under0_none" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20ON6AAAAB4NA3QAAE=
+  </data>
+ </layer>
+ <layer id="1" name="under1_ground" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJzt0rtOAkEUxvGZbG8iligBrOElFJXLYiOPgK2W3vBSSAsPIdf3gB7ES+cNeQ7+ZrPZCQnJZnNIiJnil2/ObnPmy2illLYs69+JYxs7ETIhuMc+ntAKkSN8GHNFcI895R3aIXKMT2M+Ee5Dc+iEyGd8GbN0Hz/ohsgJvo1Zuo8qh1MdZMZRKosp/zbwgteF7K2gj0cOdR2kyw5b5C//ZrhX3mxmfwV9tP7eHTa1d983vKO2JM/Y89yR72PAYYiY9u57y7c7FaTZwwMa7NB05PvI4QKXuMI1boxc7MF/R9J9HOAQR8ijgCJKcFHGsdGD/44k+0gihXSE3BXcw7Ks9TIH/gJVdQ==
+  </data>
+ </layer>
+ <layer id="3" name="under2_ladder" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJztzjEOABAQRNHZyolouDY34Ty2U+qQ+K/bZJP5EoDf1SC1cH43mpRs3d0bxoWO7A3F9n8AAACvmXwSBBk=
+  </data>
+ </layer>
+ <layer id="4" name="under3_bags" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJztkMsJgEAUA3PYLcJvFwp+u1Dw238TirnYwr5VMjDnDAGEEEKE5HLA7awrgMIDJU1oSjOa+/AdAzdH2tCWdrQ36Di4edKFrnSju0HHV5n41RzBXxUbasOO94dY/hBC/J8HUgUJIQ==
+  </data>
+ </layer>
+ <layer id="5" name="under4_none" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20ON6AAAAB4NA3QAAE=
+  </data>
+ </layer>
+ <layer id="6" name="under5_none" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20ON6AAAAB4NA3QAAE=
+  </data>
+ </layer>
+ <layer id="7" name="over6_objects" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2AUjIJRMApGwVAFpqwMDGas1Dd3NtDMOUA8F4jnIbFhNL3AbqBde4B4LxDvw2MvrcKBWEDPMBkFo2AUjAJkAADkgAmf
+  </data>
+ </layer>
+ <layer id="8" name="over7_none" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20ON6AAAAB4NA3QAAE=
+  </data>
+ </layer>
+ <layer id="9" name="over8_none" width="34" height="26">
+  <data encoding="base64" compression="zlib">
+   eJztwQENAAAAwqD3T20ON6AAAAB4NA3QAAE=
+  </data>
+ </layer>
+ <objectgroup color="#0055ff" id="11" name="sound"/>
+ <objectgroup color="#aa0000" id="12" name="collision">
+  <object id="4" x="0" y="0" width="240" height="624"/>
+  <object id="5" x="576" y="0" width="240" height="624"/>
+  <object id="6" x="240" y="432" width="336" height="192"/>
+  <object id="7" x="240" y="0" width="144" height="330"/>
+  <object id="11" x="528" y="360" width="48" height="72"/>
+  <object id="12" x="480" y="408" width="48" height="24"/>
+  <object id="16" x="432" y="0" width="48" height="288"/>
+  <object id="18" x="528" y="0" width="48" height="288"/>
+  <object id="21" x="240" y="408" width="192" height="24"/>
+  <object id="24" x="336" y="384" width="96" height="24"/>
+  <object id="25" x="384" y="0" width="48" height="336"/>
+ </objectgroup>
+ <objectgroup color="#5500ff" id="13" name="rest">
+  <object id="26" name="chest_galen" type="plank" x="240" y="312" width="48" height="48"/>
+  <object id="27" name="sparkle_galen" type="none" x="384" y="288" width="48" height="48"/>
+ </objectgroup>
+ <objectgroup color="#55ff7f" id="14" name="npc"/>
+ <objectgroup color="#55aaff" id="15" name="spawn">
+  <object id="13" name="forest_trail_cabin_galen" x="480" y="210" width="48" height="24">
+   <properties>
+    <property name="direction" value="north"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup color="#ffff7f" id="16" name="portal">
+  <object id="14" name="forest_trail_cabin_galen" x="480" y="186" width="48" height="24"/>
+ </objectgroup>
+ <objectgroup color="#ffff00" id="18" name="quest"/>
+ <objectgroup color="#ff55ff" id="19" name="event"/>
+ <objectgroup color="#aaff00" id="20" name="scheduled"/>
+ <objectgroup color="#ffffff" id="21" name="lights">
+  <object id="15" x="402" y="210" width="12" height="12"/>
+ </objectgroup>
+ <objectgroup color="#000000" id="22" name="direction_north">
+  <object id="20" x="480" y="186" width="48" height="102"/>
+ </objectgroup>
+</map>

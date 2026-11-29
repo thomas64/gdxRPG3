@@ -282,7 +282,7 @@
     <property name="direction" value="south"/>
    </properties>
   </object>
-  <object id="267" name="man12" type="inv" x="1032" y="1896">
+  <object id="267" name="man12" type="inv" x="1032" y="1896" width="6" height="6">
    <properties>
     <property name="conversation" value="garrin_shouts_nooo"/>
    </properties>

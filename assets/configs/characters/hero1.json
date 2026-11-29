@@ -210,12 +210,10 @@
       "stagger"
     ],
     "inventory": {
-      "weapon"   : "fine_axe",
-      "shield"   : "fine_medium_shield",
-      "chest"    : "fine_medium_chest",
-      "pants"    : "fine_medium_pants",
-      "boots"    : "fine_medium_boots",
-      "accessory": "gold_pouch_65"
+      "weapon": "basic_axe",
+      "chest" : "fine_medium_chest",
+      "pants" : "fine_medium_pants",
+      "boots" : "fine_medium_boots"
     }
   },
   "jaspar"  : {

@@ -130,7 +130,7 @@
  <objectgroup color="#ffff7f" id="16" name="portal">
   <object id="1" name="lastdenn_inn" x="96" y="240" width="48" height="12"/>
  </objectgroup>
- <objectgroup color="#ff00ff" id="18" name="quest"/>
+ <objectgroup color="#ffff00" id="18" name="quest"/>
  <objectgroup color="#ff55ff" id="19" name="event"/>
  <objectgroup color="#aaff00" id="20" name="scheduled"/>
 </map>

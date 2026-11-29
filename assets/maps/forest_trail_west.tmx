@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="96" height="66" tilewidth="24" tileheight="24" infinite="0" nextlayerid="25" nextobjectid="129">
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="96" height="66" tilewidth="24" tileheight="24" infinite="0" nextlayerid="25" nextobjectid="134">
  <properties>
-  <property name="bgm" value="bgm_cave"/>
   <property name="ambient_light" value="dusk"/>
+  <property name="bgm" value="bgm_cave"/>
   <property name="rain" value="sunny"/>
  </properties>
  <tileset firstgid="1" name="forest_trail" tilewidth="24" tileheight="24" tilecount="2806" columns="61">
@@ -13,6 +13,7 @@
  <tileset firstgid="4855" source="tilesets/fsm_forest01_a2.tsx"/>
  <tileset firstgid="5623" source="tilesets/fsm_forest01_e.tsx"/>
  <tileset firstgid="6647" source="tilesets/fsm_flame07.tsx"/>
+ <tileset firstgid="7223" source="tilesets/fsm_town01_b.tsx"/>
  <layer id="2" name="under0_none" width="96" height="66">
   <data encoding="base64" compression="zlib">
    eJztwTEBAAAAwqD1T20Hb6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgN2MAAAE=
@@ -33,9 +34,9 @@
    eJzt10ENAEAIA0EkoPmkoBQZTY4ZBU1/WwUAAAAAAFz0Or3gtvE/AADAl/R2lt4GAAAAAAAAAAAAAAAAAMhZSbgCiQ==
   </data>
  </layer>
- <layer id="5" name="under4_none" width="96" height="66">
+ <layer id="5" name="under4_object" width="96" height="66">
   <data encoding="base64" compression="zlib">
-   eJztwTEBAAAAwqD1T20Hb6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgN2MAAAE=
+   eJzt0EERwCAMAME4QXNxAk5aJ0UBscArnemugpuLAAAAAAAA4NTVInqrrvivke+n/2XufP/4X+bN98t/AAAAAAAAAAAAAAAAAAAAAOBjNjKlBwU=
   </data>
  </layer>
  <layer id="6" name="under5_none" width="96" height="66">
@@ -63,9 +64,7 @@
   <object id="87" name="h" x="1656" y="1092" height="12"/>
   <object id="88" name="v" x="1920" y="1380" width="48" height="6"/>
  </objectgroup>
- <objectgroup id="23" name="save">
-  <object id="85" x="888" y="768" width="48" height="48"/>
- </objectgroup>
+ <objectgroup id="23" name="save"/>
  <objectgroup color="#aaffff" id="11" name="bgs_volume"/>
  <objectgroup color="#0055ff" id="12" name="sound" visible="0">
   <object id="90" name="sand" x="216" y="1104">
@@ -144,7 +143,7 @@
   <object id="43" x="1056" y="432" width="96" height="48"/>
   <object id="44" x="960" y="432" width="48" height="48"/>
   <object id="45" x="912" y="624" width="48" height="96"/>
-  <object id="46" x="864" y="744" width="96" height="72"/>
+  <object id="46" x="863" y="744" width="96" height="72"/>
   <object id="47" x="1296" y="528" width="96" height="48"/>
   <object id="50" x="1296" y="336" width="48" height="48"/>
   <object id="51" x="816" y="960" width="96" height="48"/>
@@ -177,6 +176,7 @@
   <object id="79" x="1968" y="432" width="96" height="48"/>
   <object id="80" x="1200" y="1056" width="48" height="48"/>
   <object id="81" x="1152" y="576" width="48" height="48"/>
+  <object id="131" x="2136" y="432" width="48" height="48"/>
  </objectgroup>
  <objectgroup color="#5500ff" id="15" name="rest">
   <object id="107" name="door_forest_trail_cabin" x="480" y="336" width="48" height="96"/>
@@ -186,6 +186,8 @@
   <object id="122" name="sparkle_trail_03" x="576" y="264" width="48" height="48"/>
   <object id="124" name="note_galen_fire" x="288" y="336" width="48" height="48"/>
   <object id="125" name="note_galen_saw" x="336" y="240" width="48" height="48"/>
+  <object id="132" name="note_alva_save" x="2136" y="432" width="48" height="48"/>
+  <object id="133" name="icon" type="save" x="2154" y="450" width="12" height="12"/>
  </objectgroup>
  <objectgroup color="#ff007f" id="16" name="enemy">
   <object id="111" name="orc_tank" type="w" x="1872" y="480" width="48" height="24">
@@ -219,7 +221,8 @@
  </objectgroup>
  <objectgroup color="#55aaff" id="18" name="spawn">
   <object id="1" name="alva_road_south" x="0" y="1128" width="48" height="24"/>
-  <object id="86" name="forest_trail_west" x="888" y="840" width="48" height="24">
+  <object id="129" name="forest_trail_cabin_galen" x="480" y="432" width="48" height="24"/>
+  <object id="86" name="forest_trail_west" x="2136" y="480" width="48" height="24">
    <properties>
     <property name="direction" value="south"/>
    </properties>
@@ -227,6 +230,7 @@
  </objectgroup>
  <objectgroup color="#ffff7f" id="19" name="portal">
   <object id="2" name="alva_road_south" x="-24" y="1032" width="24" height="192"/>
+  <object id="130" name="forest_trail_cabin_galen" x="480" y="402" width="48" height="24"/>
  </objectgroup>
  <objectgroup color="#ffff00" id="20" name="quest"/>
  <objectgroup color="#ff55ff" id="21" name="event">

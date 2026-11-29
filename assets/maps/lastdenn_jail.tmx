@@ -85,7 +85,7 @@
   <object id="2" name="lastdenn" x="192" y="456" width="48" height="24"/>
   <object id="3" name="lastdenn_jail_b1" x="168" y="216" width="24" height="36"/>
  </objectgroup>
- <objectgroup color="#ff00ff" id="18" name="quest"/>
+ <objectgroup color="#ffff00" id="18" name="quest"/>
  <objectgroup color="#ff55ff" id="19" name="event"/>
  <objectgroup color="#aaff00" id="20" name="scheduled"/>
 </map>

@@ -273,7 +273,7 @@
   <object id="3" name="lastdenn_weapon_shop_2f" type="1" x="384" y="144" width="48" height="24"/>
   <object id="6" name="lastdenn_weapon_shop_2f" type="2" x="192" y="96" width="24" height="66"/>
  </objectgroup>
- <objectgroup color="#ff00ff" id="18" name="quest"/>
+ <objectgroup color="#ffff00" id="18" name="quest"/>
  <objectgroup color="#ff55ff" id="19" name="event"/>
  <objectgroup color="#aaff00" id="20" name="scheduled"/>
 </map>
