@@ -115,7 +115,7 @@ class GameMap(
     val upperTextures: List<GameMapConditionTexture> = loader.loadAllTexturesAndTransform(UPPER_TEXTURE_LAYER) { GameMapConditionTexture(it) }
     val lowerTextures: List<GameMapConditionTexture> = loader.loadAllTexturesAndTransform(LOWER_TEXTURE_LAYER) { GameMapConditionTexture(it) }
     val sparkles: List<GameMapSparkle> = loader.loadWhereNameStartsWithAndTransform(REST_LAYER, "sparkle") { GameMapSparkle(it) }
-    val chests: List<RectangleMapObject> = loader.loadWhereNameStartsWith(REST_LAYER, "chest")
+    val chests: List<GameMapChest> = loader.loadWhereNameStartsWithAndTransform(REST_LAYER, "chest") { GameMapChest(it) }
     val doors: List<RectangleMapObject> = loader.loadWhereNameStartsWith(REST_LAYER, "door")
     val lights: List<GameMapLight> = loader.loadAllRectanglesAndTransform(LIGHTS_LAYER) { GameMapLight(it, doors) }
     val torches: List<GameMapParticle> = loader.loadWhereNameEqualsAndTransform(PARTICLES_LAYER, "torch") { GameMapParticle(it) }
@@ -241,11 +241,11 @@ class GameMap(
         shapeRenderer.color = Color.BLUE
 
         (portals + spawnPoints + npcs + heroes + enemies + eventDiscovers + eventCheckers + cutsceneDiscovers
-            + questDiscovers + questCheckers + notes + sparkles)
+            + questDiscovers + questCheckers + notes + sparkles + chests)
             .map { it.rectangle }
             .forEach { shapeRenderer.rect(it.x, it.y, it.width, it.height) }
 
-        (chests + doors)
+        doors
             .map { it.rectangle }
             .forEach { shapeRenderer.rect(it.x, it.y, it.width, it.height) }
     }

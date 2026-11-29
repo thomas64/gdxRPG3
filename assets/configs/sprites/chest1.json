@@ -1,0 +1,25 @@
+{
+  "chest_red"              : {"source": "chest1", "col": 1, "row": 1},
+  "chest_gold"             : {"source": "chest1", "col": 4, "row": 1},
+  "chest_green"            : {"source": "chest1", "col": 7, "row": 1},
+  "chest_blue"             : {"source": "chest1", "col": 10, "row": 1},
+  "chest_wood"             : {"source": "chest1", "col": 1, "row": 2},
+  "chest_iron"             : {"source": "chest1", "col": 4, "row": 2},
+  "chest_crate"            : {"source": "chest1", "col": 7, "row": 2},
+  "chest_small_red"        : {"source": "chest1", "col": 10, "row": 2},
+
+  "chest_stone"            : {"source": "chest2", "col": 2, "row": 1},
+  "chest_stone_gold"       : {"source": "chest2", "col": 3, "row": 1},
+  "chest_royal"            : {"source": "chest2", "col": 5, "row": 1},
+  "chest_royal_gold"       : {"source": "chest2", "col": 6, "row": 1},
+  "chest_banded"           : {"source": "chest2", "col": 8, "row": 1},
+  "chest_banded_gold"      : {"source": "chest2", "col": 9, "row": 1},
+  "chest_dark_iron"        : {"source": "chest2", "col": 11, "row": 1},
+  "chest_dark_iron_gold"   : {"source": "chest2", "col": 12, "row": 1},
+  "chest_blue_iron"        : {"source": "chest2", "col": 2, "row": 2},
+  "chest_blue_iron_gold"   : {"source": "chest2", "col": 3, "row": 2},
+  "chest_plank"            : {"source": "chest2", "col": 5, "row": 2},
+  "chest_plank_gold"       : {"source": "chest2", "col": 6, "row": 2},
+  "chest_chained"          : {"source": "chest2", "col": 8, "row": 2},
+  "chest_chained_gold"     : {"source": "chest2", "col": 9, "row": 2}
+}

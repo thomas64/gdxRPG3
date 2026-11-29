@@ -1,6 +1,5 @@
 package nl.t64.cot.screens.world.loaders
 
-import com.badlogic.gdx.maps.objects.RectangleMapObject
 import com.badlogic.gdx.math.Vector2
 import nl.t64.cot.Utils.brokerManager
 import nl.t64.cot.Utils.gameData
@@ -10,6 +9,7 @@ import nl.t64.cot.components.loot.Spoil
 import nl.t64.cot.screens.world.entity.*
 import nl.t64.cot.screens.world.entity.events.LoadEntityEvent
 import nl.t64.cot.screens.world.map.GameMap
+import nl.t64.cot.screens.world.mapobjects.GameMapChest
 import nl.t64.cot.screens.world.mapobjects.GameMapSparkle
 
 
@@ -74,8 +74,8 @@ class LootLoader(private val currentMap: GameMap) {
         return if (sparkle.canBeGatheredByParty()) SparkleShape.STAR else SparkleShape.ORB
     }
 
-    private fun loadChest(gameMapChest: RectangleMapObject, chest: Loot) {
-        val entity = Entity(gameMapChest.name, InputEmpty(), PhysicsChest(chest), GraphicsChest())
+    private fun loadChest(gameMapChest: GameMapChest, chest: Loot) {
+        val entity = Entity(gameMapChest.name, InputEmpty(), PhysicsChest(chest), GraphicsChest(gameMapChest.spriteId))
         lootList.add(entity)
         brokerManager.actionObservers.addObserver(entity)
         brokerManager.blockObservers.addObserver(entity)

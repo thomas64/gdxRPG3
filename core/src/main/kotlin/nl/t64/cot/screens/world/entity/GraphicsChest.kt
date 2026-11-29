@@ -10,9 +10,9 @@ import nl.t64.cot.screens.world.entity.events.LoadEntityEvent
 import nl.t64.cot.screens.world.entity.events.StateEvent
 
 
-class GraphicsChest : GraphicsComponent() {
+class GraphicsChest(spriteId: String) : GraphicsComponent() {
 
-    private val chestImage: List<TextureRegion> = Utils.getChestImage()
+    private val chestImage: List<TextureRegion> = Utils.getChestImage(spriteId)
 
     override fun receive(event: Event) {
         if (event is LoadEntityEvent) {

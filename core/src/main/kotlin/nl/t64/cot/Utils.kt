@@ -44,8 +44,8 @@ private const val SPRITE_TOOLTIP = "sprites/tooltip.png"
 private const val SPRITE_TOOLTIP_RIGHT = "sprites/tooltip_right.png"
 private const val CHAR_PATH = "sprites/characters/%s.png"
 private const val FACE_PATH = "sprites/faces/%s.png"
-private const val DOOR_PATH = "sprites/objects/%s.png"
-private const val CHEST_PATH = "sprites/objects/chest.png"
+private const val OBJECT_PATH = "sprites/objects/%s.png"
+private const val CHEST_FRAMES_PER_GROUP = 4
 private const val SPRITE_PARCHMENT = "sprites/parchment.png"
 private const val SMALL_PARCHMENT_WIDTH = 400f
 private const val SMALL_PARCHMENT_HEIGHT = 280f
@@ -232,7 +232,7 @@ object Utils {
 
     fun getDoorImage(spriteId: String, width: Int, isShadow: Boolean): Array<Array<TextureRegion>> {
         val doorConfig = resourceManager.getSpriteConfig(spriteId)!!
-        val path = String.format(DOOR_PATH, doorConfig.source)
+        val path = String.format(OBJECT_PATH, doorConfig.source)
         val row = doorConfig.row - 1
         val col = doorConfig.col - (if (isShadow) 0 else 1)
         val allDoors = getSplitTexture(path, width, Constant.SPRITE_GROUP_HEIGHT * 2)
@@ -240,11 +240,18 @@ object Utils {
         return doorSprite.split(width, Constant.TILE_SIZE.toInt() * 2)
     }
 
-    fun getChestImage(): List<TextureRegion> {
-        val splitOfEight = getSplitTexture(CHEST_PATH, Constant.SPRITE_GROUP_WIDTH, Constant.SPRITE_GROUP_HEIGHT)
-        val firstRedChest = splitOfEight[0][0]
-        val twelveRedChestTextures = firstRedChest.split(Constant.TILE_SIZE.toInt(), Constant.TILE_SIZE.toInt())
-        return listOf(twelveRedChestTextures[0][0], twelveRedChestTextures[3][0])
+    /**
+     * Returns the closed and the opened frame of a chest. The config's col is a single tile column,
+     * the config's row is a group of four frames high: the first frame is closed, the last one is fully opened.
+     */
+    fun getChestImage(spriteId: String): List<TextureRegion> {
+        val chestConfig = resourceManager.getSpriteConfig(spriteId)!!
+        val path = String.format(OBJECT_PATH, chestConfig.source)
+        val allChestFrames = getSplitTexture(path, Constant.TILE_SIZE.toInt())
+        val col = chestConfig.col - 1
+        val closedRow = (chestConfig.row - 1) * CHEST_FRAMES_PER_GROUP
+        val openedRow = closedRow + CHEST_FRAMES_PER_GROUP - 1
+        return listOf(allChestFrames[closedRow][col], allChestFrames[openedRow][col])
     }
 
     fun getSplitTexture(texturePath: String, size: Int): Array<Array<TextureRegion>> {
