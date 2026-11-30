@@ -11,16 +11,13 @@ import nl.t64.cot.components.party.stats.StatItemId
 import nl.t64.cot.screens.battle.BattleUtils
 
 
-internal const val TURN_THRESHOLD: Int = 200
 internal const val BASE_TURN_COUNTER_GAIN: Int = 10
 private const val PENALTY_AP: Int = 4
-internal const val DELAY_TICK_COST: Int = 2
 
 class Participant(
     val character: Character
 ) {
     val isHero: Boolean get() = character is HeroItem
-    var turnCounter: Int = 0
     val turnCounterGain: Int get() = BASE_TURN_COUNTER_GAIN + character.getCalculatedTotalStatOf(StatItemId.SPEED)
 
     val maximumAP: Int get() = character.getCalculatedActionPoints()
@@ -39,16 +36,7 @@ class Participant(
     var hasFailedToFlee: Boolean = false
 
 
-    fun updateTurnCounter() {
-        turnCounter += turnCounterGain
-    }
-
-    fun isTurnCounterAtMax(): Boolean {
-        return turnCounter >= TURN_THRESHOLD
-    }
-
-    fun resetTurnCounter() {
-        turnCounter -= TURN_THRESHOLD
+    fun finishTurn() {
         carryOverAp = calculateCarryOverAp()
         hasFailedToFlee = false
     }
@@ -58,9 +46,8 @@ class Participant(
         return currentAP.coerceAtMost(maxCarryOverAp).coerceAtMost(roomUntilCap)
     }
 
-    fun delayTurn() {
+    fun markAsDelaying() {
         isDelayingTurn = true
-        turnCounter -= turnCounterGain * DELAY_TICK_COST
     }
 
     // AP paid by a hero who is not acting right now (e.g. when swapped by an ally): taken from the AP it will act with.
@@ -72,8 +59,7 @@ class Participant(
         }
     }
 
-    fun stagger() {
-        turnCounter -= TURN_THRESHOLD
+    fun loseCarryOverAp() {
         carryOverAp = 0
     }
 

@@ -66,7 +66,8 @@ internal class TurnManagerDelayTest {
         without.setNextTurn()       // ends its turn right away
         without.setNextTurn()       // the next one in line acts
 
-        val ticksLost: Int = (same.turnCounter - delayer.turnCounter) / delayer.turnCounterGain
+        val counterDifference: Int = without.turnCounterOf(same) - withDelay.turnCounterOf(delayer)
+        val ticksLost: Int = counterDifference / delayer.turnCounterGain
         assertThat(ticksLost).isEqualTo(DELAY_TICK_COST)
     }
 
@@ -74,10 +75,10 @@ internal class TurnManagerDelayTest {
     fun `when two heroes delay back and forth, should never gain tempo`() {
         val turnManager = createTurnManager()
         val first: Participant = turnManager.currentParticipant
-        val counterBefore: Int = first.turnCounter
+        val counterBefore: Int = turnManager.turnCounterOf(first)
         repeat(10) { turnManager.delayTurn() }
 
-        assertThat(turnManager.participants.all { it.turnCounter <= counterBefore }).isTrue()
+        assertThat(turnManager.participants.all { turnManager.turnCounterOf(it) <= counterBefore }).isTrue()
     }
 
 }
