@@ -382,7 +382,7 @@ class BattleScreen : Screen {
     }
 
     private fun showDelayTurnDialog() {
-        dialogManager.showDelayTurnDialog(onConfirmed = { delayTurnConfirmed(it) })
+        dialogManager.showDelayTurnDialog(onConfirmed = { delayTurnConfirmed() })
     }
 
     private fun showPushOnDialog() {
@@ -443,9 +443,9 @@ class BattleScreen : Screen {
         battleField.removeFledHero(fledParticipant)
     }
 
-    private fun delayTurnConfirmed(delayTurnAction: DelayTurnAction) {
+    private fun delayTurnConfirmed() {
         menuManager.closeMenu()
-        confirmManager.delayTurnConfirmed(delayTurnAction)
+        confirmManager.delayTurnConfirmed()
     }
 
     private fun pushOnConfirmed(pushOnAction: PushOnAction) {

@@ -14,6 +14,7 @@ import nl.t64.cot.screens.battle.BattleUtils
 internal const val TURN_THRESHOLD: Int = 200
 internal const val BASE_TURN_COUNTER_GAIN: Int = 10
 private const val PENALTY_AP: Int = 4
+internal const val DELAY_TICK_COST: Int = 2
 
 class Participant(
     val character: Character
@@ -58,6 +59,7 @@ class Participant(
 
     fun delayTurn() {
         isDelayingTurn = true
+        turnCounter -= turnCounterGain * DELAY_TICK_COST
     }
 
     fun stagger() {

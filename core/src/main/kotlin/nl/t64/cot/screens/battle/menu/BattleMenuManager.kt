@@ -277,30 +277,29 @@ class BattleMenuManager(
         val currentSp: Int = participant.character.currentSp
         val shownAp: Int = maxOf(1, currentAp)
         val fleeAp: Int = maxOf(shownAp, participant.maximumAP)
-        val moveApRange: String = if (shownAp <= 1) "1" else "1-$shownAp"
 
         val canAttack: Boolean = currentAp >= participant.getCheapestUsableAttackAp(areEnemiesInRange)
         val canUseSpecial: Boolean = currentAp >= participant.getCheapestUsableSpecialAp()
         val canMove: Boolean = battleField.getModifiedApForHero() > 0 && currentAp >= MOVE_AP
         val canSwitchEquipment: Boolean = currentAp >= SWITCH_WEAPON_AP
         val canDrinkPotion: Boolean = currentAp >= POTION_AP
-        val canFlee: Boolean = currentAp >= fleeAp
-        val canDelayTurn: Boolean = currentAp >= DELAY_AP + 1
+        val canDelayTurn: Boolean = currentAp >= 1
         val canPushOn: Boolean = currentSp >= PUSH_ON_SP && !participant.isPerforming && !participant.hasFailedToFlee
+        val canFlee: Boolean = currentAp >= fleeAp
         val canRest: Boolean = currentAp >= REST_AP
 
         return listOf(
             // @formatter:off
             BattleMenuOption(ATTACK,       "? AP",                 canAttack,          { openSubMenuFromMainMenu(::showAttackTable) }),
             BattleMenuOption(SPECIAL,      "? AP",                 canUseSpecial,      { openSubMenuFromMainMenu(::showSpecialTable) }),
-            BattleMenuOption(MOVE,         "$moveApRange AP",      canMove,            { openSubMenuFromMainMenu(::showMoveTable) }),
+            BattleMenuOption(MOVE,         "1+ AP",                canMove,            { openSubMenuFromMainMenu(::showMoveTable) }),
             BattleMenuOption("Equipment",  "$SWITCH_WEAPON_AP AP", canSwitchEquipment, { openSubMenuFromMainMenu(::showActionWeaponTable) }),
             BattleMenuOption("Potion",     "$POTION_AP AP",        canDrinkPotion,     { openSubMenuFromMainMenu { showPotionTable(actionPotionListener) } }),
+            BattleMenuOption("Delay turn", "",                     canDelayTurn,       menuHandlers.showDelayTurnDialog),
+            BattleMenuOption("Push on",    "$PUSH_ON_SP SP",       canPushOn,          menuHandlers.showPushOnDialog),
+            BattleMenuOption("Flee",       "$fleeAp AP",           canFlee,            menuHandlers.showFleeDialog),
             BattleMenuOption("Preview",    "",                     true,               { openSubMenuFromMainMenu(::showPreviewAttackTable) }),
             BattleMenuOption("Party",      "",                     true,               menuHandlers.showInventoryScreen),
-            BattleMenuOption("Flee",       "$fleeAp AP",           canFlee,            menuHandlers.showFleeDialog),
-            BattleMenuOption("Delay turn", "$DELAY_AP AP",         canDelayTurn,       menuHandlers.showDelayTurnDialog),
-            BattleMenuOption("Push on",    "$PUSH_ON_SP SP",       canPushOn,          menuHandlers.showPushOnDialog),
             BattleMenuOption("Rest",       "$shownAp AP",          canRest,            menuHandlers.showConfirmRestDialog),
             BattleMenuOption(END_TURN,     "",                     true,               menuHandlers.endTurn)
             // @formatter:on

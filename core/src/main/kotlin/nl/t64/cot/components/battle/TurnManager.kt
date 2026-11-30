@@ -14,6 +14,9 @@ class TurnManager(
     var amountOfTurns: Int = 0; private set
     private var isBattleStarted: Boolean = false
 
+    // A participant that delayed and resumes its turn right after the one that is acting now.
+    private var waitingParticipant: Participant? = null
+
     init {
         determineTurnOrder()
     }
@@ -46,16 +49,25 @@ class TurnManager(
             sim.determineSimOrder()
         }
 
+        var waitingSim: Sim? = sim.firstOrNull { it.participant == waitingParticipant && it != sim.first() }
         forecast.add(sim.first().participant)
         repeat(count - 1) {
-            advanceSim(sim)
+            val waiting: Sim? = waitingSim
+            if (waiting != null && sim.size > 1) {
+                sim[0].counter -= TURN_THRESHOLD
+                sim.remove(waiting)
+                sim.add(0, waiting)
+                waitingSim = null
+            } else {
+                advanceSim(sim)
+            }
             forecast.add(sim.first().participant)
         }
         return forecast
     }
 
-    // Mirrors the turn-order logic of startTurnOfNextParticipant (increase counters, sort) on throwaway copies.
-    // Keep in sync with startTurnOfNextParticipant, otherwise the forecast no longer matches the real order.
+    // Mirrors the turn-order logic of startTurnOfNextInLine (increase counters, sort) on throwaway copies.
+    // Keep in sync with startTurnOfNextInLine, otherwise the forecast no longer matches the real order.
     private fun advanceSim(sim: MutableList<Sim>) {
         if (sim.size == 1) return
 
@@ -101,6 +113,7 @@ class TurnManager(
         if (deadHeroes.any { it.isPerforming }) troubadourEffects.removeFromAllParticipants()
         deadHeroes.forEach { it.resetAllTemporaryBattleEffects() }
         participants.removeIf { it.character.isDead }
+        if (waitingParticipant !in participants) waitingParticipant = null
     }
 
     fun fleeHero(): Participant {
@@ -112,15 +125,6 @@ class TurnManager(
         return heroToFlee
     }
 
-    // Increase-counters-and-sort logic is mirrored by advanceSim for the forecast. Keep both in sync.
-    private fun startTurnOfNextParticipant() {
-        participants.increaseTurnCounters()
-        participants.sort()
-        amountOfTurns++
-        currentParticipant.refreshActionPoints()
-        troubadourEffects.possibleApply()
-    }
-
     fun hasFled(character: Character): Boolean {
         return fledParticipants.any { it.character == character }
     }
@@ -129,16 +133,16 @@ class TurnManager(
         return getOnlyHeroes().map { it.character as HeroItem }
     }
 
+    // The delaying participant lets the next one in line go first and resumes its turn right after it. The tick cost
+    // (a few ticks off its turn counter) only pushes back its next real turn. Time passes for everyone alike (the
+    // delayer keeps ticking too) and nobody's counter is raised artificially, so delaying never gains tempo.
     fun delayTurn() {
         val delayingParticipant: Participant = currentParticipant
-        val others: List<Participant> = participants.filterNot { it == delayingParticipant }
         delayingParticipant.delayTurn()
-        others.increaseTurnCounters()
-        delayingParticipant.raiseTurnCounterAboveMaxOf(others)
-        participants.sort()
-        participants.swapFirstAndSecond()
-        amountOfTurns++
-        currentParticipant.refreshActionPoints()
+        val nextParticipant: Participant = waitingParticipant ?: findNextInLineExcept(delayingParticipant)
+        waitingParticipant = delayingParticipant
+        participants.moveToFront(nextParticipant)
+        beginTurnOfCurrent()
     }
 
     fun stagger(target: Participant) {
@@ -159,6 +163,44 @@ class TurnManager(
         getOnlyHeroes().forEach { it.resetAllTemporaryBattleEffects() }
     }
 
+    private fun startTurnOfNextParticipant() {
+        val waiting: Participant? = waitingParticipant
+        if (waiting != null) {
+            resumeDelayedTurnOf(waiting)
+        } else {
+            startTurnOfNextInLine()
+        }
+    }
+
+    private fun resumeDelayedTurnOf(waiting: Participant) {
+        waitingParticipant = null
+        participants.moveToFront(waiting)
+        beginTurnOfCurrent()
+    }
+
+    // Increase-counters-and-sort logic is mirrored by advanceSim for the forecast. Keep both in sync.
+    private fun startTurnOfNextInLine() {
+        participants.increaseTurnCounters()
+        participants.sort()
+        beginTurnOfCurrent()
+    }
+
+    private fun findNextInLineExcept(delayingParticipant: Participant): Participant {
+        val others: List<Participant> = participants.filterNot { it == delayingParticipant }
+        while (others.none { it.isTurnCounterAtMax() }) {
+            participants.forEach { it.updateTurnCounter() }
+        }
+        participants.sort()
+        return participants.first { it != delayingParticipant }
+    }
+
+    // Recalculating the troubadour effects is a safety net: a hit value may have changed since the last turn.
+    private fun beginTurnOfCurrent() {
+        amountOfTurns++
+        currentParticipant.refreshActionPoints()
+        troubadourEffects.possibleApply()
+    }
+
     private fun Participant.remove() {
         if (this.isPerforming) {
             troubadourEffects.removeFromAllParticipants()
@@ -166,10 +208,6 @@ class TurnManager(
         this.resetAllTemporaryBattleEffects()
         participants.remove(this)
         fledParticipants.add(this)
-    }
-
-    private fun Participant.raiseTurnCounterAboveMaxOf(group: List<Participant>) {
-        this.turnCounter = this.turnCounter.coerceAtLeast(group.maxOf { it.turnCounter } + 1)
     }
 
     private fun List<Participant>.increaseTurnCounters() {
@@ -200,12 +238,9 @@ class TurnManager(
         return (heroParticipants + enemyParticipants).toMutableList()
     }
 
-    private fun MutableList<Participant>.swapFirstAndSecond() {
-        val first = 0
-        val second = 1
-        val temp = this[first]
-        this[first] = this[second]
-        this[second] = temp
+    private fun MutableList<Participant>.moveToFront(participant: Participant) {
+        this.remove(participant)
+        this.add(0, participant)
     }
 
 }

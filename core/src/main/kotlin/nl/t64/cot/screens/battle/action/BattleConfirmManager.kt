@@ -67,8 +67,7 @@ class BattleConfirmManager(
         }
     }
 
-    fun delayTurnConfirmed(delayTurnAction: DelayTurnAction) {
-        delayTurnAction.handle()
+    fun delayTurnConfirmed() {
         battleState.isDelayingTurn = true
         Utils.runWithDelay(0.75f) {
             turnManager.delayTurn()

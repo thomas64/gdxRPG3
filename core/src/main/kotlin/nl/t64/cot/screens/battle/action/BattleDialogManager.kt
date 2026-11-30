@@ -172,7 +172,7 @@ class BattleDialogManager(
     }
 
     fun showDelayTurnDialog(
-        onConfirmed: (DelayTurnAction) -> Unit
+        onConfirmed: () -> Unit
     ) {
         val delayTurnAction = DelayTurnAction(currentParticipant.invoke())
         val (isAble, message) = delayTurnAction.isAble()
@@ -180,7 +180,7 @@ class BattleDialogManager(
             val dialog = MessageDialog(message)
             dialog.show(stage, AudioEvent.SE_MENU_ERROR)
         } else {
-            val dialog = QuestionDialog(message) { onConfirmed.invoke(delayTurnAction) }
+            val dialog = QuestionDialog(message) { onConfirmed.invoke() }
             dialog.show(stage, AudioEvent.SE_MENU_CONFIRM, 0)
         }
     }
