@@ -30,6 +30,16 @@ class BattleField(
         grid.moveHeroToSpace(currentParticipant.invoke(), grid.startingSpace)
     }
 
+    // Heroes that are locked in battle can't swap, neither the acting hero nor the ally.
+    fun getSwappableAlliesOfActingHero(): List<Participant> {
+        if (currentParticipant.invoke().isLockedInBattle()) return emptyList()
+        return getTargetableAlliesNextToActingHero().filterNot { it.isLockedInBattle() }
+    }
+
+    fun swapActingHeroWith(ally: Participant) {
+        grid.swapHeroes(currentParticipant.invoke(), ally)
+    }
+
     fun removeFledHero(hero: Participant) {
         grid.removeFledHero(hero)
     }
@@ -159,6 +169,10 @@ class BattleField(
         val actingHeroIndex: Int = getSpaceIndexOfCurrentParticipant()
         val allyIndex: Int = grid.getSpaceIndexOf(ally)
         return actingHeroIndex - 1 == allyIndex || actingHeroIndex + 1 == allyIndex
+    }
+
+    private fun Participant.isLockedInBattle(): Boolean {
+        return isParticipantNextToOpponent(this)
     }
 
     private fun Participant.isEnemyInRangeOfActingHero(): Boolean {

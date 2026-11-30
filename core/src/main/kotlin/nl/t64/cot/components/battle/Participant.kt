@@ -31,7 +31,8 @@ class Participant(
     val maxCarryOverAp: Int get() = character.getCalculatedTotalStatOf(StatItemId.STAMINA) / 10    // min: 0, max: 4
     private var carryOverAp: Int = 0
     private var isDelayingTurn: Boolean = false
-    val projectedAP: Int get() = if (isDelayingTurn || isPerforming) currentAP else (maximumAP + carryOverAp).coerceAtMost(AP_CAP)
+    private var apDebt: Int = 0
+    val projectedAP: Int get() = if (isDelayingTurn || isPerforming) currentAP else calculateFreshAp()
 
     var performingType: AbilityItemId? = null
     val isPerforming: Boolean get() = performingType != null
@@ -62,6 +63,15 @@ class Participant(
         turnCounter -= turnCounterGain * DELAY_TICK_COST
     }
 
+    // AP paid by a hero who is not acting right now (e.g. when swapped by an ally): taken from the AP it will act with.
+    fun payApLater(amount: Int) {
+        if (isDelayingTurn) {
+            currentAP = (currentAP - amount).coerceAtLeast(0)
+        } else {
+            apDebt += amount
+        }
+    }
+
     fun stagger() {
         turnCounter -= TURN_THRESHOLD
         carryOverAp = 0
@@ -73,7 +83,12 @@ class Participant(
             return
         }
 
-        currentAP = maximumAP + carryOverAp
+        currentAP = calculateFreshAp()
+        apDebt = 0
+    }
+
+    private fun calculateFreshAp(): Int {
+        return (maximumAP + carryOverAp - apDebt).coerceIn(0, AP_CAP)
     }
 
     fun getPriorityFor(currentEnemy: Participant, isEnemyNextToHero: Boolean, apLeftForAttacking: Int?): Float {

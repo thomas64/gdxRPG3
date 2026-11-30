@@ -381,6 +381,12 @@ class BattleScreen : Screen {
                                      onConfirmed = { fleeConfirmed(it) })
     }
 
+    private fun trySwapWith(allyName: String) {
+        val swapAction = SwapAction(battleField, currentParticipant, turnManager.getParticipant(allyName))
+        dialogManager.swapOrShowError(swapAction = swapAction,
+                                      onConfirmed = { swapConfirmed(it) })
+    }
+
     private fun showDelayTurnDialog() {
         dialogManager.showDelayTurnDialog(onConfirmed = { delayTurnConfirmed() })
     }
@@ -441,6 +447,11 @@ class BattleScreen : Screen {
     private fun heroFled() {
         val fledParticipant: Participant = turnManager.fleeHero()
         battleField.removeFledHero(fledParticipant)
+    }
+
+    private fun swapConfirmed(swapAction: SwapAction) {
+        menuManager.closeMenu()
+        confirmManager.swapConfirmed(swapAction)
     }
 
     private fun delayTurnConfirmed() {
@@ -630,6 +641,7 @@ class BattleScreen : Screen {
 
             showInventoryScreen = ::showInventoryScreen,
             showFleeDialog = ::showFleeDialog,
+            trySwapWith = ::trySwapWith,
             showDelayTurnDialog = ::showDelayTurnDialog,
             showPushOnDialog = ::showPushOnDialog,
             showConfirmRestDialog = ::showConfirmRestDialog,

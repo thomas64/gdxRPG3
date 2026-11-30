@@ -23,7 +23,6 @@ private const val MOVE_AP: Int = 1
 private const val REST_AP: Int = 1
 
 private const val ATTACK: String = "Attack"
-private const val SPECIAL: String = "Special"
 private const val MOVE: String = "Move"
 private const val END_TURN: String = "End turn"
 private const val BACK: String = "Back"
@@ -65,6 +64,7 @@ class BattleMenuManager(
     private val actionSpecialTargetListener = SelectTargetListener(::aTargetIsSelectedForSpecial, ::goBack)
     private val actionMoveListener = SelectMoveListener(battleField::moveHeroLeft, battleField::moveHeroRight, menuHandlers.confirmMovement, ::goBack)
     private val stealthMovementListener = SelectMoveListener(battleField::moveHeroLeftWithStealth, battleField::moveHeroRightWithStealth, menuHandlers.confirmStealthMovement, battleField::cancelMovement)
+    private val actionSwapListener = SelectHeroListener(menuHandlers.trySwapWith, ::goBack)
     private val preBattlePotionListener = SelectPotionListener(::aPotionIsSelectedInPreBattle, ::goBack)
     private val actionPotionListener = SelectPotionListener(menuHandlers.showConfirmPotionDialog, ::goBack)
 
@@ -164,6 +164,11 @@ class BattleMenuManager(
     private fun showHeroTable(selectHeroListener: SelectHeroListener) {
         val heroTable: Table = menuBuilder.createButtonTableHero(turnManager.getOnlyHeroes(), heroMenuIndex)
         showTable(heroTable, selectHeroListener)
+    }
+
+    private fun showSwapTable() {
+        val allies: List<Participant> = battleField.getSwappableAlliesOfActingHero()
+        showTable(menuBuilder.createButtonTableHero(allies, 0), actionSwapListener)
     }
 
     private fun showActionTable() {
@@ -281,6 +286,7 @@ class BattleMenuManager(
         val canAttack: Boolean = currentAp >= participant.getCheapestUsableAttackAp(areEnemiesInRange)
         val canUseSpecial: Boolean = currentAp >= participant.getCheapestUsableSpecialAp()
         val canMove: Boolean = battleField.getModifiedApForHero() > 0 && currentAp >= MOVE_AP
+        val canSwap: Boolean = currentAp >= SWAP_AP && battleField.getSwappableAlliesOfActingHero().isNotEmpty()
         val canSwitchEquipment: Boolean = currentAp >= SWITCH_WEAPON_AP
         val canDrinkPotion: Boolean = currentAp >= POTION_AP
         val canDelayTurn: Boolean = currentAp >= 1
@@ -290,9 +296,10 @@ class BattleMenuManager(
 
         return listOf(
             // @formatter:off
-            BattleMenuOption(ATTACK,       "? AP",                 canAttack,          { openSubMenuFromMainMenu(::showAttackTable) }),
-            BattleMenuOption(SPECIAL,      "? AP",                 canUseSpecial,      { openSubMenuFromMainMenu(::showSpecialTable) }),
+            BattleMenuOption(ATTACK,       "2+ AP",                canAttack,          { openSubMenuFromMainMenu(::showAttackTable) }),
+            BattleMenuOption("Special",    "3+ AP",                canUseSpecial,      { openSubMenuFromMainMenu(::showSpecialTable) }),
             BattleMenuOption(MOVE,         "1+ AP",                canMove,            { openSubMenuFromMainMenu(::showMoveTable) }),
+            BattleMenuOption("Swap",       "$SWAP_AP AP",          canSwap,            { openSubMenuFromMainMenu(::showSwapTable) }),
             BattleMenuOption("Equipment",  "$SWITCH_WEAPON_AP AP", canSwitchEquipment, { openSubMenuFromMainMenu(::showActionWeaponTable) }),
             BattleMenuOption("Potion",     "$POTION_AP AP",        canDrinkPotion,     { openSubMenuFromMainMenu { showPotionTable(actionPotionListener) } }),
             BattleMenuOption("Delay turn", "",                     canDelayTurn,       menuHandlers.showDelayTurnDialog),
@@ -350,23 +357,15 @@ class BattleMenuManager(
         if (!areEnemiesInRange && options[mainMenuIndex].name == ATTACK) {
             mainMenuIndex = options.indexOfFirst { it.name == MOVE }
         }
-        if (isOutOfOffensiveOptions(options, areEnemiesInRange)) {
+        if (isOutOfAp()) {
             mainMenuIndex = options.indexOfFirst { it.name == END_TURN }
         } else if (!options[mainMenuIndex].isEnabled) {
             mainMenuIndex = options.indexOfFirst { it.isEnabled }
         }
     }
 
-    private fun isOutOfOffensiveOptions(options: List<BattleMenuOption>, areEnemiesInRange: Boolean): Boolean {
-        return if (areEnemiesInRange) {
-            !options.isEnabled(ATTACK) && !options.isEnabled(SPECIAL)
-        } else {
-            currentParticipant.invoke().currentAP <= 1
-        }
-    }
-
-    private fun List<BattleMenuOption>.isEnabled(optionName: String): Boolean {
-        return single { it.name == optionName }.isEnabled
+    private fun isOutOfAp(): Boolean {
+        return currentParticipant.invoke().currentAP <= 0
     }
 
     private fun Participant.getCheapestUsableAttackAp(areEnemiesInRange: Boolean): Int {

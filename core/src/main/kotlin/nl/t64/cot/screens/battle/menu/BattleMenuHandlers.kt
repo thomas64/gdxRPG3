@@ -19,6 +19,7 @@ class BattleMenuHandlers(
 
     val showInventoryScreen: () -> Unit,
     val showFleeDialog: () -> Unit,
+    val trySwapWith: (String) -> Unit,
     val showDelayTurnDialog: () -> Unit,
     val showPushOnDialog: () -> Unit,
     val showConfirmRestDialog: () -> Unit,

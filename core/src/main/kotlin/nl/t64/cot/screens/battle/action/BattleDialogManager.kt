@@ -2,6 +2,7 @@ package nl.t64.cot.screens.battle.action
 
 import com.badlogic.gdx.scenes.scene2d.Stage
 import nl.t64.cot.audio.AudioEvent
+import nl.t64.cot.audio.playSe
 import nl.t64.cot.components.battle.*
 import nl.t64.cot.components.party.abilities.AbilityItem
 import nl.t64.cot.components.party.abilities.BattleAbilityItem
@@ -138,12 +139,12 @@ class BattleDialogManager(
     ) {
         val message = weaponAction.createConfirmationMessage()
         val dialog = TwoColumnsQuestionDialog(message) {
-            whenAbleToEquipDoSo_OrShowErrorDialog(weaponAction, equipWeapon)
+            equipOrShowError(weaponAction, equipWeapon)
         }
         dialog.show(stage, AudioEvent.SE_MENU_CONFIRM, 0, 0.5f)
     }
 
-    private fun whenAbleToEquipDoSo_OrShowErrorDialog(
+    private fun equipOrShowError(
         weaponAction: WeaponAction,
         equipWeapon: (WeaponAction) -> Unit
     ) {
@@ -182,6 +183,20 @@ class BattleDialogManager(
         } else {
             val dialog = QuestionDialog(message) { onConfirmed.invoke() }
             dialog.show(stage, AudioEvent.SE_MENU_CONFIRM, 0)
+        }
+    }
+
+    fun swapOrShowError(
+        swapAction: SwapAction,
+        onConfirmed: (SwapAction) -> Unit
+    ) {
+        val unableToSwapMessage: String? = swapAction.isUnable()
+        if (unableToSwapMessage != null) {
+            val dialog = MessageDialog(unableToSwapMessage)
+            dialog.show(stage, AudioEvent.SE_MENU_ERROR)
+        } else {
+            playSe(AudioEvent.SE_MENU_CONFIRM)
+            onConfirmed.invoke(swapAction)
         }
     }
 

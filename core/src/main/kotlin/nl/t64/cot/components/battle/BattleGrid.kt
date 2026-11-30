@@ -68,6 +68,13 @@ class BattleGrid(participants: List<Participant>) {
         heroSpaces[newSpace] = hero
     }
 
+    fun swapHeroes(hero: Participant, ally: Participant) {
+        val heroSpace: Int = heroSpaces.indexOf(hero)
+        val allySpace: Int = heroSpaces.indexOf(ally)
+        heroSpaces[heroSpace] = ally
+        heroSpaces[allySpace] = hero
+    }
+
     fun moveEnemyToSpace(enemy: Participant, newSpace: Int) {
         enemySpaces[enemySpaces.indexOf(enemy)] = null
         enemySpaces[newSpace] = enemy

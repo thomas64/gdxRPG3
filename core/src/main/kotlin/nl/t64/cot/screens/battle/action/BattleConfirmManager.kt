@@ -67,6 +67,10 @@ class BattleConfirmManager(
         }
     }
 
+    fun swapConfirmed(swapAction: SwapAction) {
+        swapAction.handle()
+    }
+
     fun delayTurnConfirmed() {
         battleState.isDelayingTurn = true
         Utils.runWithDelay(0.75f) {
