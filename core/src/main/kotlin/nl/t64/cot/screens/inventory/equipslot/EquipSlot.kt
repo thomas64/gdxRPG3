@@ -92,13 +92,17 @@ internal class EquipSlot(
     }
 
     private fun doesHeroAcceptItem(draggedItem: InventoryImage): Boolean {
-        val message: String? = heroItem.createMessageIfNotAbleToEquip(draggedItem.inventoryItem)
-        return message?.let { showDialogHeroDoesNotAccept(it) } ?: true
+        val refusalMessage: String? = heroItem.createMessageIfNotAbleToEquip(draggedItem.inventoryItem)
+        if (refusalMessage == null) {
+            return true
+        } else {
+            showDialogHeroDoesNotAccept(refusalMessage)
+            return false
+        }
     }
 
-    private fun showDialogHeroDoesNotAccept(message: String): Boolean {
+    private fun showDialogHeroDoesNotAccept(message: String) {
         MessageDialog(message).show(stage, AudioEvent.SE_MENU_ERROR)
-        return false
     }
 
     private fun refreshSlot() {

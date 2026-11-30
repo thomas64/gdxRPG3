@@ -13,7 +13,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 
-private const val TEN = 10
+private const val PAGE_STEP = 10
 
 internal class QuestLogScreenListener(
     private val questList: List<QuestGraph>,
@@ -32,37 +32,33 @@ internal class QuestLogScreenListener(
             Constant.KEYCODE_TOP, Input.Keys.I -> inventoryScreenFunction.invoke()
             Constant.KEYCODE_SELECT, Input.Keys.H -> showLegendFunction.invoke()
 
-            Input.Keys.UP, Input.Keys.DOWN, Input.Keys.HOME, Input.Keys.END -> isSelected()
-            Constant.KEYCODE_L1, Input.Keys.LEFT -> setSelectedUp()
-            Constant.KEYCODE_R1, Input.Keys.RIGHT -> setSelectedDown()
+            Input.Keys.UP, Input.Keys.DOWN, Input.Keys.HOME, Input.Keys.END -> populateSelectedQuest()
+            Constant.KEYCODE_L1, Input.Keys.LEFT -> moveSelectionPageUp()
+            Constant.KEYCODE_R1, Input.Keys.RIGHT -> moveSelectionPageDown()
 
             Input.Keys.NUM_0 -> cheatAllQuestsFinishedFunction.invoke()
         }
         return true
     }
 
-    private fun setSelectedUp(): Boolean {
-        if (questList.items.isEmpty) {
-            questList.setSelectedIndex(max(questList.selectedIndex - TEN, -1))
-        } else {
-            questList.setSelectedIndex(max(questList.selectedIndex - TEN, 0))
-        }
-        return isSelected()
+    private fun moveSelectionPageUp() {
+        questList.selectedIndex = max(questList.selectedIndex - PAGE_STEP, 0)
+        populateSelectedQuest()
     }
 
-    private fun setSelectedDown(): Boolean {
-        questList.selectedIndex = min(questList.selectedIndex + TEN, questList.items.size - 1)
-        return isSelected()
+    private fun moveSelectionPageDown() {
+        questList.selectedIndex = min(questList.selectedIndex + PAGE_STEP, questList.items.size - 1)
+        populateSelectedQuest()
     }
 
-    private fun isSelected(): Boolean {
-        return questList.selected?.let { populateQuestSpecifics(it) } ?: false
+    private fun populateSelectedQuest() {
+        val selectedQuest: QuestGraph = questList.selected
+        populateQuestSpecifics(selectedQuest)
     }
 
-    private fun populateQuestSpecifics(quest: QuestGraph): Boolean {
+    private fun populateQuestSpecifics(quest: QuestGraph) {
         playSe(AudioEvent.SE_MENU_CURSOR)
         populateQuestSpecificsFunction.invoke(quest)
-        return true
     }
 
 }

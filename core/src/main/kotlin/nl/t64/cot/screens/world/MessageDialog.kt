@@ -96,7 +96,11 @@ class MessageDialog(
         Gdx.input.inputProcessor = multiplexer
         Utils.setGamepadInputProcessor(multiplexer)
         playSe(AudioEvent.SE_CONVERSATION_NEXT)
-        actionAfterHide?.let { hideWithAction(it) } ?: dialog.hide()
+        if (actionAfterHide != null) {
+            hideWithAction(actionAfterHide!!)
+        } else {
+            dialog.hide()
+        }
     }
 
     private fun hideWithAction(action: () -> Unit) {

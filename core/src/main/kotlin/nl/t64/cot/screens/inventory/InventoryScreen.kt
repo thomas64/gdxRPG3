@@ -10,6 +10,7 @@ import nl.t64.cot.Utils.worldScreen
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
 import nl.t64.cot.components.battle.Character
+import nl.t64.cot.components.loot.Loot
 import nl.t64.cot.components.party.HeroItem
 import nl.t64.cot.components.party.abilities.ResourceType
 import nl.t64.cot.components.party.inventory.InventoryDatabase
@@ -321,11 +322,13 @@ class InventoryScreen : ParchmentScreen(), ConversationObserver {
     private fun tryToDropItem() {
         inventoryUI.stopTablesScrolling()
         if (inventoryUI.doSecondaryAction()) return
-        inventoryUI.getItemsToDrop()
-            ?.let {
-                playSe(AudioEvent.SE_DROP)
-                worldScreen.dropItems(it)
-            } ?: playSe(AudioEvent.SE_MENU_ERROR)
+        val itemsToDrop: Loot? = inventoryUI.getItemsToDrop()
+        if (itemsToDrop != null) {
+            playSe(AudioEvent.SE_DROP)
+            worldScreen.dropItems(itemsToDrop)
+        } else {
+            playSe(AudioEvent.SE_MENU_ERROR)
+        }
     }
 
     private fun tryToDismissHero() {

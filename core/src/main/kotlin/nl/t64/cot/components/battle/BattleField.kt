@@ -151,12 +151,13 @@ class BattleField(
     }
 
     private fun moveHero(allSpacesInTheChosenDirection: IntProgression) {
-        allSpacesInTheChosenDirection
-            .firstOrNull { heroSpaces[it] == null }
-            ?.let {
-                grid.moveHeroToSpace(currentParticipant.invoke(), it)
-                playSe(AudioEvent.SE_MENU_CURSOR)
-            } ?: playSe(AudioEvent.SE_MENU_ERROR)
+        val freeSpace: Int? = allSpacesInTheChosenDirection.firstOrNull { heroSpaces[it] == null }
+        if (freeSpace != null) {
+            grid.moveHeroToSpace(currentParticipant.invoke(), freeSpace)
+            playSe(AudioEvent.SE_MENU_CURSOR)
+        } else {
+            playSe(AudioEvent.SE_MENU_ERROR)
+        }
     }
 
     private fun isHeroStartingSpaceNextToEnemy(): Boolean {

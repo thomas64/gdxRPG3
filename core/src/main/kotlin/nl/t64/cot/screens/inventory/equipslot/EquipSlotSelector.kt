@@ -28,20 +28,22 @@ internal class EquipSlotSelector(
         itemSlot = equipSlotList[index]
     }
 
-    fun trySelectNewSlot(newIndex: Int) {
-        findItemSlotWithIndex(itemSlot.index + newIndex)?.let {
-            selectNewSlot(it)
-        } ?: trySelectNewSlot2(newIndex)
+    fun trySelectNewSlot(deltaIndex: Int) {
+        val newSlot: ItemSlot? = findItemSlotWithIndex(itemSlot.index + deltaIndex)
+        if (newSlot != null) {
+            selectNewSlot(newSlot)
+        } else {
+            trySelectSlotInNextColumn(deltaIndex)
+        }
     }
 
-    private fun trySelectNewSlot2(newIndex: Int) {
-        val newSelectedIndex = when {
-            newIndex > 0 -> itemSlot.index + newIndex + SIDE_STEP
-            else -> itemSlot.index + newIndex - SIDE_STEP
+    private fun trySelectSlotInNextColumn(deltaIndex: Int) {
+        val newSelectedIndex: Int = when {
+            deltaIndex > 0 -> itemSlot.index + deltaIndex + SIDE_STEP
+            else -> itemSlot.index + deltaIndex - SIDE_STEP
         }
-        findItemSlotWithIndex(newSelectedIndex)?.let {
-            selectNewSlot(it)
-        }
+        findItemSlotWithIndex(newSelectedIndex)
+            ?.let { selectNewSlot(it) }
     }
 
     private fun selectNewSlot(newSlot: ItemSlot) {
