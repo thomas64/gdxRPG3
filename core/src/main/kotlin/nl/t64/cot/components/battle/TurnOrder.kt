@@ -2,27 +2,22 @@ package nl.t64.cot.components.battle
 
 
 private const val TURN_THRESHOLD: Int = 200
-internal const val DELAY_TICK_COST: Int = 2
+internal const val DELAY_TICKS_PER_TURN: Int = 2
 
 /**
- * The rules of who acts when: every participant's turn counter, the order of the participants and the one that
- * resumes after a delay. Nothing else (AP, effects) lives here, so the forecast can play the very same rules out
+ * The rules of who acts when: every participant's turn counter, the order of the participants and the ones that wait
+ * to resume after a delay. Nothing else (AP, effects) lives here, so the forecast can play the very same rules out
  * on a copy without touching the real battle.
  */
-internal class TurnOrder private constructor(
-    private val order: MutableList<Participant>,
-    private val counters: MutableMap<Participant, Int>,
-    // A participant that delayed and resumes its turn right after the one that is acting now.
-    private var waitingParticipant: Participant?
-) {
-    constructor(participants: List<Participant>) : this(participants.toMutableList(), mutableMapOf(), null)
+internal class TurnOrder(participants: List<Participant>) {
+
+    private val order: MutableList<Participant> = participants.toMutableList()
+    private val counters: MutableMap<Participant, Int> = mutableMapOf()
+    private val waitingParticipants: MutableList<WaitingParticipant> = mutableListOf()
+    private var hasCurrentFinishedTurn: Boolean = false
 
     val participants: List<Participant> = order
     val current: Participant get() = order.first()
-
-    fun copy(): TurnOrder {
-        return TurnOrder(order.toMutableList(), counters.toMutableMap(), waitingParticipant)
-    }
 
     fun counterOf(participant: Participant): Int {
         return counters.getValue(participant)
@@ -34,30 +29,52 @@ internal class TurnOrder private constructor(
         sortByTurnOrder()
     }
 
-    fun finishTurnOfCurrent() {
-        lowerCounterOf(current, TURN_THRESHOLD)
+    fun letCurrentWaitFor(turnsToWait: Int) {
+        val delayingParticipant: Participant = current
+        val delayTicks: Int = DELAY_TICKS_PER_TURN * turnsToWait
+        lowerCounterOf(delayingParticipant, delayingParticipant.turnCounterGain * delayTicks)
+        passTurnOfCurrent()
+        waitingParticipants.add(WaitingParticipant(delayingParticipant, turnsToWait))
+        startNextTurn()
     }
 
-    fun startNextTurn() {
-        val waiting: Participant? = waitingParticipant
-        if (waiting != null) {
-            waitingParticipant = null
-            moveToFront(waiting)
-        } else {
-            tickUntilOneIsReady(order)
-            sortByTurnOrder()
+    fun forecastParticipantsToWaitFor(count: Int): List<Participant> {
+        val simulation: TurnOrder = copy()
+        simulation.passTurnOfCurrent()
+        simulation.letWaitForever(current)
+
+        val participantsToWaitFor: MutableList<Participant> = mutableListOf()
+        repeat(count) {
+            simulation.startNextTurn()
+            participantsToWaitFor.add(simulation.current)
+            simulation.finishTurnOfCurrent()
+        }
+        return participantsToWaitFor
+    }
+
+    fun copy(): TurnOrder {
+        return TurnOrder(order).also {
+            it.counters.putAll(counters)
+            it.waitingParticipants.addAll(waitingParticipants.map { waitingParticipant -> waitingParticipant.copy() })
+            it.hasCurrentFinishedTurn = hasCurrentFinishedTurn
         }
     }
 
-    // The delaying participant lets the next one in line go first and resumes its turn right after it. The tick cost
-    // only pushes back its next real turn. Time passes for everyone alike (the delayer keeps ticking too) and nobody's
-    // counter is raised artificially, so delaying never gains tempo.
-    fun delayCurrent() {
-        val delayingParticipant: Participant = current
-        lowerCounterOf(delayingParticipant, delayingParticipant.turnCounterGain * DELAY_TICK_COST)
-        val nextParticipant: Participant = waitingParticipant ?: findNextInLineExcept(delayingParticipant)
-        waitingParticipant = delayingParticipant
-        moveToFront(nextParticipant)
+    fun finishTurnOfCurrent() {
+        lowerCounterOf(current, TURN_THRESHOLD)
+        passTurnOfCurrent()
+        hasCurrentFinishedTurn = true
+    }
+
+    fun startNextTurn() {
+        hasCurrentFinishedTurn = false
+        val resumingParticipant: WaitingParticipant? = waitingParticipants.lastOrNull { it.isReady }
+        if (resumingParticipant != null) {
+            waitingParticipants.remove(resumingParticipant)
+            moveToFront(resumingParticipant.participant)
+        } else {
+            moveToFront(findNextInLineThatIsNotWaiting())
+        }
     }
 
     fun pushBack(participant: Participant) {
@@ -65,22 +82,64 @@ internal class TurnOrder private constructor(
     }
 
     fun remove(participant: Participant) {
+        moveUpWaitingParticipantsPastTurnsOf(participant)
         order.remove(participant)
         counters.remove(participant)
-        if (waitingParticipant == participant) waitingParticipant = null
+        waitingParticipants.removeAll { it.participant == participant }
     }
 
-    private fun findNextInLineExcept(delayingParticipant: Participant): Participant {
-        val others: List<Participant> = order.filterNot { it == delayingParticipant }
-        tickUntilOneIsReady(others)
+    private fun passTurnOfCurrent() {
+        waitingParticipants
+            .filterNot { it.isReady }
+            .forEach { it.turnsLeftToWait-- }
+    }
+
+    private fun moveUpWaitingParticipantsPastTurnsOf(removed: Participant) {
+        val longestWait: Int = waitingParticipants.maxOfOrNull { it.turnsLeftToWait } ?: return
+        val turnsBeforeLongestWait: List<Participant> = forecastTurnsToFinish(longestWait)
+        waitingParticipants.forEach { waitingParticipant ->
+            val turnsOfRemovedBeforeWaiting: Int =
+                turnsBeforeLongestWait.take(waitingParticipant.turnsLeftToWait).count { it == removed }
+            waitingParticipant.turnsLeftToWait -= turnsOfRemovedBeforeWaiting
+        }
+    }
+
+    private fun forecastTurnsToFinish(count: Int): List<Participant> {
+        val simulation: TurnOrder = copy()
+        val turnsToFinish: MutableList<Participant> = mutableListOf()
+        if (!simulation.hasCurrentFinishedTurn) {
+            turnsToFinish.add(simulation.current)
+            simulation.finishTurnOfCurrent()
+        }
+        while (turnsToFinish.size < count) {
+            simulation.startNextTurn()
+            turnsToFinish.add(simulation.current)
+            simulation.finishTurnOfCurrent()
+        }
+        return turnsToFinish
+    }
+
+    // A wait that never ends, so it never resumes. Only meant for a simulation.
+    private fun letWaitForever(participant: Participant) {
+        waitingParticipants.add(WaitingParticipant(participant, Int.MAX_VALUE))
+    }
+
+    private fun findNextInLineThatIsNotWaiting(): Participant {
+        val notWaiting: List<Participant> = order.filterNot { it.isWaiting() }
+        tickUntilOneIsReady(notWaiting)
         sortByTurnOrder()
-        return order.first { it != delayingParticipant }
+        return order.first { !it.isWaiting() }
     }
 
-    // Everybody ticks, but only the given candidates count as the ones to wait for.
+    private fun Participant.isWaiting(): Boolean {
+        return waitingParticipants.any { it.participant == this }
+    }
+
+    // The waiting ones do not tick: the time they wait is lost.
     private fun tickUntilOneIsReady(candidates: List<Participant>) {
         while (candidates.none { counterOf(it) >= TURN_THRESHOLD }) {
-            order.forEach { counters[it] = counterOf(it) + it.turnCounterGain }
+            order.filterNot { it.isWaiting() }
+                .forEach { counters[it] = counterOf(it) + it.turnCounterGain }
         }
     }
 
@@ -97,6 +156,13 @@ internal class TurnOrder private constructor(
     private fun moveToFront(participant: Participant) {
         order.remove(participant)
         order.add(0, participant)
+    }
+
+    private data class WaitingParticipant(
+        val participant: Participant,
+        var turnsLeftToWait: Int
+    ) {
+        val isReady: Boolean get() = turnsLeftToWait == 0
     }
 
 }

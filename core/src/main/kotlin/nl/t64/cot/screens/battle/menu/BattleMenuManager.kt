@@ -33,6 +33,7 @@ class BattleMenuManager(
     private val turnManager: TurnManager,
     private val battleField: BattleField,
     private val currentParticipant: () -> Participant,
+    private val visionSlots: () -> Int,
     private val menuHandlers: BattleMenuHandlers
 ) {
 
@@ -65,6 +66,7 @@ class BattleMenuManager(
     private val actionMoveListener = SelectMoveListener(battleField::moveHeroLeft, battleField::moveHeroRight, menuHandlers.confirmMovement, ::goBack)
     private val stealthMovementListener = SelectMoveListener(battleField::moveHeroLeftWithStealth, battleField::moveHeroRightWithStealth, menuHandlers.confirmStealthMovement, battleField::cancelMovement)
     private val actionSwapListener = SelectHeroListener(menuHandlers.trySwapWith, ::goBack)
+    private val actionDelayListener = SelectDelayListener(menuHandlers.delayTurnConfirmed, ::goBack)
     private val preBattlePotionListener = SelectPotionListener(::aPotionIsSelectedInPreBattle, ::goBack)
     private val actionPotionListener = SelectPotionListener(menuHandlers.showConfirmPotionDialog, ::goBack)
 
@@ -169,6 +171,11 @@ class BattleMenuManager(
     private fun showSwapTable() {
         val allies: List<Participant> = battleField.getSwappableAlliesOfActingHero()
         showTable(menuBuilder.createButtonTableHero(allies, 0), actionSwapListener)
+    }
+
+    private fun showDelayTable() {
+        val namesToWaitFor: List<String> = getParticipantsToWaitFor().map { it.character.name }
+        showTable(menuBuilder.createButtonTableDelay(namesToWaitFor), actionDelayListener)
     }
 
     private fun showActionTable() {
@@ -289,7 +296,7 @@ class BattleMenuManager(
         val canSwap: Boolean = currentAp >= SWAP_AP && battleField.getSwappableAlliesOfActingHero().isNotEmpty()
         val canSwitchEquipment: Boolean = currentAp >= SWITCH_WEAPON_AP
         val canDrinkPotion: Boolean = currentAp >= POTION_AP
-        val canDelayTurn: Boolean = currentAp >= 1
+        val canDelayTurn: Boolean = currentAp >= 1 && getParticipantsToWaitFor().isNotEmpty()
         val canPushOn: Boolean = currentSp >= PUSH_ON_SP && !participant.isPerforming && !participant.hasFailedToFlee
         val canFlee: Boolean = currentAp >= fleeAp
         val canRest: Boolean = currentAp >= REST_AP
@@ -302,7 +309,7 @@ class BattleMenuManager(
             BattleMenuOption("Swap",       "$SWAP_AP AP",          canSwap,            { openSubMenuFromMainMenu(::showSwapTable) }),
             BattleMenuOption("Equipment",  "$SWITCH_WEAPON_AP AP", canSwitchEquipment, { openSubMenuFromMainMenu(::showActionWeaponTable) }),
             BattleMenuOption("Potion",     "$POTION_AP AP",        canDrinkPotion,     { openSubMenuFromMainMenu { showPotionTable(actionPotionListener) } }),
-            BattleMenuOption("Delay turn", "",                     canDelayTurn,       menuHandlers.showDelayTurnDialog),
+            BattleMenuOption("Delay turn", "",                     canDelayTurn,       { openSubMenuFromMainMenu(::showDelayTable) }),
             BattleMenuOption("Push on",    "$PUSH_ON_SP SP",       canPushOn,          menuHandlers.showPushOnDialog),
             BattleMenuOption("Flee",       "$fleeAp AP",           canFlee,            menuHandlers.showFleeDialog),
             BattleMenuOption("Preview",    "",                     true,               { openSubMenuFromMainMenu(::showPreviewAttackTable) }),
@@ -366,6 +373,10 @@ class BattleMenuManager(
 
     private fun isOutOfAp(): Boolean {
         return currentParticipant.invoke().currentAP <= 0
+    }
+
+    private fun getParticipantsToWaitFor(): List<Participant> {
+        return turnManager.getParticipantsToWaitFor(visionSlots.invoke())
     }
 
     private fun Participant.getCheapestUsableAttackAp(areEnemiesInRange: Boolean): Int {

@@ -130,7 +130,7 @@ class BattleScreen : Screen {
 
         battleField = BattleField(turnManager.participants, ::currentParticipant)
         battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState)
-        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::currentParticipant, createMenuHandlers())
+        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::currentParticipant, ::getVisionSlots, createMenuHandlers())
         dialogManager = BattleDialogManager(stage, turnManager, ::currentParticipant, battleState)
         confirmManager = BattleConfirmManager(stage, turnManager, battleHud::battleFieldTable, ::currentParticipant, battleState)
         attackOutcomeManager = AttackOutcomeManager(stage, turnManager, battleState)
@@ -165,6 +165,7 @@ class BattleScreen : Screen {
                                   "guide_event_battle_ap",
                                   "guide_event_battle_turn_order",
                                   "guide_event_battle_turn_order_visibility",
+                                  "guide_event_battle_delay_turn",
                                   "guide_event_battle_special",
                                   "guide_event_battle_durability"),
                            if (gameData.party.getAllHeroesAlive().size > 1)
@@ -219,9 +220,12 @@ class BattleScreen : Screen {
     private fun updateAllTables() {
         battleHud.updateHeroTable(gameData.party.getAllHeroes(), turnManager::getDisplayedApOf, turnManager::hasFled)
         battleHud.updateEnemyTable(enemies.getAll(), turnManager::getDisplayedApOf)
-        val visionSlots = (gameData.party.size + 2) + gameData.inventory.getTotalOfItem("vision_thingy")
-        battleHud.updateTurnTable(turnManager, visionSlots)
+        battleHud.updateTurnTable(turnManager, getVisionSlots())
         battleHud.updateBattleField(battleField)
+    }
+
+    private fun getVisionSlots(): Int {
+        return (gameData.party.size + 2) + gameData.inventory.getTotalOfItem("vision_thingy")
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -387,10 +391,6 @@ class BattleScreen : Screen {
                                       onConfirmed = { swapConfirmed(it) })
     }
 
-    private fun showDelayTurnDialog() {
-        dialogManager.showDelayTurnDialog(onConfirmed = { delayTurnConfirmed() })
-    }
-
     private fun showPushOnDialog() {
         dialogManager.showPushOnDialog(onConfirmed = { pushOnConfirmed(it) })
     }
@@ -454,9 +454,9 @@ class BattleScreen : Screen {
         confirmManager.swapConfirmed(swapAction)
     }
 
-    private fun delayTurnConfirmed() {
+    private fun delayTurnConfirmed(turnsToWait: Int) {
         menuManager.closeMenu()
-        confirmManager.delayTurnConfirmed()
+        confirmManager.delayTurnConfirmed(turnsToWait)
     }
 
     private fun pushOnConfirmed(pushOnAction: PushOnAction) {
@@ -642,7 +642,7 @@ class BattleScreen : Screen {
             showInventoryScreen = ::showInventoryScreen,
             showFleeDialog = ::showFleeDialog,
             trySwapWith = ::trySwapWith,
-            showDelayTurnDialog = ::showDelayTurnDialog,
+            delayTurnConfirmed = ::delayTurnConfirmed,
             showPushOnDialog = ::showPushOnDialog,
             showConfirmRestDialog = ::showConfirmRestDialog,
             endTurn = ::endTurn,

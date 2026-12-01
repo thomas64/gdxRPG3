@@ -78,6 +78,17 @@
       "Specific items will also increase this amount."
     ]
   },
+  "guide_event_battle_delay_turn"           : {
+    "type": "tutorial",
+    "text": [
+      "With [BLUE]Delay turn[BLACK] you can let others act first.",
+      "Choose from the upcoming turns after whom",
+      "you want to continue. You keep your current AP.",
+      "",
+      "The longer you delay, the later your next",
+      "turn after your delayed turn will come."
+    ]
+  },
   "guide_event_battle_special"              : {
     "type": "tutorial",
     "text": [

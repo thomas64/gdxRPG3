@@ -79,6 +79,10 @@ class BattleMenuBuilder {
         return createStyledEmptyList<String>().fillWithTargets(enemies, selectedIndex).toTargetTable()
     }
 
+    fun createButtonTableDelay(participants: List<String>): Table {
+        return createStyledEmptyList<BattleTurnItem>().fillWithTargets(participants).toDelayTable()
+    }
+
     fun createButtonTablePotion(potions: List<InventoryItem>): Table {
         return createStyledEmptyList<BattlePotionItem>().fillWithPotions(potions).toPotionTable()
     }
@@ -121,6 +125,16 @@ class BattleMenuBuilder {
         enemies.forEach { items.add(it) }
         items.add("Back")
         this.selectedIndex = selectedIndex
+        return this
+    }
+
+    private fun GdxList<BattleTurnItem>.fillWithTargets(participants: List<String>): GdxList<BattleTurnItem> {
+        val allItems: List<BattleTurnItem> = buildList {
+            addAll(participants.map { BattleTurnItem(it) })
+            add(BattleTurnItem("Back"))
+        }
+        this.setItems(*allItems.toTypedArray())
+        this.selectedIndex = 0
         return this
     }
 
@@ -196,6 +210,14 @@ class BattleMenuBuilder {
         return createSelectionTable().apply {
             add("Select Target:").padBottom(10f).row()
             finish(listWithTargets)
+        }
+    }
+
+    private fun GdxList<BattleTurnItem>.toDelayTable(): Table {
+        val listWithParticipants = this
+        return createSelectionTable().apply {
+            add("Delay until after:").padBottom(10f).row()
+            finish(listWithParticipants)
         }
     }
 

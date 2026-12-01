@@ -172,20 +172,6 @@ class BattleDialogManager(
         }
     }
 
-    fun showDelayTurnDialog(
-        onConfirmed: () -> Unit
-    ) {
-        val delayTurnAction = DelayTurnAction(currentParticipant.invoke())
-        val (isAble, message) = delayTurnAction.isAble()
-        if (!isAble) {
-            val dialog = MessageDialog(message)
-            dialog.show(stage, AudioEvent.SE_MENU_ERROR)
-        } else {
-            val dialog = QuestionDialog(message) { onConfirmed.invoke() }
-            dialog.show(stage, AudioEvent.SE_MENU_CONFIRM, 0)
-        }
-    }
-
     fun swapOrShowError(
         swapAction: SwapAction,
         onConfirmed: (SwapAction) -> Unit

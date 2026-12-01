@@ -9,11 +9,90 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
 
+private const val VISIBLE_TURNS: Int = 8
+
 internal class TurnManagerDelayTest {
 
-    private fun stats(speed: Int): StatContainer {
-        val ranks: Map<String, Int> = StatItemId.entries.associate { it.name to 10 } + (StatItemId.SPEED.name to speed)
-        return StatContainer(ranks)
+    @Test
+    fun `when delaying after the first in line, should resume right after it`() {
+        val turnManager: TurnManager = createTurnManager()
+        val delayer: String = turnManager.currentName()
+        val first: String = turnManager.namesToWaitFor()[0]
+        turnManager.delayTurn(1)
+
+        assertThat(turnManager.realOrder(2)).containsExactly(first, delayer)
+    }
+
+    @Test
+    fun `when delaying after the second in line, should resume right after it`() {
+        val turnManager: TurnManager = createTurnManager()
+        val delayer: String = turnManager.currentName()
+        val (first: String, second: String) = turnManager.namesToWaitFor()
+        turnManager.delayTurn(2)
+
+        assertThat(turnManager.realOrder(3)).containsExactly(first, second, delayer)
+    }
+
+    @Test
+    fun `when delaying, forecast should match the real order`() {
+        val turnManager: TurnManager = createTurnManager()
+        turnManager.delayTurn(2)
+        val forecast: List<String> = turnManager.simulateForecast(VISIBLE_TURNS).map { it.character.name }
+
+        assertThat(turnManager.realOrder(VISIBLE_TURNS)).isEqualTo(forecast)
+    }
+
+    @Test
+    fun `when delaying, should stand still while waiting and pay the tick cost on top`() {
+        val turnManager: TurnManager = createTurnManager()
+        val delayer: Participant = turnManager.currentParticipant
+        val firstInLine: Participant = turnManager.getParticipantsToWaitFor(VISIBLE_TURNS)[0]
+        val bystander: Participant = turnManager.participants.first { it != delayer && it != firstInLine }
+        val delayerCounterBefore: Int = turnManager.turnCounterOf(delayer)
+        val bystanderCounterBefore: Int = turnManager.turnCounterOf(bystander)
+
+        turnManager.delayTurn(1)
+        turnManager.setNextTurn()
+
+        assertThat(turnManager.turnCounterOf(bystander)).isGreaterThan(bystanderCounterBefore)
+        val ticksLost: Int = (delayerCounterBefore - turnManager.turnCounterOf(delayer)) / delayer.turnCounterGain
+        assertThat(ticksLost).isEqualTo(DELAY_TICKS_PER_TURN)
+    }
+
+    @Test
+    fun `when the turn right before a waiting participant is delayed, should let the waiting one move up`() {
+        val turnManager: TurnManager = createTurnManager()
+        val firstDelayer: String = turnManager.currentName()
+        turnManager.delayTurn(1)
+        val secondDelayer: String = turnManager.currentName()
+        val (first: String, second: String) = turnManager.namesToWaitFor()
+        assertThat(first).isEqualTo(firstDelayer)
+        turnManager.delayTurn(2)
+
+        assertThat(turnManager.realOrder(3)).containsExactly(firstDelayer, second, secondDelayer)
+    }
+
+    @Test
+    fun `when delaying to the same place as a waiting participant, should go directly after the chosen turn`() {
+        val turnManager: TurnManager = createTurnManager()
+        val firstDelayer: String = turnManager.currentName()
+        turnManager.delayTurn(2)
+        val secondDelayer: String = turnManager.currentName()
+        val (first: String, second: String) = turnManager.namesToWaitFor()
+        assertThat(second).isEqualTo(firstDelayer)
+        turnManager.delayTurn(1)
+
+        assertThat(turnManager.realOrder(3)).containsExactly(first, secondDelayer, firstDelayer)
+    }
+
+    @Test
+    fun `when two delay, forecast should match the real order`() {
+        val turnManager: TurnManager = createTurnManager()
+        turnManager.delayTurn(2)
+        turnManager.delayTurn(1)
+        val forecast: List<String> = turnManager.simulateForecast(VISIBLE_TURNS).map { it.character.name }
+
+        assertThat(turnManager.realOrder(VISIBLE_TURNS)).isEqualTo(forecast)
     }
 
     private fun createTurnManager(): TurnManager {
@@ -25,60 +104,24 @@ internal class TurnManagerDelayTest {
         return TurnManager(heroes, enemies).apply { startFirstTurn() }
     }
 
-    private fun TurnManager.currentName(): String = currentParticipant.character.name
-
-    @Test
-    fun `when delaying, should resume right after the next one in line`() {
-        val turnManager = createTurnManager()
-        val delayer: String = turnManager.currentName()
-        turnManager.delayTurn()
-        val next: String = turnManager.currentName()
-        assertThat(next).isNotEqualTo(delayer)
-
-        turnManager.setNextTurn()
-        assertThat(turnManager.currentName()).isEqualTo(delayer)
+    private fun stats(speed: Int): StatContainer {
+        val ranks: Map<String, Int> = StatItemId.entries.associate { it.name to 10 } + (StatItemId.SPEED.name to speed)
+        return StatContainer(ranks)
     }
 
-    @Test
-    fun `when delaying, forecast should match the real order`() {
-        val turnManager = createTurnManager()
-        turnManager.delayTurn()
-        val forecast: List<String> = turnManager.simulateForecast(8).map { it.character.name }
+    private fun TurnManager.namesToWaitFor(): List<String> {
+        return getParticipantsToWaitFor(VISIBLE_TURNS).map { it.character.name }
+    }
 
-        val real: MutableList<String> = mutableListOf(turnManager.currentName())
-        repeat(7) {
-            turnManager.setNextTurn()
-            real.add(turnManager.currentName())
+    private fun TurnManager.realOrder(count: Int): List<String> {
+        val real: MutableList<String> = mutableListOf(currentName())
+        repeat(count - 1) {
+            setNextTurn()
+            real.add(currentName())
         }
-        assertThat(real).isEqualTo(forecast)
+        return real
     }
 
-    @Test
-    fun `when delaying, should only lose the tick cost and never gain tempo`() {
-        val withDelay = createTurnManager()
-        val without = createTurnManager()
-        val delayer: Participant = withDelay.currentParticipant
-        val same: Participant = without.currentParticipant
-
-        withDelay.delayTurn()
-        withDelay.setNextTurn()     // the next one in line acts
-        withDelay.setNextTurn()     // the delayer resumes and ends its turn
-        without.setNextTurn()       // ends its turn right away
-        without.setNextTurn()       // the next one in line acts
-
-        val counterDifference: Int = without.turnCounterOf(same) - withDelay.turnCounterOf(delayer)
-        val ticksLost: Int = counterDifference / delayer.turnCounterGain
-        assertThat(ticksLost).isEqualTo(DELAY_TICK_COST)
-    }
-
-    @Test
-    fun `when two heroes delay back and forth, should never gain tempo`() {
-        val turnManager = createTurnManager()
-        val first: Participant = turnManager.currentParticipant
-        val counterBefore: Int = turnManager.turnCounterOf(first)
-        repeat(10) { turnManager.delayTurn() }
-
-        assertThat(turnManager.participants.all { turnManager.turnCounterOf(it) <= counterBefore }).isTrue()
-    }
+    private fun TurnManager.currentName(): String = currentParticipant.character.name
 
 }

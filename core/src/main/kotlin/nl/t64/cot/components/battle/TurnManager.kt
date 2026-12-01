@@ -31,6 +31,11 @@ class TurnManager(
         return participants.filterNot { it.isHero }
     }
 
+    fun getParticipantsToWaitFor(visibleTurns: Int): List<Participant> {
+        val turnsBeforeOwnNextTurn: Int = simulateForecast(visibleTurns).drop(1).takeWhile { it != currentParticipant }.size
+        return turnOrder.forecastParticipantsToWaitFor(turnsBeforeOwnNextTurn)
+    }
+
     // Plays the real turn order rules out on a copy, so the forecast always matches the real order.
     fun simulateForecast(count: Int): List<Participant> {
         val simulation: TurnOrder = turnOrder.copy()
@@ -69,15 +74,15 @@ class TurnManager(
     }
 
     fun removeKilledParticipants() {
+        val deadEnemies: List<Participant> = getOnlyEnemies().filter { it.character.isDead }
         val deadHeroes: List<Participant> = getOnlyHeroes().filter { it.character.isDead }
-        if (deadHeroes.any { it.isPerforming }) troubadourEffects.removeFromAllParticipants()
-        deadHeroes.forEach { it.resetAllTemporaryBattleEffects() }
-        participants.filter { it.character.isDead }.forEach { turnOrder.remove(it) }
+        deadEnemies.forEach { turnOrder.remove(it) }
+        deadHeroes.forEach { it.removeFromBattle() }
     }
 
     fun fleeHero(): Participant {
         val heroToFlee: Participant = currentParticipant
-        heroToFlee.remove()
+        heroToFlee.fleeFromBattle()
         if (getOnlyHeroes().isNotEmpty()) {
             startTurnOfNextParticipant()
         }
@@ -92,9 +97,9 @@ class TurnManager(
         return getOnlyHeroes().map { it.character as HeroItem }
     }
 
-    fun delayTurn() {
+    fun delayTurn(turnsToWait: Int) {
         currentParticipant.markAsDelaying()
-        turnOrder.delayCurrent()
+        turnOrder.letCurrentWaitFor(turnsToWait)
         beginTurnOfCurrent()
     }
 
@@ -129,13 +134,17 @@ class TurnManager(
         troubadourEffects.possibleApply()
     }
 
-    private fun Participant.remove() {
+    private fun Participant.fleeFromBattle() {
+        this.removeFromBattle()
+        fledParticipants.add(this)
+    }
+
+    private fun Participant.removeFromBattle() {
+        turnOrder.remove(this)
         if (this.isPerforming) {
             troubadourEffects.removeFromAllParticipants()
         }
         this.resetAllTemporaryBattleEffects()
-        turnOrder.remove(this)
-        fledParticipants.add(this)
     }
 
     private fun createParticipants(heroes: List<HeroItem>, enemies: List<EnemyItem>): List<Participant> {
