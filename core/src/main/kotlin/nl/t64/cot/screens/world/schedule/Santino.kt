@@ -91,13 +91,13 @@ class Santino : EntitySchedule() {
         SchedulePart("lastdenn_house_mayor", "13:50", "14:05", NORTH, WALKING,  "santino17",       "santino18",       "santino_busy_errand",      conditions = listOf("!is_garrin_possessed")),
 
         // has reignald not been recruited
-        SchedulePart("lastdenn_house_mayor", "14:05", "14:15", NORTH, IMMOBILE, "santino18",       "santino18",       "santino_to_reignald",      StateIcon.TALK, conditions = listOf("!is_garrin_possessed", "!is_reignald_recruited")),
-        SchedulePart("lastdenn_house_mayor", "14:15", "14:20", EAST,  WALKING,  "santino18",       "santino19",       "santino_busy_errand",      conditions = listOf("!is_garrin_possessed", "!is_reignald_recruited")),
+        SchedulePart("lastdenn_house_mayor", "14:05", "14:15", NORTH, IMMOBILE, "santino18",       "santino18",       "santino_to_reignald",      StateIcon.TALK, conditions = listOf("!is_garrin_possessed", "_recruited_!reignald")),
+        SchedulePart("lastdenn_house_mayor", "14:15", "14:20", EAST,  WALKING,  "santino18",       "santino19",       "santino_busy_errand",      conditions = listOf("!is_garrin_possessed", "_recruited_!reignald")),
 
         // has reignald been recruited
-        SchedulePart("lastdenn_house_mayor", "14:05", "14:08", EAST,  WALKING,  "santino18",       "santino18b",      "santino_busy_errand",      conditions = listOf("!is_garrin_possessed", "is_reignald_recruited")),
-        SchedulePart("lastdenn_house_mayor", "14:08", "14:18", NORTH, IMMOBILE, "santino18b",      "santino18b",      "santino_to_mayor_guard",   StateIcon.TALK, conditions = listOf("!is_garrin_possessed", "is_reignald_recruited")),
-        SchedulePart("lastdenn_house_mayor", "14:18", "14:20", EAST,  WALKING,  "santino18b",      "santino19",       "santino_busy_errand",      conditions = listOf("!is_garrin_possessed", "is_reignald_recruited")),
+        SchedulePart("lastdenn_house_mayor", "14:05", "14:08", EAST,  WALKING,  "santino18",       "santino18b",      "santino_busy_errand",      conditions = listOf("!is_garrin_possessed", "_recruited_reignald")),
+        SchedulePart("lastdenn_house_mayor", "14:08", "14:18", NORTH, IMMOBILE, "santino18b",      "santino18b",      "santino_to_mayor_guard",   StateIcon.TALK, conditions = listOf("!is_garrin_possessed", "_recruited_reignald")),
+        SchedulePart("lastdenn_house_mayor", "14:18", "14:20", EAST,  WALKING,  "santino18b",      "santino19",       "santino_busy_errand",      conditions = listOf("!is_garrin_possessed", "_recruited_reignald")),
 
         SchedulePart("lastdenn_house_mayor", "14:20", "14:25", NORTH, WALKING,  "santino19",       "santino20",       "",                         conditions = listOf("!is_garrin_possessed")),
         SchedulePart("lastdenn_house_mayor", "14:25", "14:27", EAST,  WALKING,  "santino20",       "santino21",       "",                         conditions = listOf("!is_garrin_possessed")),

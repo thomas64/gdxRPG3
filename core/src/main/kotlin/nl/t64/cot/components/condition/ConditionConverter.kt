@@ -121,6 +121,20 @@ object ConditionConverter {
         }
     }
 
+    fun isMeetingRecruitedCondition(conditionId: String): Boolean {
+        return when {
+            conditionId.contains("_recruited_!") -> {
+                val heroId: String = conditionId.substringAfter("_recruited_!")
+                !hasHeroBeenRecruited(heroId)
+            }
+            conditionId.contains("_recruited_") -> {
+                val heroId: String = conditionId.substringAfter("_recruited_")
+                hasHeroBeenRecruited(heroId)
+            }
+            else -> throw IllegalArgumentException("No defined state found.")
+        }
+    }
+
     private fun getQuestGraph(conditionId: String, questId: String?): QuestGraph {
         return when {
             conditionId.contains("_q_this") -> gameData.quests.getQuestById(questId!!)
@@ -260,6 +274,12 @@ object ConditionConverter {
             conditionId.contains("_<_") -> combinedAmount < requestedAmount
             else -> throw IllegalArgumentException("No defined operator found.")
         }
+    }
+
+    private fun hasHeroBeenRecruited(heroId: String): Boolean {
+        return !gameData.heroes.contains(heroId)
+            || gameData.party.contains(heroId)
+            || gameData.heroes.getCertainHero(heroId).hasBeenRecruited
     }
 
 }

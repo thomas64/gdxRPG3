@@ -56,8 +56,6 @@ object ConditionDatabase {
         "is_garrin_possessed"           to { isGarrinPossessed },
         "!is_garrin_possessed"          to { !isGarrinPossessed },
         "witnessed_garrin_possession"   to { gameData.cutscenes.isPlayedThisCycle(ScreenType.SCENE_GHOST_POSSESSES_GARRIN) },
-        "is_reignald_recruited"         to { hasReignaldBeenRecruited },
-        "!is_reignald_recruited"        to { !hasReignaldBeenRecruited },
         "is_lastdenn_cell_locked"       to { gameData.doors.getDoor("door_lastdenn_jail_b1").isLocked },
         "should_guard_be_giving_key"    to { shouldGuardBeGivingKey },
         "is_raining"                    to { RainCycle.isRaining() },
@@ -100,6 +98,8 @@ object ConditionDatabase {
             ConditionConverter.isMeetingLootCondition(conditionId)
         } else if (conditionId.contains("_hero_")) {
             ConditionConverter.isMeetingHeroCondition(conditionId)
+        } else if (conditionId.contains("_recruited_")) {
+            ConditionConverter.isMeetingRecruitedCondition(conditionId)
         } else {
             if (conditionId.startsWith("ii_")) {
                 conditions[conditionId.removePrefix("ii_")]!!.invoke()
@@ -136,10 +136,6 @@ object ConditionDatabase {
         get() = !gameData.inventory.contains("key_lastdenn_jail")
             && ("_c_==_a_q_quest_lastdenn_ryiah".isTrue()
                 || ("_r_==_a_q_quest_lastdenn_ryiah".isTrue() && "_c_!=_f_q_quest_lastdenn_ryiah".isTrue()))
-    private val hasReignaldBeenRecruited
-        get() = !gameData.heroes.contains("reignald")
-            || gameData.party.contains("reignald")
-            || gameData.heroes.getCertainHero("reignald").hasBeenRecruited
     private val isGarrinPossessed
         get() = gameData.quests.getQuestById("quest_lastdenn_garrin").tasks["2"]!!.isComplete.not() // "_2_"
 
