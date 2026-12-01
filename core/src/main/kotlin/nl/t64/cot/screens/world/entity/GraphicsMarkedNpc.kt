@@ -3,7 +3,7 @@ package nl.t64.cot.screens.world.entity
 import com.badlogic.gdx.graphics.g2d.Batch
 
 
-class GraphicsRecruitableHero(spriteId: String) : GraphicsNpc(spriteId) {
+class GraphicsMarkedNpc(spriteId: String) : GraphicsNpc(spriteId) {
 
     private val recruitMarker = RecruitMarker()
 

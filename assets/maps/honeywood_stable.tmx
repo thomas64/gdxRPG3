@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.11" tiledversion="1.12.1" orientation="orthogonal" renderorder="right-down" width="50" height="40" tilewidth="24" tileheight="24" infinite="0" nextlayerid="18" nextobjectid="94">
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="50" height="40" tilewidth="24" tileheight="24" infinite="0" nextlayerid="18" nextobjectid="94">
  <properties>
   <property name="bgm" value="bgm_house"/>
   <property name="step_sound" value="sand"/>
@@ -178,6 +178,7 @@
    <properties>
     <property name="condition" value="alone_in_party, _time_before_10:01"/>
     <property name="conversation" value="quest_luana_before_10"/>
+    <property name="hasRecruitMarker" type="bool" value="true"/>
    </properties>
   </object>
   <object id="60" name="woman05" type="w" x="720" y="408" width="48" height="24">

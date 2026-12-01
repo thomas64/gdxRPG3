@@ -21,6 +21,7 @@ open class GameMapNpc(rectObject: RectangleMapObject) : GameMapObject(rectObject
     val conditions: List<String> = createConditions(rectObject)
     val position: Vector2 get() = Vector2(rectangle.x, rectangle.y)
     val isEnemy: Boolean = createIsEnemy(rectObject)
+    val hasRecruitMarker: Boolean = createHasRecruitMarker(rectObject)
     val wanderBoxSize: Float = createWanderBoxSize(rectObject)
 
     open fun isMeetingConditions(): Boolean {
@@ -53,6 +54,10 @@ open class GameMapNpc(rectObject: RectangleMapObject) : GameMapObject(rectObject
 
     private fun createIsEnemy(rectObject: RectangleMapObject): Boolean {
         return rectObject.property("isEnemy", false)
+    }
+
+    private fun createHasRecruitMarker(rectObject: RectangleMapObject): Boolean {
+        return rectObject.property("hasRecruitMarker", false)
     }
 
     private fun createWanderBoxSize(rectObject: RectangleMapObject): Float {

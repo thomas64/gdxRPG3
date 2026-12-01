@@ -43,10 +43,10 @@ internal class NpcEntitiesLoader(private val currentMap: GameMap) {
     }
 
     private fun loadNpc(gameMapNpc: GameMapNpc) {
-        if (gameMapNpc.isEnemy) {
-            loadNpcEntity(gameMapNpc, GraphicsEnemyNpc(gameMapNpc.name))
-        } else {
-            loadNpcEntity(gameMapNpc)
+        when {
+            gameMapNpc.isEnemy -> loadNpcEntity(gameMapNpc, GraphicsEnemyNpc(gameMapNpc.name))
+            gameMapNpc.hasRecruitMarker -> loadNpcEntity(gameMapNpc, GraphicsMarkedNpc(gameMapNpc.name))
+            else -> loadNpcEntity(gameMapNpc)
         }
     }
 
@@ -56,7 +56,7 @@ internal class NpcEntitiesLoader(private val currentMap: GameMap) {
             if (hero.hasBeenRecruited) {
                 loadNpcEntity(gameMapHero)
             } else {
-                loadNpcEntity(gameMapHero, GraphicsRecruitableHero(gameMapHero.name))
+                loadNpcEntity(gameMapHero, GraphicsMarkedNpc(gameMapHero.name))
             }
         }
     }
