@@ -89,6 +89,15 @@
       "turn after your delayed turn will come."
     ]
   },
+  "guide_event_battle_push_on"              : {
+    "type": "tutorial",
+    "text": [
+      "With [BLUE]Push on[BLACK] you trade SP for 1 extra AP this turn.",
+      "",
+      "The first push on each turn costs 10 SP.",
+      "The SP cost increases by 5 for each additional push."
+    ]
+  },
   "guide_event_battle_special"              : {
     "type": "tutorial",
     "text": [

@@ -167,7 +167,8 @@ class BattleScreen : Screen {
                                   "guide_event_battle_turn_order_visibility",
                                   "guide_event_battle_delay_turn",
                                   "guide_event_battle_special",
-                                  "guide_event_battle_durability"),
+                                  "guide_event_battle_durability",
+                                  "guide_event_battle_push_on"),
                            if (gameData.party.getAllHeroesAlive().size > 1)
                                listOf("guide_event_battle_enemy_focus") else emptyList()
                 )
@@ -391,8 +392,8 @@ class BattleScreen : Screen {
                                       onConfirmed = { swapConfirmed(it) })
     }
 
-    private fun showPushOnDialog() {
-        dialogManager.showPushOnDialog(onConfirmed = { pushOnConfirmed(it) })
+    private fun tryPushOn() {
+        dialogManager.pushOnOrShowError(onConfirmed = { pushOnConfirmed(it) })
     }
 
     private fun showConfirmRestDialog() {
@@ -643,7 +644,7 @@ class BattleScreen : Screen {
             showFleeDialog = ::showFleeDialog,
             trySwapWith = ::trySwapWith,
             delayTurnConfirmed = ::delayTurnConfirmed,
-            showPushOnDialog = ::showPushOnDialog,
+            tryPushOn = ::tryPushOn,
             showConfirmRestDialog = ::showConfirmRestDialog,
             endTurn = ::endTurn,
             showConfirmAttackDialog = ::showConfirmAttackDialog,

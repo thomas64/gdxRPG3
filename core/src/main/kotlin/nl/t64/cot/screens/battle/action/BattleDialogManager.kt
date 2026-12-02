@@ -186,17 +186,17 @@ class BattleDialogManager(
         }
     }
 
-    fun showPushOnDialog(
+    fun pushOnOrShowError(
         onConfirmed: (PushOnAction) -> Unit
     ) {
         val pushOnAction = PushOnAction(currentParticipant.invoke())
-        val (isAble, message) = pushOnAction.isAble()
-        if (!isAble) {
-            val dialog = MessageDialog(message)
+        val unableToPushOnMessage: String? = pushOnAction.isUnable()
+        if (unableToPushOnMessage != null) {
+            val dialog = MessageDialog(unableToPushOnMessage)
             dialog.show(stage, AudioEvent.SE_MENU_ERROR)
         } else {
-            val dialog = QuestionDialog(message) { onConfirmed.invoke(pushOnAction) }
-            dialog.show(stage, AudioEvent.SE_MENU_CONFIRM, 0)
+            playSe(AudioEvent.SE_MENU_CONFIRM)
+            onConfirmed.invoke(pushOnAction)
         }
     }
 

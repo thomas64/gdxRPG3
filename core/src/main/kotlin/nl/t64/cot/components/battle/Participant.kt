@@ -13,6 +13,8 @@ import nl.t64.cot.screens.battle.BattleUtils
 
 internal const val BASE_TURN_COUNTER_GAIN: Int = 10
 private const val PENALTY_AP: Int = 4
+private const val BASE_PUSH_ON_SP: Int = 10
+private const val PUSH_ON_SP_INCREASE: Int = 5
 
 class Participant(
     val character: Character
@@ -34,11 +36,18 @@ class Participant(
     var performingType: AbilityItemId? = null
     val isPerforming: Boolean get() = performingType != null
     var hasFailedToFlee: Boolean = false
+    private var timesPushedOn: Int = 0
+    val pushOnSp: Int get() = BASE_PUSH_ON_SP + (timesPushedOn * PUSH_ON_SP_INCREASE)
 
 
     fun finishTurn() {
         carryOverAp = calculateCarryOverAp()
         hasFailedToFlee = false
+        timesPushedOn = 0
+    }
+
+    fun registerPushOn() {
+        timesPushedOn++
     }
 
     fun calculateCarryOverAp(): Int {

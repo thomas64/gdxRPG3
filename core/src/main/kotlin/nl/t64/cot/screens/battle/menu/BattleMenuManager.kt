@@ -288,6 +288,7 @@ class BattleMenuManager(
         val currentAp: Int = participant.currentAP
         val currentSp: Int = participant.character.currentSp
         val shownAp: Int = maxOf(1, currentAp)
+        val pushOnSp: Int = participant.pushOnSp
         val fleeAp: Int = maxOf(shownAp, participant.maximumAP)
 
         val canAttack: Boolean = currentAp >= participant.getCheapestUsableAttackAp(areEnemiesInRange)
@@ -297,7 +298,7 @@ class BattleMenuManager(
         val canSwitchEquipment: Boolean = currentAp >= SWITCH_WEAPON_AP
         val canDrinkPotion: Boolean = currentAp >= POTION_AP
         val canDelayTurn: Boolean = currentAp >= 1 && getParticipantsToWaitFor().isNotEmpty()
-        val canPushOn: Boolean = currentSp >= PUSH_ON_SP && !participant.isPerforming && !participant.hasFailedToFlee
+        val canPushOn: Boolean = currentSp >= pushOnSp && !participant.isPerforming && !participant.hasFailedToFlee
         val canFlee: Boolean = currentAp >= fleeAp
         val canRest: Boolean = currentAp >= REST_AP
 
@@ -310,7 +311,7 @@ class BattleMenuManager(
             BattleMenuOption("Equipment",  "$SWITCH_WEAPON_AP AP", canSwitchEquipment, { openSubMenuFromMainMenu(::showActionWeaponTable) }),
             BattleMenuOption("Potion",     "$POTION_AP AP",        canDrinkPotion,     { openSubMenuFromMainMenu { showPotionTable(actionPotionListener) } }),
             BattleMenuOption("Delay turn", "",                     canDelayTurn,       { openSubMenuFromMainMenu(::showDelayTable) }),
-            BattleMenuOption("Push on",    "$PUSH_ON_SP SP",       canPushOn,          menuHandlers.showPushOnDialog),
+            BattleMenuOption("Push on",    "$pushOnSp SP",         canPushOn,          menuHandlers.tryPushOn),
             BattleMenuOption("Flee",       "$fleeAp AP",           canFlee,            menuHandlers.showFleeDialog),
             BattleMenuOption("Preview",    "",                     true,               { openSubMenuFromMainMenu(::showPreviewAttackTable) }),
             BattleMenuOption("Party",      "",                     true,               menuHandlers.showInventoryScreen),
