@@ -292,9 +292,8 @@ class HeroItem(
         return if (extra < 0 && extra < -statItem.rank) -statItem.rank else extra
     }
 
-    fun getExtraSkillForVisualOf(skillItem: SkillItem): Int {
-        val extra = inventory.getSumOfSkill(skillItem.id) + bonus.getSkillBonus(skillItem.id)
-        return if (extra < 0 && extra < -skillItem.rank) -skillItem.rank else extra
+    fun getExtraSkillOf(skillItem: SkillItem): Int {
+        return inventory.getSumOfSkill(skillItem.id) + bonus.getSkillBonus(skillItem.id)
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

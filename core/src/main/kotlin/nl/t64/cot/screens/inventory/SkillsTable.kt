@@ -136,7 +136,7 @@ internal class SkillsTable(
         table.add(skillName).padLeft(SECOND_COLUMN_PAD_LEFT)
         possibleAddUpgradeArrowToTable(skillItem)
         table.add(skillItem.rank.toString())
-        val totalExtra = selectedHero.getExtraSkillForVisualOf(skillItem)
+        val totalExtra: Int = selectedHero.getExtraSkillOf(skillItem)
         addExtraToTable(totalExtra)
     }
 
