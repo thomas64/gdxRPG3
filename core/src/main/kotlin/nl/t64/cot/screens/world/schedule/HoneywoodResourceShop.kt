@@ -14,9 +14,9 @@ class HoneywoodResourceShop : EntitySchedule() {
 
     override val scheduleParts: List<SchedulePart> = listOf(
         // @formatter:off
-        SchedulePart("honeywood", "08:29", "08:30", SOUTH, WALKING, "resource1", "resource2"),
-        SchedulePart("honeywood", "08:30", "17:30", SOUTH, IDLE,    "resource2", "resource2", "resourceshop_honeywood"),
-        SchedulePart("honeywood", "17:30", "17:31", NORTH, WALKING, "resource2", "resource1"),
+        SchedulePart("honeywood", "08:29", "08:30", SOUTH, WALKING,  "resource1", "resource2"),
+        SchedulePart("honeywood", "08:30", "17:30", SOUTH, STANDING, "resource2", "resource2", "resourceshop_honeywood"),
+        SchedulePart("honeywood", "17:30", "17:31", NORTH, WALKING,  "resource2", "resource1"),
         // @formatter:on
     )
 

@@ -52,9 +52,10 @@ abstract class PhysicsComponent : Component {
             EntityState.PLAYING -> move(dt)
             EntityState.ALIGNING -> alignToGrid()
             EntityState.IDLE,
-            EntityState.IMMOBILE,
-            EntityState.IMMOBILE_AWARE,
+            EntityState.STANDING,
+            EntityState.GUARDING,
             EntityState.NO_BUMP,
+            EntityState.FIXED,
             EntityState.INVISIBLE,
             EntityState.IDLE_ANIMATING -> Unit
             else -> throw IllegalArgumentException("EntityState '$state' not usable.")
@@ -96,9 +97,10 @@ abstract class PhysicsComponent : Component {
             EntityState.FLYING,
             EntityState.PLAYING -> possibleSendCollisionEvent()
             EntityState.IDLE,
-            EntityState.IMMOBILE,
-            EntityState.IMMOBILE_AWARE,
+            EntityState.STANDING,
+            EntityState.GUARDING,
             EntityState.NO_BUMP,
+            EntityState.FIXED,
             EntityState.INVISIBLE,
             EntityState.IDLE_ANIMATING -> Unit
             else -> throw IllegalStateException("EntityState '$state' not usable.")

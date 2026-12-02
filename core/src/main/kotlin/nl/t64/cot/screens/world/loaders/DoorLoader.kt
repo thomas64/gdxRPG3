@@ -44,7 +44,7 @@ class DoorLoader(
         } else {
             door.close()
             brokerManager.actionObservers.addObserver(entity)
-            entity.send(LoadEntityEvent(EntityState.IMMOBILE, position))
+            entity.send(LoadEntityEvent(EntityState.CLOSED, position))
         }
     }
 

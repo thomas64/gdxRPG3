@@ -90,7 +90,7 @@ class PhysicsEnemy : PhysicsComponent() {
     }
 
     private fun checkObstaclesWhileDetecting(dt: Float) {
-        if (state == EntityState.IMMOBILE_AWARE) return
+        if (state == EntityState.GUARDING) return
 
         setWanderBox(wanderBox.width) // width equals height equals size.
         if (brokerManager.blockObservers.getCurrentBlockersFor(boundingBox, state, direction).isNotEmpty()) {
@@ -107,9 +107,9 @@ class PhysicsEnemy : PhysicsComponent() {
 
     override fun debug(shapeRenderer: ShapeRenderer) {
         shapeRenderer.color = Color.PURPLE
-        if (state != EntityState.IMMOBILE
+        if (state != EntityState.FIXED
             && state != EntityState.IDLE_ANIMATING
-            && state != EntityState.IMMOBILE_AWARE
+            && state != EntityState.GUARDING
         ) {
             shapeRenderer.rect(wanderBox.x, wanderBox.y, wanderBox.width, wanderBox.height)
         }

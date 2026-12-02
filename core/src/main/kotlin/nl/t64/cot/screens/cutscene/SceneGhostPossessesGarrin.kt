@@ -124,7 +124,7 @@ class SceneGhostPossessesGarrin : CutsceneScreen() {
                         Actions.run { paton.direction = Direction.EAST }
                     )
                 ),
-                Actions.run { paton.entityState = EntityState.IDLE }
+                Actions.run { paton.entityState = EntityState.STANDING }
             ), paton),
             Actions.addAction(actionWalkSound(paton, 3f, 0.25f), paton),
 
@@ -145,7 +145,7 @@ class SceneGhostPossessesGarrin : CutsceneScreen() {
                     garrin.isVisible = true
                     garrin.setPosition(276f, 444f)
                     garrin.direction = Direction.NORTH
-                    garrin.entityState = EntityState.IDLE
+                    garrin.entityState = EntityState.STANDING
                 },
                 Actions.delay(0.2f),
                 Actions.fadeOut(0.2f),

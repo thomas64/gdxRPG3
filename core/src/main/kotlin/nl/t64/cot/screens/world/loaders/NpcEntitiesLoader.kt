@@ -75,7 +75,7 @@ internal class NpcEntitiesLoader(private val currentMap: GameMap) {
     }
 
     private fun addObserversForEnemy(gameMapEnemy: GameMapEnemy, enemyEntity: Entity) {
-        if (gameMapEnemy.state == EntityState.IMMOBILE) {
+        if (gameMapEnemy.state == EntityState.FIXED) {
             brokerManager.actionObservers.addObserver(enemyEntity)
         } else {
             if (gameData.battles.doEnemiesWantToFight(gameMapEnemy.battleId)) {
@@ -100,7 +100,7 @@ internal class NpcEntitiesLoader(private val currentMap: GameMap) {
     private fun addObserversForNpc(gameMapNpc: GameMapNpc, npcEntity: Entity) {
         brokerManager.actionObservers.addObserver(npcEntity)
         brokerManager.blockObservers.addObserver(npcEntity)
-        if (gameMapNpc.state == EntityState.NO_BUMP) return
+        if (gameMapNpc.state in listOf(EntityState.NO_BUMP, EntityState.FIXED)) return
         brokerManager.bumpObservers.addObserver(npcEntity)
     }
 

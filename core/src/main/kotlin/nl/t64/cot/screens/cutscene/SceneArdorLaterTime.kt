@@ -64,7 +64,7 @@ class SceneArdorLaterTime : CutsceneScreen() {
             Actions.addAction(Actions.sequence(
                 Actions.run { mozes.entityState = EntityState.WALKING },
                 actionMoveBy(mozes, 0f, 282f, 3f, NORMAL_STEP),
-                Actions.run { mozes.entityState = EntityState.IDLE },
+                Actions.run { mozes.entityState = EntityState.STANDING },
                 Actions.delay(1f),
                 Actions.run { showConversationDialog("mozes_returns_to_ardor", "mozes") },
             ), mozes)
@@ -86,7 +86,7 @@ class SceneArdorLaterTime : CutsceneScreen() {
             Actions.addAction(Actions.sequence(
                 Actions.run { grace.entityState = EntityState.RUNNING },
                 Actions.moveBy(-20f, 0f, 0.3f),
-                Actions.run { grace.entityState = EntityState.IDLE },
+                Actions.run { grace.entityState = EntityState.STANDING },
                 Actions.run { grace.direction = Direction.SOUTH },
             ), grace),
             Actions.delay(0.2f),
@@ -96,7 +96,7 @@ class SceneArdorLaterTime : CutsceneScreen() {
                 Actions.moveBy(0f, -90f, 0.8f),
                 Actions.run { guard1.direction = Direction.WEST },
                 Actions.moveBy(-175f, 0f, 1.2f),
-                Actions.run { guard1.entityState = EntityState.IDLE },
+                Actions.run { guard1.entityState = EntityState.STANDING },
                 Actions.run { guard1.direction = Direction.SOUTH },
             ), guard1),
             Actions.delay(0.1f),
@@ -106,7 +106,7 @@ class SceneArdorLaterTime : CutsceneScreen() {
                 Actions.moveBy(0f, -120f, 1f),
                 Actions.run { guard2.direction = Direction.WEST },
                 Actions.moveBy(-140f, 0f, 1f),
-                Actions.run { guard2.entityState = EntityState.IDLE },
+                Actions.run { guard2.entityState = EntityState.STANDING },
                 Actions.run { guard2.direction = Direction.SOUTH },
             ), guard2),
             actionWalkSound(guard2, 2f, FAST_STEP),

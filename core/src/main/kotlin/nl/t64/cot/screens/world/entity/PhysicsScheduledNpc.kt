@@ -32,7 +32,7 @@ class PhysicsScheduledNpc : PhysicsComponent() {
         }
         if (event is OnActionEvent) {
             if (event.checkRect.overlaps(boundingBox)) {
-                if (state != EntityState.IMMOBILE) {
+                if (state != EntityState.FIXED) {
                     direction = currentPosition.turnToPlayer(event.playerPosition, direction)
                 }
                 isSelected = true
@@ -48,7 +48,7 @@ class PhysicsScheduledNpc : PhysicsComponent() {
     }
 
     override fun update(entity: Entity, dt: Float) {
-        if (state != EntityState.IDLE) {
+        if (state != EntityState.STANDING) {
             isBumped = false
         }
 

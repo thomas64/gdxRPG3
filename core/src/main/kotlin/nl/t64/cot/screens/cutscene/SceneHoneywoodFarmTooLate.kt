@@ -54,7 +54,7 @@ class SceneHoneywoodFarmTooLate : CutsceneScreen() {
             Actions.addAction(Actions.sequence(
                 Actions.run { mozes.entityState = EntityState.WALKING },
                 actionMoveBy(mozes, 0f, 288f, 3f, NORMAL_STEP),
-                Actions.run { mozes.entityState = EntityState.IDLE }
+                Actions.run { mozes.entityState = EntityState.STANDING }
             ), mozes),
             Actions.delay(4f),
             Actions.run { showConversationDialog("farm_orcs_are_leaving", "orc_scout") }

@@ -21,7 +21,7 @@ class CutsceneActor : Image {
     private constructor(entity: Entity, direction: Direction) {
         this.stateTime = Constant.NO_FRAMES
         this.entity = entity
-        this.entityState = EntityState.IDLE
+        this.entityState = EntityState.STANDING
         this.direction = direction
         this.entity.send(StateEvent(this.entityState))
         this.entity.send(DirectionEvent(this.direction))
@@ -57,7 +57,7 @@ class CutsceneActor : Image {
         fun createDoor(doorId: String): CutsceneActor {
             val door = gameData.doors.getDoor(doorId)
             val entity = Entity(doorId, InputEmpty(), PhysicsDoor(door), GraphicsDoor(door))
-            return CutsceneActor(entity, EntityState.IDLE)
+            return CutsceneActor(entity, EntityState.CLOSED)
         }
 
         fun createFlame(): CutsceneActor {

@@ -40,7 +40,7 @@ class SceneCycle4Begins : CutsceneScreen() {
                 setFixedCameraPosition(0f, 720f)
                 mozes.isVisible = true
                 mozes.setPosition(456f, 534f)
-                mozes.entityState = EntityState.IDLE
+                mozes.entityState = EntityState.STANDING
                 mozes.direction = Direction.SOUTH
             },
             Actions.delay(0.5f),
@@ -62,7 +62,7 @@ class SceneCycle4Begins : CutsceneScreen() {
                 Actions.run { mozes.direction = Direction.EAST },
                 Actions.run { mozes.entityState = EntityState.WALKING },
                 Actions.moveBy(48f, 0f, 2f),
-                Actions.run { mozes.entityState = EntityState.IDLE },
+                Actions.run { mozes.entityState = EntityState.STANDING },
                 Actions.delay(0.5f),
                 Actions.run { mozes.direction = Direction.SOUTH },
                 Actions.delay(2f),

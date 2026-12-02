@@ -10,11 +10,13 @@ enum class EntityState {
     IDLE_ANIMATING,
     PLAYING,
     FLYING,
-    IMMOBILE,
-    IMMOBILE_AWARE, // only for enemies. no movement, but does enter battle when within range.
-    NO_BUMP,
+    STANDING,   // no movement, but turns towards the player when talked to or bumped into.
+    GUARDING,   // only for enemies. no movement, but does enter battle when within range.
+    NO_BUMP,    // no movement, but turns towards the player only when talked to.
+    FIXED,      // no movement and never turns towards the player, not even when talked to.
     ALIGNING,
     INVISIBLE,
+    CLOSED,
     OPENED,
     CLOSING,
     CRAWLING,   // only for scheduled npc's and cutscenes.

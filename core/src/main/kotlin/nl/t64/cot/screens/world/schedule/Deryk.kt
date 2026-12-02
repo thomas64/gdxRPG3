@@ -14,7 +14,7 @@ class Deryk : EntitySchedule() {
         SchedulePart("honeywood",             "17:34", "17:46", NORTH, WALKING,  "deryk1",  "deryk2", "deryk_on_the_way"),
         SchedulePart("honeywood",             "17:46", "17:49", WEST,  WALKING,  "deryk2",  "deryk3", "deryk_on_the_way"),
         SchedulePart("honeywood",             "17:49", "17:50", NORTH, WALKING,  "deryk3",  "deryk4", "deryk_on_the_way"),
-        SchedulePart("honeywood",             "17:50", "17:52", EAST,  IMMOBILE, "deryk4",  "deryk4", "deryk_by_the_statue"),
+        SchedulePart("honeywood",             "17:50", "17:52", EAST,  FIXED,    "deryk4",  "deryk4", "deryk_by_the_statue"),
         SchedulePart("honeywood",             "17:52", "17:53", NORTH, WALKING,  "deryk4",  "deryk5", "deryk_on_the_way"),
         SchedulePart("honeywood",             "17:53", "17:56", EAST,  WALKING,  "deryk5",  "deryk6", "deryk_on_the_way"),
         SchedulePart("honeywood",             "17:56", "17:59", NORTH, WALKING,  "deryk6",  "deryk7", "deryk_on_the_way"),
@@ -25,7 +25,7 @@ class Deryk : EntitySchedule() {
         SchedulePart("honeywood_house_elder", "18:05", "18:06", WEST,  WALKING,  "deryk11", "deryk12", "deryk_on_the_way"),
         SchedulePart("honeywood_house_elder", "18:06", "18:09", NORTH, WALKING,  "deryk12", "deryk13", "deryk_on_the_way"),
         SchedulePart("honeywood_house_elder", "18:09", "18:10", EAST,  WALKING,  "deryk13", "deryk14", "deryk_on_the_way"),
-        SchedulePart("honeywood_house_elder", "18:10", "18:20", EAST,  IMMOBILE, "deryk14", "deryk14", "deryk_and_grahan_meet", StateIcon.TALK),
+        SchedulePart("honeywood_house_elder", "18:10", "18:20", EAST,  FIXED,    "deryk14", "deryk14", "deryk_and_grahan_meet", StateIcon.TALK),
         SchedulePart("honeywood_house_elder", "18:20", "18:21", WEST,  WALKING,  "deryk14", "deryk13", "deryk_on_the_way"),
         SchedulePart("honeywood_house_elder", "18:21", "18:24", SOUTH, WALKING,  "deryk13", "deryk12", "deryk_on_the_way"),
         SchedulePart("honeywood_house_elder", "18:24", "18:25", EAST,  WALKING,  "deryk12", "deryk11", "deryk_on_the_way"),
@@ -41,12 +41,12 @@ class Deryk : EntitySchedule() {
 
         SchedulePart("honeywood_inn",         "18:46", "18:48", NORTH, WALKING,  "deryk19", "deryk20"),
         SchedulePart("honeywood_inn",         "18:48", "18:50", NORTH, WALKING,  "deryk20", "deryk21", "deryk_one_moment"),
-        SchedulePart("honeywood_inn",         "18:50", "19:00", NORTH, IMMOBILE, "deryk21", "deryk21", "deryk_checking_in",     StateIcon.TALK),
+        SchedulePart("honeywood_inn",         "18:50", "19:00", NORTH, FIXED,    "deryk21", "deryk21", "deryk_checking_in",     StateIcon.TALK),
         SchedulePart("honeywood_inn",         "19:00", "19:07", WEST,  WALKING,  "deryk21", "deryk22", "deryk_one_moment"),
         SchedulePart("honeywood_inn",         "19:07", "19:10", NORTH, WALKING,  "deryk22", "deryk23", "deryk_one_moment"),
         SchedulePart("honeywood_inn",         "19:10", "19:12", WEST,  WALKING,  "deryk23", "deryk24", "deryk_one_moment"),
         SchedulePart("honeywood_inn",         "19:12", "19:15", NORTH, WALKING,  "deryk24", "deryk25", "deryk_one_moment"),
-        SchedulePart("honeywood_inn",         "19:15", "20:00", NORTH, IDLE,     "deryk25", "deryk25", "quest_honeywood_swordmaster_school"),
+        SchedulePart("honeywood_inn",         "19:15", "20:00", NORTH, STANDING, "deryk25", "deryk25", "quest_honeywood_swordmaster_school"),
         // @formatter:on
     )
 

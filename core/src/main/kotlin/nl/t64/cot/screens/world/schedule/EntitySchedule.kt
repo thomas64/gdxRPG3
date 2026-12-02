@@ -40,7 +40,7 @@ abstract class EntitySchedule {
     }
 
     private fun SchedulePart.handleBlocking() {
-        if (state in listOf(EntityState.IDLE, EntityState.IMMOBILE)) {
+        if (state in listOf(EntityState.STANDING, EntityState.FIXED)) {
             brokerManager.blockObservers.addObserver(entity)
         } else {
             brokerManager.blockObservers.removeObserver(entity)
@@ -48,7 +48,7 @@ abstract class EntitySchedule {
     }
 
     private fun SchedulePart.handleBumping() {
-        if (state == EntityState.IDLE) {
+        if (state == EntityState.STANDING) {
             brokerManager.bumpObservers.addObserver(entity)
         } else {
             brokerManager.bumpObservers.removeObserver(entity)

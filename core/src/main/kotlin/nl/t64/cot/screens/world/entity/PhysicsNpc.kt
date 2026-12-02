@@ -31,7 +31,9 @@ class PhysicsNpc : PhysicsComponent() {
         if (event is OnActionEvent) {
             if (event.checkRect.overlaps(boundingBox)) {
                 isSelected = true
-                entity.send(WaitEvent(currentPosition, event.playerPosition))
+                if (state != EntityState.FIXED) {
+                    entity.send(WaitEvent(currentPosition, event.playerPosition))
+                }
             }
         }
         if (event is OnBumpEvent) {
@@ -63,8 +65,9 @@ class PhysicsNpc : PhysicsComponent() {
 
     override fun debug(shapeRenderer: ShapeRenderer) {
         shapeRenderer.color = Color.PURPLE
-        if (state != EntityState.IMMOBILE
+        if (state != EntityState.STANDING
             && state != EntityState.NO_BUMP
+            && state != EntityState.FIXED
             && state != EntityState.IDLE_ANIMATING
             && state != EntityState.INVISIBLE
         ) {

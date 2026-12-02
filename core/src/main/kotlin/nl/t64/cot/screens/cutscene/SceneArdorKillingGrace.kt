@@ -223,7 +223,7 @@ class SceneArdorKillingGrace : CutsceneScreen() {
                 Actions.delay(4.5f),
                 Actions.run { ardor.entityState = EntityState.WALKING },
                 Actions.moveBy(0f, -30f, 4f),
-                Actions.run { ardor.entityState = EntityState.IDLE }
+                Actions.run { ardor.entityState = EntityState.STANDING }
             ), ardor),
             Actions.addAction(Actions.sequence(
                 Actions.delay(4f),
@@ -249,7 +249,7 @@ class SceneArdorKillingGrace : CutsceneScreen() {
                 Actions.delay(4.5f),
                 Actions.run { ardor.entityState = EntityState.WALKING },
                 Actions.moveBy(0f, -30f, 4f),
-                Actions.run { ardor.entityState = EntityState.IDLE }
+                Actions.run { ardor.entityState = EntityState.STANDING }
             ), ardor),
             Actions.delay(8.6f),
             Actions.run { showConversationDialog("what_went_wrong", "ardor") }
@@ -361,12 +361,12 @@ class SceneArdorKillingGrace : CutsceneScreen() {
 
                 johanna.setPosition(1800f, 1344f)
                 johanna.direction = Direction.NORTH
-                johanna.entityState = EntityState.IDLE
+                johanna.entityState = EntityState.STANDING
                 johanna.isVisible = true
 
                 lennor.setPosition(2016f, 1392f)
                 lennor.direction = Direction.WEST
-                lennor.entityState = EntityState.IDLE
+                lennor.entityState = EntityState.STANDING
                 lennor.isVisible = true
             },
             Actions.delay(1f),
@@ -397,27 +397,27 @@ class SceneArdorKillingGrace : CutsceneScreen() {
 
                 priest.setPosition(1056f, 600f)
                 priest.direction = Direction.SOUTH
-                priest.entityState = EntityState.IDLE
+                priest.entityState = EntityState.STANDING
                 priest.isVisible = true
 
                 malina.setPosition(1152f, 720f)
                 malina.direction = Direction.NORTH
-                malina.entityState = EntityState.IDLE
+                malina.entityState = EntityState.STANDING
                 malina.isVisible = true
 
                 lynette.setPosition(828f, 396f)
                 lynette.direction = Direction.EAST
-                lynette.entityState = EntityState.IDLE
+                lynette.entityState = EntityState.STANDING
                 lynette.isVisible = true
 
                 kaidan.setPosition(864f, 348f)
                 kaidan.direction = Direction.NORTH
-                kaidan.entityState = EntityState.IDLE
+                kaidan.entityState = EntityState.STANDING
                 kaidan.isVisible = true
 
                 tobin.setPosition(900f, 396f)
                 tobin.direction = Direction.WEST
-                tobin.entityState = EntityState.IDLE
+                tobin.entityState = EntityState.STANDING
                 tobin.isVisible = true
             },
             Actions.delay(1f),

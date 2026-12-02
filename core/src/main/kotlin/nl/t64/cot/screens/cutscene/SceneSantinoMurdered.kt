@@ -92,25 +92,25 @@ class SceneSantinoMurdered : CutsceneScreen() {
                 Actions.delay(3f),
                 Actions.run { guard1.entityState = EntityState.WALKING },
                 Actions.moveBy(0f, -240f, 9f),
-                Actions.run { guard1.entityState = EntityState.IDLE },
+                Actions.run { guard1.entityState = EntityState.STANDING },
             ), guard1),
             Actions.addAction(Actions.sequence(
                 Actions.delay(3f),
                 Actions.run { guard2.entityState = EntityState.WALKING },
                 Actions.moveBy(0f, -216f, 9.2f),
-                Actions.run { guard2.entityState = EntityState.IDLE },
+                Actions.run { guard2.entityState = EntityState.STANDING },
             ), guard2),
             Actions.delay(0.4f),
             Actions.addAction(Actions.sequence(
                 Actions.run { garrin.entityState = EntityState.WALKING },
                 Actions.moveBy(0f, -48f, 1f),
-                Actions.run { garrin.entityState = EntityState.IDLE }
+                Actions.run { garrin.entityState = EntityState.STANDING }
             ), garrin),
             Actions.delay(0.2f),
             Actions.addAction(Actions.sequence(
                 Actions.run { santino.entityState = EntityState.WALKING },
                 Actions.moveBy(0f, -24f, 1f),
-                Actions.run { santino.entityState = EntityState.IDLE }
+                Actions.run { santino.entityState = EntityState.STANDING }
             ), santino),
             actionWalkSound(garrin, 1f, NORMAL_STEP),
 

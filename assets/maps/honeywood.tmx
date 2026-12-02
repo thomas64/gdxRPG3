@@ -333,7 +333,7 @@
  </objectgroup>
  <objectgroup color="#aa55ff" id="13" name="hero"/>
  <objectgroup color="#ff007f" id="55" name="enemy">
-  <object id="375" name="blue_slime" x="408" y="156" width="48" height="24">
+  <object id="375" name="blue_slime" type="fx" x="408" y="156" width="48" height="24">
    <properties>
     <property name="battleId" value="quest_get_medicine_academy_shop"/>
     <property name="condition" value="_rc_==_a_q_this"/>

@@ -114,7 +114,7 @@ class SceneHoneywoodFarmAttack1 : CutsceneScreen() {
             },
             Actions.addAction(Actions.sequence(
                 actionMoveBy(orc1, 0f, 168f, 2f, FAST_STEP),
-                Actions.run { orc1.entityState = EntityState.IDLE },
+                Actions.run { orc1.entityState = EntityState.STANDING },
                 Actions.run { orc1.direction = Direction.WEST },
                 Actions.delay(0.5f),
                 Actions.run { orc1.direction = Direction.EAST },
@@ -154,7 +154,7 @@ class SceneHoneywoodFarmAttack1 : CutsceneScreen() {
                 Actions.run { orc2.direction = Direction.WEST },
                 Actions.moveBy(-96f, 110f, 1f),
                 Actions.run { orc2.direction = Direction.NORTH },
-                Actions.run { orc2.entityState = EntityState.IDLE }
+                Actions.run { orc2.entityState = EntityState.STANDING }
             ), orc2),
             Actions.addAction(Actions.parallel(
                 Actions.sequence(
@@ -163,7 +163,7 @@ class SceneHoneywoodFarmAttack1 : CutsceneScreen() {
                     Actions.run { orc3.direction = Direction.WEST },
                     Actions.moveBy(-288f, 110f, 2f),
                     Actions.run { orc3.direction = Direction.NORTH },
-                    Actions.run { orc3.entityState = EntityState.IDLE }
+                    Actions.run { orc3.entityState = EntityState.STANDING }
                 ),
                 actionWalkSound(orc3, 7.1f, FAST_STEP),
             ), orc3),
@@ -174,7 +174,7 @@ class SceneHoneywoodFarmAttack1 : CutsceneScreen() {
                 Actions.run { orc1.entityState = EntityState.RUNNING },
                 Actions.moveBy(-480f, 62f, 3f),
                 Actions.run { orc1.direction = Direction.NORTH },
-                Actions.run { orc1.entityState = EntityState.IDLE },
+                Actions.run { orc1.entityState = EntityState.STANDING },
                 Actions.delay(1.5f),
                 Actions.run { orc1.direction = Direction.WEST },
                 Actions.delay(1f),

@@ -59,7 +59,7 @@ class SceneCycle2InHeaven : CutsceneScreen() {
                 setFixedCameraPosition(0f, 720f)
                 mozes.isVisible = true
                 mozes.setPosition(456f, 534f)
-                mozes.entityState = EntityState.IDLE
+                mozes.entityState = EntityState.STANDING
                 mozes.direction = Direction.SOUTH
             },
             Actions.delay(1f),
@@ -78,7 +78,7 @@ class SceneCycle2InHeaven : CutsceneScreen() {
             Actions.run { mozes.direction = Direction.EAST },
             Actions.run { mozes.entityState = EntityState.WALKING },
             Actions.moveBy(48f, 0f, 2f),
-            Actions.run { mozes.entityState = EntityState.IDLE },
+            Actions.run { mozes.entityState = EntityState.STANDING },
             Actions.run { mozes.direction = Direction.SOUTH },
             Actions.run { showConversationDialog("out_of_bed_cycle_3", "mozes") }
         )

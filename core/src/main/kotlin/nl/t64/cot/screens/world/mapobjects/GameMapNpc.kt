@@ -31,9 +31,10 @@ open class GameMapNpc(rectObject: RectangleMapObject) : GameMapObject(rectObject
     private fun createState(rectObject: RectangleMapObject): EntityState {
         val entityState = rectObject.type
         return when {
-            entityState == null -> EntityState.IMMOBILE
-            entityState.equals("aw", true) -> EntityState.IMMOBILE_AWARE // for enemies only
-            entityState.equals("nb", true) -> EntityState.NO_BUMP
+            entityState == null -> EntityState.STANDING             // not for the enemy layer
+            entityState.equals("g", true) -> EntityState.GUARDING   // only for the enemy layer
+            entityState.equals("nb", true) -> EntityState.NO_BUMP   // not for the enemy layer
+            entityState.equals("fx", true) -> EntityState.FIXED
             entityState.equals("inv", true) -> EntityState.INVISIBLE
             entityState.equals("w", true) -> EntityState.getRandomIdleOrWalking()
             entityState.equals("ia", true) -> EntityState.IDLE_ANIMATING

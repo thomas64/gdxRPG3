@@ -86,7 +86,7 @@ class SceneIntro : CutsceneScreen() {
                     )),
                     actionWalkSound(grace, 11.5f, FAST_STEP)
                 ),
-                Actions.run { grace.entityState = EntityState.IDLE },
+                Actions.run { grace.entityState = EntityState.STANDING },
                 Actions.run { grace.direction = Direction.EAST }
             ), grace),
             Actions.addAction(Actions.sequence(
@@ -104,7 +104,7 @@ class SceneIntro : CutsceneScreen() {
                 Actions.delay(0.5f),
                 Actions.run { mozes.entityState = EntityState.WALKING },
                 Actions.moveBy(0f, -24f, 1f),
-                Actions.run { mozes.entityState = EntityState.IDLE },
+                Actions.run { mozes.entityState = EntityState.STANDING },
                 Actions.delay(0.3f),
                 Actions.run { mozes.direction = Direction.EAST },
                 Actions.delay(1f),
@@ -126,7 +126,7 @@ class SceneIntro : CutsceneScreen() {
                     Actions.moveBy(100f, 0f, 5f),
                     actionWalkSound(grace, 4.9f, NORMAL_STEP)
                 ),
-                Actions.run { grace.entityState = EntityState.IDLE },
+                Actions.run { grace.entityState = EntityState.STANDING },
                 Actions.delay(0.5f),
                 Actions.run { grace.direction = Direction.WEST },
                 Actions.delay(1f),
@@ -160,10 +160,10 @@ class SceneIntro : CutsceneScreen() {
                 setFixedCameraPosition(0f, 720f)
                 door1.isVisible = false
                 mozes.setPosition(360f, 528f)
-                mozes.entityState = EntityState.IDLE
+                mozes.entityState = EntityState.STANDING
                 mozes.direction = Direction.WEST
                 grace.setPosition(312f, 534f)
-                grace.entityState = EntityState.IDLE
+                grace.entityState = EntityState.STANDING
                 grace.direction = Direction.EAST
             },
             Actions.addAction(Actions.alpha(1f), mozes),
@@ -199,14 +199,14 @@ class SceneIntro : CutsceneScreen() {
                 Actions.delay(4f),
                 Actions.run { grace.entityState = EntityState.WALKING },
                 Actions.moveBy(48f, 0f, 2f),
-                Actions.run { grace.entityState = EntityState.IDLE },
+                Actions.run { grace.entityState = EntityState.STANDING },
                 Actions.delay(2f),
                 Actions.run { grace.direction = Direction.SOUTH },
                 Actions.run { grace.entityState = EntityState.WALKING },
                 Actions.moveBy(0f, -72f, 2f),
                 Actions.run { grace.direction = Direction.EAST },
                 Actions.moveBy(144f, 0f, 3.5f),
-                Actions.run { grace.entityState = EntityState.IDLE },
+                Actions.run { grace.entityState = EntityState.STANDING },
                 Actions.run { grace.direction = Direction.NORTH },
                 Actions.delay(3f),
                 Actions.run { grace.direction = Direction.SOUTH },
@@ -234,7 +234,7 @@ class SceneIntro : CutsceneScreen() {
                 Actions.run { mozes.direction = Direction.EAST },
                 Actions.run { mozes.entityState = EntityState.WALKING },
                 Actions.moveBy(48f, 0f, 2f),
-                Actions.run { mozes.entityState = EntityState.IDLE },
+                Actions.run { mozes.entityState = EntityState.STANDING },
                 Actions.run { mozes.direction = Direction.WEST },
                 Actions.run { isBgmFading = true },
                 Actions.run { showConversationDialog("mozes_finds_grace_missing", "mozes") }

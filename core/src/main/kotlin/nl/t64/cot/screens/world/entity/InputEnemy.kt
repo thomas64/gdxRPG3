@@ -122,13 +122,13 @@ class InputEnemy : InputComponent() {
         state = when (state) {
             EntityState.IDLE, EntityState.WALKING -> EntityState.IDLE
             EntityState.IDLE_ANIMATING, EntityState.FLYING -> EntityState.IDLE_ANIMATING
-            EntityState.IMMOBILE_AWARE -> EntityState.IMMOBILE_AWARE
+            EntityState.GUARDING -> EntityState.GUARDING
             else -> throw IllegalArgumentException("Unexpected value: $state")
         }
     }
 
     private fun setFollowPath() {
-        if (state == EntityState.IMMOBILE_AWARE) return
+        if (state == EntityState.GUARDING) return
 
         val tiledNode = path[SECOND_NODE]
         val nodePosition = Vector2(tiledNode.x.toFloat(), tiledNode.y.toFloat())
@@ -163,8 +163,8 @@ class InputEnemy : InputComponent() {
             EntityState.WALKING -> state = EntityState.IDLE
             EntityState.FLYING -> direction = Direction.getRandom()
             EntityState.IDLE_ANIMATING -> state = EntityState.FLYING
-            EntityState.IMMOBILE -> state = EntityState.IMMOBILE
-            EntityState.IMMOBILE_AWARE -> state = EntityState.IMMOBILE_AWARE
+            EntityState.FIXED -> state = EntityState.FIXED
+            EntityState.GUARDING -> state = EntityState.GUARDING
             else -> throw IllegalArgumentException("Unexpected value: $state")
         }
     }

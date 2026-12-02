@@ -205,7 +205,7 @@
     <property name="battleId" value="forest_trail_03"/>
    </properties>
   </object>
-  <object id="119" name="orc_scout" type="aw" x="1872" y="1056" width="48" height="24">
+  <object id="119" name="orc_scout" type="g" x="1872" y="1056" width="48" height="24">
    <properties>
     <property name="battleId" value="forest_trail_04"/>
     <property name="direction" value="north"/>

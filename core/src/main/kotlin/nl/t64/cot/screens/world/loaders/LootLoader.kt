@@ -79,7 +79,7 @@ class LootLoader(private val currentMap: GameMap) {
         lootList.add(entity)
         brokerManager.actionObservers.addObserver(entity)
         brokerManager.blockObservers.addObserver(entity)
-        val entityState = if (chest.isTaken()) EntityState.OPENED else EntityState.IMMOBILE
+        val entityState = if (chest.isTaken()) EntityState.OPENED else EntityState.CLOSED
         val position = Vector2(gameMapChest.rectangle.x, gameMapChest.rectangle.y)
         entity.send(LoadEntityEvent(entityState, position))
     }
