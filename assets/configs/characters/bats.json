@@ -3,7 +3,7 @@
     "name"     : "Blue Bat",
     "gender"   : "its",
     "ap"       : 5,
-    "drops"    : {"leather": 25},
+    "drops"    : {"leather": 20, "blue_bat_wing": 20},
     "stats"    : {
       "intelligence": 3,
       "dexterity"   : 8,
@@ -27,7 +27,7 @@
     "name"     : "Purple Bat",
     "gender"   : "its",
     "ap"       : 5,
-    "drops"    : {"leather": 25},
+    "drops"    : {"leather": 20, "purple_bat_wing": 20},
     "stats"    : {
       "intelligence": 3,
       "dexterity"   : 11,
@@ -51,7 +51,7 @@
     "name"     : "Green Bat",
     "gender"   : "its",
     "ap"       : 5,
-    "drops"    : {"leather": 25},
+    "drops"    : {"leather": 20, "green_bat_wing": 20},
     "stats"    : {
       "intelligence": 3,
       "dexterity"   : 14,

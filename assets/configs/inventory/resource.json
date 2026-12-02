@@ -1,5 +1,5 @@
 {
-  "gold"        : {
+  "gold"           : {
     "name"       : "Gold",
     "group"      : "RESOURCE",
     "sort"       : 90500,
@@ -7,7 +7,7 @@
       "Gold can be used to pay for goods or services."
     ]
   },
-  "herb"        : {
+  "herb"           : {
     "name"       : "Herb",
     "group"      : "RESOURCE",
     "sort"       : 90010,
@@ -18,7 +18,7 @@
       "They also contain healing possibilities (Healer Skill)."
     ]
   },
-  "spice"       : {
+  "spice"          : {
     "name"       : "Spice",
     "group"      : "RESOURCE",
     "sort"       : 90020,
@@ -28,7 +28,7 @@
       "and in creating potions (Alchemist Skill)."
     ]
   },
-  "gemstone"    : {
+  "gemstone"       : {
     "name"       : "Gemstone",
     "group"      : "RESOURCE",
     "sort"       : 90030,
@@ -38,37 +38,79 @@
       "and in creating potions (Alchemist Skill)."
     ]
   },
-  "green_jelly" : {
+  "green_jelly"    : {
     "name"       : "Green Jelly",
     "group"      : "RESOURCE",
     "sort"       : 90040,
-    "price"      : 1,
+    "price"      : 3,
+    "is_sellable": true,
     "description": [
       "Jelly from a Green Slime.",
-      "May be useful for various purposes."
+      "May be useful for various purposes.",
+      "Merchants pay a meager amount of gold for it."
     ]
   },
-  "blue_jelly"  : {
+  "blue_jelly"     : {
     "name"       : "Blue Jelly",
     "group"      : "RESOURCE",
     "sort"       : 90041,
-    "price"      : 1,
+    "price"      : 6,
+    "is_sellable": true,
     "description": [
       "Jelly from a Blue Slime.",
-      "May be useful for various purposes."
+      "May be useful for various purposes.",
+      "Merchants pay a small amount of gold for it."
     ]
   },
-  "yellow_jelly": {
+  "yellow_jelly"   : {
     "name"       : "Yellow Jelly",
     "group"      : "RESOURCE",
     "sort"       : 90042,
-    "price"      : 1,
+    "price"      : 9,
+    "is_sellable": true,
     "description": [
       "Jelly from a Yellow Slime.",
-      "May be useful for various purposes."
+      "May be useful for various purposes.",
+      "Merchants pay a modest amount of gold for it."
     ]
   },
-  "leather"     : {
+  "blue_bat_wing"  : {
+    "name"       : "Blue Bat Wing",
+    "group"      : "RESOURCE",
+    "sort"       : 90050,
+    "price"      : 3,
+    "is_sellable": true,
+    "description": [
+      "A wing from a Blue Bat.",
+      "May be useful for various purposes.",
+      "Merchants pay a meager amount of gold for it."
+    ]
+  },
+  "purple_bat_wing": {
+    "name"       : "Purple Bat Wing",
+    "group"      : "RESOURCE",
+    "sort"       : 90051,
+    "price"      : 6,
+    "is_sellable": true,
+    "description": [
+      "A wing from a Purple Bat.",
+      "May be useful for various purposes.",
+      "Merchants pay a small amount of gold for it."
+    ]
+  },
+  "green_bat_wing" : {
+    "name"       : "Green Bat Wing",
+    "group"      : "RESOURCE",
+    "sort"       : 90052,
+    "price"      : 9,
+    "is_sellable": true,
+    "description": [
+      "A wing from a Green Bat.",
+      "May be useful for various purposes.",
+      "Merchants pay a modest amount of gold for it."
+    ]
+  },
+  "leather"        : {
     "name"       : "Leather",
     "group"      : "RESOURCE",
     "sort"       : 90060,
@@ -78,7 +120,7 @@
       "weapons and shields (Mechanic Skill)."
     ]
   },
-  "wood"        : {
+  "wood"           : {
     "name"       : "Wood",
     "group"      : "RESOURCE",
     "sort"       : 90070,
@@ -88,7 +130,7 @@
       "weapons and shields (Mechanic Skill)."
     ]
   },
-  "metal"       : {
+  "metal"          : {
     "name"       : "Metal",
     "group"      : "RESOURCE",
     "sort"       : 90090,

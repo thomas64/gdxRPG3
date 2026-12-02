@@ -3,7 +3,7 @@
     "name"     : "Green Slime",
     "gender"   : "its",
     "ap"       : 3,
-    "drops"    : {"green_jelly": 25},
+    "drops"    : {"green_jelly": 40},
     "stats"    : {
       "intelligence": 2,
       "dexterity"   : 5,
@@ -53,7 +53,7 @@
     "name"     : "Blue Slime",
     "gender"   : "its",
     "ap"       : 3,
-    "drops"    : {"blue_jelly": 25},
+    "drops"    : {"blue_jelly": 40},
     "stats"    : {
       "intelligence": 2,
       "dexterity"   : 5,
@@ -78,7 +78,7 @@
     "name"     : "Yellow Slime",
     "gender"   : "its",
     "ap"       : 3,
-    "drops"    : {"yellow_jelly": 25},
+    "drops"    : {"yellow_jelly": 40},
     "stats"    : {
       "intelligence": 2,
       "dexterity"   : 5,

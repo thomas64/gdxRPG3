@@ -33,6 +33,8 @@ data class InventoryItem(
     val isDroppable: Boolean = true,
     val skill: SkillItemId? = null,
     private val price: Int = 0,
+    @JsonProperty("is_sellable")
+    private val isSellable: Boolean = false,
     var durability: Int = 0,
     val maxDurability: Int = durability,
     @JsonProperty("min_intelligence")
@@ -284,7 +286,7 @@ data class InventoryItem(
     }
 
     fun getSellValuePiece(totalMerchant: Int): Int {
-        if (group == InventoryGroup.RESOURCE || group == InventoryGroup.ITEM) return 0
+        if (!canBeSold()) return 0
         val durabilityValue: Float = if (maxDurability > 0 && durability < maxDurability) {
             price * (durability.toFloat() / maxDurability.toFloat()).coerceAtMost(1f)
         } else {
@@ -390,6 +392,10 @@ data class InventoryItem(
     private fun getDurabilityIfChanged(): Int? {
         if (durability == maxDurability) return null
         return durability
+    }
+
+    private fun canBeSold(): Boolean {
+        return isSellable || group !in listOf(InventoryGroup.RESOURCE, InventoryGroup.ITEM)
     }
 
 }

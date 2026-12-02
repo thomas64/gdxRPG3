@@ -90,7 +90,7 @@
  <objectgroup color="#aa5500" id="16" name="collision_low">
   <object id="173" x="240" y="1512" width="30" height="30"/>
  </objectgroup>
- <objectgroup color="#aa0000" id="11" name="collision" visible="0">
+ <objectgroup color="#aa0000" id="11" name="collision">
   <object id="4" x="1248" y="0" width="528" height="144"/>
   <object id="5" x="1392" y="144" width="384" height="192"/>
   <object id="6" x="1488" y="336" width="288" height="48"/>
@@ -185,7 +185,7 @@
   <object id="166" name="sparkle_alva_south_01" x="192" y="1200" width="48" height="48"/>
   <object id="175" name="sparkle_alva_south_02" x="1392" y="528" width="48" height="48"/>
   <object id="177" name="sparkle_alva_south_03" x="1200" y="720" width="48" height="48"/>
-  <object id="178" name="sparkle_alva_south_04" x="1440" y="708" width="48" height="48"/>
+  <object id="178" name="sparkle_alva_south_04" x="1440" y="705" width="48" height="48"/>
   <object id="179" name="sparkle_alva_south_05" x="528" y="864" width="48" height="48"/>
   <object id="180" name="sparkle_alva_south_06" x="816" y="1392" width="48" height="48"/>
   <object id="181" name="sparkle_alva_south_07" x="426" y="438" width="48" height="48"/>

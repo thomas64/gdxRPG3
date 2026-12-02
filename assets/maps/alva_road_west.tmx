@@ -287,7 +287,7 @@
   <object id="266" name="chest_alva_01" x="816" y="72" width="48" height="48"/>
   <object id="322" name="chest_alva_02" x="2688" y="768" width="48" height="48"/>
   <object id="267" name="sparkle_alva_01" x="912" y="528" width="48" height="48"/>
-  <object id="315" name="sparkle_alva_02" x="259" y="624" width="48" height="48"/>
+  <object id="315" name="sparkle_alva_02" x="261" y="624" width="48" height="48"/>
   <object id="316" name="sparkle_alva_03" x="1638" y="816" width="48" height="48"/>
   <object id="317" name="sparkle_alva_04" x="2682" y="1080" width="48" height="48"/>
   <object id="318" name="sparkle_alva_05" x="3072" y="138" width="48" height="48"/>
