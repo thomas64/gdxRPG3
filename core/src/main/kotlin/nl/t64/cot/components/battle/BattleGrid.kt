@@ -4,6 +4,7 @@ import nl.t64.cot.components.party.skills.SkillItemId
 
 
 const val BATTLE_FIELD_SIZE = 20
+private const val STEALTH_RANDOMIZER = 10.0
 
 class BattleGrid(participants: List<Participant>) {
 
@@ -15,16 +16,16 @@ class BattleGrid(participants: List<Participant>) {
         val heroParticipants: List<Participant> = participants.filter { it.isHero }
         val enemyParticipants: List<Participant> = participants.filterNot { it.isHero }
 
-        val randomHeroes: List<Participant> = heroParticipants
-            .shuffled()
-        val orderedEnemies: List<Participant> = enemyParticipants
-            .sortedBy { it.character.getCalculatedTotalSkillOf(SkillItemId.STEALTH) + (Math.random() * 10f) }
+        val heroesFromLeftToRight: List<Participant> = heroParticipants
+            .sortedByDescending { it.getRandomizedStealth() }
+        val enemiesFromLeftToRight: List<Participant> = enemyParticipants
+            .sortedBy { it.getRandomizedStealth() }
 
-        val heroIndices: List<Int> = (0 until 12).shuffled().take(randomHeroes.size).sorted()
-        val enemyIndices: List<Int> = (8 until BATTLE_FIELD_SIZE).shuffled().take(orderedEnemies.size).sorted()
+        val heroIndices: List<Int> = (0 until 12).shuffled().take(heroesFromLeftToRight.size).sorted()
+        val enemyIndices: List<Int> = (8 until BATTLE_FIELD_SIZE).shuffled().take(enemiesFromLeftToRight.size).sorted()
 
-        randomHeroes.forEachIndexed { index, participant -> heroSpaces[heroIndices[index]] = participant }
-        orderedEnemies.forEachIndexed { index, participant -> enemySpaces[enemyIndices[index]] = participant }
+        heroesFromLeftToRight.forEachIndexed { index, participant -> heroSpaces[heroIndices[index]] = participant }
+        enemiesFromLeftToRight.forEachIndexed { index, participant -> enemySpaces[enemyIndices[index]] = participant }
     }
 
     fun resetStartingSpace() {
@@ -87,6 +88,10 @@ class BattleGrid(participants: List<Participant>) {
     fun removeDeadParticipants() {
         heroSpaces.removeDeadParticipants()
         enemySpaces.removeDeadParticipants()
+    }
+
+    private fun Participant.getRandomizedStealth(): Double {
+        return this.character.getCalculatedTotalSkillOf(SkillItemId.STEALTH) + (Math.random() * STEALTH_RANDOMIZER)
     }
 
     private fun MutableList<Participant?>.removeDeadParticipants() {

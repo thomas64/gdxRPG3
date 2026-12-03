@@ -2,6 +2,9 @@
   "stealth"   : {
     "upgrade"    : 6,
     "description": [
+      "- When battle starts, 'Stealth' keeps a character further from",
+      "  the enemy. Characters with low 'Stealth' tend to start up front.",
+      "",
       "- Before battle, 'Stealth' lets a character get into position.",
       "  Each rank grants one free space of movement.",
       "",

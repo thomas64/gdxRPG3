@@ -8,7 +8,7 @@ enum class Target {
     ALLY_NEAR,
     ALL_ALLIES,
     ENEMY_ANYWHERE,
-    ENEMY_RANGE_3,
+    ENEMY_RANGE_4,
     ENEMY,
     ALL_ENEMIES,
     AREA
