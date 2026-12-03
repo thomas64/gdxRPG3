@@ -91,6 +91,8 @@ class Participant(
 
         val attackSkill: SkillItemId = currentEnemy.getCurrentWeapon()!!.skill!!
         val targetSkill: SkillItemId? = getCurrentWeapon()?.skill
+        val enemyAbility: BattleAbilityItem = currentEnemy.getPreferredAttackAbility()
+        enemyAbility.target = this
 
         val nextToTargetScore: Int = if (isEnemyNextToHero) -8 else 0
         val killableScore: Int = if (isKillableBy(currentEnemy, apLeftForAttacking)) -10 else 0
@@ -98,8 +100,8 @@ class Participant(
         val attackerHasDisadvantageScore: Int = if (attackSkill.hasDisadvantageFrom(targetSkill)) 4 else 0
         val stealthScore: Int = character.getCalculatedTotalSkillOf(SkillItemId.STEALTH)
         val lowHpScore: Float = character.currentHp / 25f
-        val protectionScore: Float = getRelevantProtectionAgainst(attackSkill) / 8f
-        val defenseScore: Float = getRelevantDefenseAgainst(attackSkill) / 6f
+        val protectionScore: Float = enemyAbility.getTargetProtection() / 8f
+        val defenseScore: Float = enemyAbility.getTargetDefense() / 6f
         val totalScore: Float =
             stealthScore +
                 lowHpScore +
@@ -130,22 +132,6 @@ class Participant(
         val ability: BattleAbilityItem = currentEnemy.getAffordableAttackAbility(availableAp) ?: return false
         ability.target = this
         return ability.calculateDamageMinusProtection() >= character.currentHp
-    }
-
-    private fun getRelevantProtectionAgainst(attackSkill: SkillItemId): Int {
-        return if (attackSkill.isElementalStaff()) {
-            character.getCalculatedTotalMagicProtection()
-        } else {
-            character.getCalculatedTotalProtection()
-        }
-    }
-
-    private fun getRelevantDefenseAgainst(attackSkill: SkillItemId): Int {
-        return if (attackSkill.isElementalStaff()) {
-            0
-        } else {
-            character.getCalculatedTotalDefense()
-        }
     }
 
     fun getFreeStealthSteps(): Int {

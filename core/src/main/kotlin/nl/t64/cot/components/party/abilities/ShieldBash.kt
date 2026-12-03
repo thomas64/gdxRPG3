@@ -45,6 +45,18 @@ class ShieldBash(
         return true
     }
 
+    override fun calculateCriticalHitPercentage(): Int {
+        return 0
+    }
+
+    override fun hasWeaponTriangleAdvantage(): Boolean {
+        return false
+    }
+
+    override fun hasWeaponTriangleDisadvantage(): Boolean {
+        return false
+    }
+
     override fun handleDurability(attackData: AttackData) {
         val shield: InventoryItem = currentShield!!
         shield.durability--

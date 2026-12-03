@@ -100,8 +100,8 @@ abstract class BattleAbilityItem(
         }
     }
 
-    protected open fun isBlock(): Boolean {
-        return target.character.getCalculatedTotalDefense() > Random.nextInt(0, 100)
+    private fun isBlock(): Boolean {
+        return getTargetDefense() > Random.nextInt(0, 100)
     }
 
     private fun handleFailure(attackData: AttackData) {
@@ -161,7 +161,7 @@ abstract class BattleAbilityItem(
         return (baseHit + weaponTriangle).roundToInt().coerceAtLeast(0).coerceAtMost(100)
     }
 
-    fun calculateCriticalHitPercentage(): Int {
+    open fun calculateCriticalHitPercentage(): Int {
         val critSkill: SkillItemId = getCriticalHitSkillId()
         val attackerCriticalHitPercentage: Int = attacker.character.getCalculatedTotalSkillOf(critSkill) * 4
         val weaponCrit: Int = currentWeapon?.critHit ?: 0
@@ -189,6 +189,14 @@ abstract class BattleAbilityItem(
         return calculateDamage().minusProtection()
     }
 
+    open fun getTargetDefense(): Int {
+        return target.character.getCalculatedTotalDefense()
+    }
+
+    open fun getTargetProtection(): Int {
+        return target.character.getCalculatedTotalProtection()
+    }
+
     private fun calculateDamage(): Float {
         val baseDamage: Float = attacker.character.getCalculatedTotalDamage() * abilityItem.damageMultiplier
         val damageWithGambler: Float = attacker.character.applyGamblerBonusTo(baseDamage)
@@ -201,13 +209,9 @@ abstract class BattleAbilityItem(
     }
 
     protected fun Float.minusProtection(): Int {
-        val reductionPercentage: Float = getDamageReductionPercentage()
+        val reductionPercentage: Float = getTargetProtection().toFloat()
         val modifiedDamage: Float = this * (1f - (reductionPercentage / 100f))
         return modifiedDamage.roundToInt().coerceAtLeast(1)
-    }
-
-    protected open fun getDamageReductionPercentage(): Float {
-        return target.character.getCalculatedTotalProtection().toFloat()
     }
 
     protected fun createNoWeaponMessage(): String {
@@ -286,13 +290,13 @@ abstract class BattleAbilityItem(
         }
     }
 
-    protected fun hasWeaponTriangleAdvantage(): Boolean {
+    protected open fun hasWeaponTriangleAdvantage(): Boolean {
         val attackSkill: SkillItemId = currentWeapon!!.skill!!
         val targetSkill: SkillItemId? = target.character.getInventoryItem(InventoryGroup.WEAPON)?.skill
         return attackSkill.hasAdvantageOver(targetSkill)
     }
 
-    protected fun hasWeaponTriangleDisadvantage(): Boolean {
+    protected open fun hasWeaponTriangleDisadvantage(): Boolean {
         val attackSkill: SkillItemId = currentWeapon!!.skill!!
         val targetSkill: SkillItemId? = target.character.getInventoryItem(InventoryGroup.WEAPON)?.skill
         return attackSkill.hasDisadvantageFrom(targetSkill)

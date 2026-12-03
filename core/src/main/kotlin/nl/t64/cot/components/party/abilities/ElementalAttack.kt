@@ -59,7 +59,7 @@ class ElementalAttack(
                 Critical hit damage:                ${String.format("%3.0f", calculateCriticalDamageForVisual())}
                 -------------------------------------------
 
-                Enemy magic protection:             ${String.format("%3d", target.character.getCalculatedTotalMagicProtection())} %
+                Enemy magic protection:             ${String.format("%3d", getTargetProtection())} %
                 Damage to inflict:                  ${String.format("%3d", calculateDamageForVisual().minusProtection())}
                 Damage to inflict if critical hit:  ${String.format("%3d", calculateCriticalDamageForVisual().minusProtection())}
 
@@ -91,12 +91,12 @@ class ElementalAttack(
         """.trimIndent()
     }
 
-    override fun isBlock(): Boolean {
-        return false
+    override fun getTargetDefense(): Int {
+        return 0
     }
 
-    override fun getDamageReductionPercentage(): Float {
-        return target.character.getCalculatedTotalMagicProtection().toFloat()
+    override fun getTargetProtection(): Int {
+        return target.character.getCalculatedTotalMagicProtection()
     }
 
     override fun getCriticalHitSkillId(): SkillItemId {
