@@ -12,6 +12,7 @@ import nl.t64.cot.screens.battle.BattleState
 import nl.t64.cot.screens.battle.effects.FadeEffect
 import nl.t64.cot.screens.battle.effects.FloatingNumberEffect
 import nl.t64.cot.screens.battle.scene.PotionScene
+import nl.t64.cot.screens.battle.scene.PushOnScene
 import nl.t64.cot.screens.battle.scene.RestScene
 import nl.t64.cot.screens.dialog.MessageDialog
 
@@ -80,16 +81,11 @@ class BattleConfirmManager(
     }
 
     fun pushOnConfirmed(pushOnAction: PushOnAction) {
-        val message: String = pushOnAction.handle()
+        val statChange: StatChange = pushOnAction.handle()
         battleState.isDelayingTurn = true
-        Utils.runWithDelay(0.5f) {
-            FloatingNumberEffect(battleFieldTable.invoke(),
-                                 currentParticipant.invoke().character.name,
-                                 message,
-                                 Color.YELLOW)
-                .floatDown()
-            playSe(AudioEvent.SE_CAST_BUFF)
-            Utils.runWithDelay(DEFAULT_FLOATING_NUMBER_DELAY) {
+        val scene = PushOnScene(currentParticipant.invoke().character)
+        scene.play(stage, statChange) {
+            scene.close {
                 battleState.isDelayingTurn = false
             }
         }

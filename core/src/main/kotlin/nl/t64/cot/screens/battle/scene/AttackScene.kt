@@ -183,7 +183,7 @@ class AttackScene(
     }
 
     private fun shakeTarget(singleData: AttackData) {
-        targetCombatant.addAction(ShakeAction(singleData.getShakeIntensity(), SHAKE_DURATION))
+        targetCombatant.addAction(TargetShake(singleData.getShakeIntensity(), SHAKE_DURATION))
     }
 
     private fun possibleReact(singleData: AttackData) {

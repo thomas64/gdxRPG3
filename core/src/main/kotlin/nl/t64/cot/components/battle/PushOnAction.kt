@@ -1,5 +1,7 @@
 package nl.t64.cot.components.battle
 
+import com.badlogic.gdx.graphics.Color
+
 
 private const val PUSH_ON_AP: Int = 1
 
@@ -17,11 +19,11 @@ class PushOnAction(
         }
     }
 
-    fun handle(): String {
+    fun handle(): StatChange {
         character.currentSp -= pushOnSp
         currentParticipant.currentAP += PUSH_ON_AP
         currentParticipant.registerPushOn()
-        return "+$PUSH_ON_AP AP"
+        return StatChange("+$PUSH_ON_AP", "Action Point", Color.YELLOW)
     }
 
 }

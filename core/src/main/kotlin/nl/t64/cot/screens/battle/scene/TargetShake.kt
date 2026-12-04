@@ -7,7 +7,7 @@ import kotlin.random.Random
 
 private const val SECONDS_BETWEEN_OFFSETS = 1f / Constant.TUNED_AT_FRAMES_PER_SECOND
 
-internal class ShakeAction(
+internal class TargetShake(
     private val intensity: Float,
     private val duration: Float
 ) : Action() {
