@@ -42,7 +42,7 @@ class Guard(
     }
 
     override fun getCastMessage(bonusValue: Int): String {
-        return "+$bonusValue% Def"
+        return "+$bonusValue%"
     }
 
     override fun applyBuff(bonusValue: Int) {

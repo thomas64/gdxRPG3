@@ -134,7 +134,7 @@ class BattleScreen : Screen {
         dialogManager = BattleDialogManager(stage, turnManager, ::currentParticipant, battleState)
         confirmManager = BattleConfirmManager(stage, turnManager, battleHud::battleFieldTable, ::currentParticipant, battleState)
         attackOutcomeManager = AttackOutcomeManager(stage, turnManager, battleState)
-        specialOutcomeManager = SpecialOutcomeManager(battleHud::battleFieldTable, battleState)
+        specialOutcomeManager = SpecialOutcomeManager(stage, turnManager, battleHud::battleFieldTable, battleState)
         resultManager = BattleResultManager(stage, battleObserver, battleId, enemies, turnManager, battleState)
 
         val battleTitle: Label = hudBuilder.createBattleTitle()

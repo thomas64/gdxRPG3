@@ -94,6 +94,7 @@ enum class AudioEvent(val filePath: String, val volume: Float = 1f) {
     SE_SCROLL("audio/se/mv_book2.ogg", 0.2f),
     SE_SPARKLE("audio/se/mv_key.ogg", 0.2f),
     SE_SMALL_DOOR("audio/se/mv_open1.ogg", 0.2f),
+    SE_GUARD("audio/se/mv_open2.ogg", 0.5f),
     SE_METAL_GATE("audio/se/mv_open3.ogg", 0.2f),
     SE_LARGE_DOOR("audio/se/mv_open5.ogg", 0.2f),
     SE_WOODEN_GATE("audio/se/mv_earth4.ogg", 0.2f),

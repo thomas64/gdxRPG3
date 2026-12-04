@@ -38,6 +38,7 @@ abstract class BuffAbilityItem(
         val specialData = AttackData()
         specialData.attacker = attacker.character.name
         specialData.target = target.character.name
+        specialData.ability = id
 
         val bonusValue: Int = calculateBonusValue()
 
