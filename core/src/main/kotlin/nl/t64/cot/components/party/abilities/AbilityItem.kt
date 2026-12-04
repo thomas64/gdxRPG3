@@ -8,7 +8,9 @@ import nl.t64.cot.components.party.skills.SkillItemId
 import kotlin.math.roundToInt
 
 
-private const val AP_UNKNOWN = 99
+const val AP_USE_ALL = 99
+const val AP_USE_REMAINING = 98
+const val MINIMUM_REMAINING_AP = 1
 private const val XP_COST_MULTIPLIER = 0.12f
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -107,8 +109,8 @@ data class AbilityItem(
     }
 
     private fun createApCost(): String {
-        if (ap == AP_UNKNOWN) {
-            return System.lineSeparator() + "AP cost: ?"
+        if (ap == AP_USE_ALL || ap == AP_USE_REMAINING) {
+            return System.lineSeparator() + "AP cost: All"
         } else {
             return System.lineSeparator() + "AP cost: $ap"
         }

@@ -7,6 +7,8 @@ import nl.t64.cot.components.party.stats.StatItemId
 
 class BonusContainer {
 
+    var defenseFromGuard: Int = 0
+
     var protectionFromSpell: Int = 0
     var protectionFromPotion: Int = 0
 
@@ -31,6 +33,7 @@ class BonusContainer {
     var hitPenaltyFromTroubadour: Int = 0
 
     fun reset() {
+        defenseFromGuard = 0
         protectionFromSpell = 0
         protectionFromPotion = 0
         intelligenceFromSpell = 0

@@ -78,14 +78,19 @@ class SkillUpgrader private constructor(
     }
 
     private fun possibleLearnAbilitiesThatBelongToThisSkill() {
-        if (skillToUpgrade.id == SkillItemId.HEALER && skillToUpgrade.rank == 1) {
-            SpellLearner.learnSpellForFree(AbilityDatabase.createAbilityItem(AbilityItemId.LAY_ON_HANDS))
-            SpellLearner.learnSpellForFree(AbilityDatabase.createAbilityItem(AbilityItemId.HEAL_WITH_HERBS))
+        if (skillToUpgrade.rank != 1) return
+
+        when (skillToUpgrade.id) {
+            SkillItemId.SHIELD -> learnForFree(AbilityItemId.GUARD)
+            SkillItemId.WARRIOR -> learnForFree(AbilityItemId.STAGGER)
+            SkillItemId.HEALER -> learnForFree(AbilityItemId.LAY_ON_HANDS, AbilityItemId.HEAL_WITH_HERBS)
+            SkillItemId.TROUBADOUR -> learnForFree(AbilityItemId.PERFORM_BEAUTY, AbilityItemId.PERFORM_CHAOS)
+            else -> {}
         }
-        if (skillToUpgrade.id == SkillItemId.TROUBADOUR && skillToUpgrade.rank == 1) {
-            SpellLearner.learnSpellForFree(AbilityDatabase.createAbilityItem(AbilityItemId.PERFORM_BEAUTY))
-            SpellLearner.learnSpellForFree(AbilityDatabase.createAbilityItem(AbilityItemId.PERFORM_CHAOS))
-        }
+    }
+
+    private fun learnForFree(vararg ids: AbilityItemId) {
+        ids.forEach { SpellLearner.learnSpellForFree(AbilityDatabase.createAbilityItem(it)) }
     }
 
     private fun showConfirmMessage() {

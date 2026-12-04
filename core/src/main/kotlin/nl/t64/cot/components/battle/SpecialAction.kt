@@ -1,9 +1,6 @@
 package nl.t64.cot.components.battle
 
-import nl.t64.cot.components.party.abilities.BattleAbilityItem
-import nl.t64.cot.components.party.abilities.BuffAbilityItem
-import nl.t64.cot.components.party.abilities.HealingAbilityItem
-import nl.t64.cot.components.party.abilities.PerformingAbilityItem
+import nl.t64.cot.components.party.abilities.*
 import nl.t64.cot.screens.battle.BattleUtils
 
 
@@ -52,6 +49,7 @@ class SpecialAction(
 
     override fun createCommand(): String {
         return when (selectedAbility) {
+            is Guard -> "Guard"
             is HealingAbilityItem -> "Heal"
             is PerformingAbilityItem -> "Perform"
             else -> "Cast"
