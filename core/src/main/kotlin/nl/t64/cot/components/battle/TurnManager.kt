@@ -58,7 +58,7 @@ class TurnManager(
 
     fun startFirstTurn() {
         isBattleStarted = true
-        currentParticipant.refreshActionPoints()
+        currentParticipant.startTurn()
     }
 
     fun determineTurnOrder() {
@@ -130,7 +130,7 @@ class TurnManager(
     // Recalculating the troubadour effects is a safety net: a hit value may have changed since the last turn.
     private fun beginTurnOfCurrent() {
         amountOfTurns++
-        currentParticipant.refreshActionPoints()
+        currentParticipant.startTurn()
         troubadourEffects.possibleApply()
     }
 

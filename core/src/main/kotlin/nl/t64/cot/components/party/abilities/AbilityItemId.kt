@@ -15,6 +15,7 @@ enum class AbilityItemId : SuperEnum {
     BODY_SLAM_2,
     SCRATCH_2,
 
+    GUARD,
     STAGGER,
 
     SNIPER_ARROW,

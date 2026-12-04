@@ -168,6 +168,7 @@ class BattleFieldTableBuilder {
             addPossibleCount(participant)
             addPossibleBattleLock(participant)
             addPossiblePerformance(participant)
+            addPossibleGuard(participant)
         }).padRight(1f)
     }
 
@@ -178,6 +179,7 @@ class BattleFieldTableBuilder {
             addPossibleCount(participant)
             addPossibleBattleLock(participant)
             addPossiblePerformance(participant)
+            addPossibleGuard(participant)
         }).padRight(1f)
     }
 
@@ -188,6 +190,7 @@ class BattleFieldTableBuilder {
             add(Container(createImageOf(participant)))
             addPossibleBattleLock(participant)
             addPossiblePerformance(participant)
+            addPossibleGuard(participant)
         }).padRight(1f)
     }
 
@@ -198,6 +201,7 @@ class BattleFieldTableBuilder {
             addPossibleCount(participant)
             addPossibleBattleLock(participant)
             addPossiblePerformance(participant)
+            addPossibleGuard(participant)
         }).padRight(1f)
     }
 
@@ -251,6 +255,13 @@ class BattleFieldTableBuilder {
                 AbilityItemId.PERFORM_CHAOS -> add(Container(Label("---", style)).top().right().padRight(4f))
                 else -> throw IllegalStateException("Unknown performing AbilityItemId: ${participant.performingType}")
             }
+        }
+    }
+
+    private fun Stack.addPossibleGuard(participant: Participant) {
+        if (participant.isGuarding) {
+            val style = LabelStyle(FontProvider.default, Color.YELLOW)
+            add(Container(Label("+", style)).top().right().padRight(4f))
         }
     }
 

@@ -8,9 +8,9 @@
     "durability" : 10,
     "min_stamina": 4,
     "armor"      : 1,
-    "defense"    : 5,
+    "defense"    : 8,
     "speed"      : 0,
-    "stealth"    : -1
+    "stealth"    : -2
   },
   "basic_light_shield"      : {
     "name"        : "Basic Light Shield",

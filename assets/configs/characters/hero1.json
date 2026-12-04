@@ -22,7 +22,7 @@
     },
     "abilities": [
       "strike_2", "strike_3", "strike_4",
-      "stagger",
+      "stagger", "guard",
       "perform_beauty", "perform_chaos"
     ],
     "inventory": {
@@ -98,7 +98,7 @@
     },
     "abilities": [
       "strike_2", "strike_3", "strike_4",
-      "stagger"
+      "stagger", "guard"
     ],
     "inventory": {
       "weapon"   : "basic_sword",
@@ -207,7 +207,7 @@
     },
     "abilities": [
       "strike_2", "strike_3", "strike_4",
-      "stagger"
+      "stagger", "guard"
     ],
     "inventory": {
       "weapon": "basic_axe",
@@ -248,7 +248,7 @@
     },
     "abilities": [
       "strike_2", "strike_3", "strike_4",
-      "stagger"
+      "stagger", "guard"
     ],
     "inventory": {
       "weapon": "basic_spear",
@@ -402,7 +402,7 @@
     },
     "abilities": [
       "strike_2", "strike_3", "strike_4",
-      "stagger",
+      "stagger", "guard",
       "lay_on_hands", "heal_with_herbs",
       "perform_beauty", "perform_chaos"
     ],
@@ -450,7 +450,7 @@
     },
     "abilities": [
       "strike_2", "strike_3", "strike_4",
-      "stagger",
+      "stagger", "guard",
       "fire", "elfire",
       "perform_chaos",
       "magic_shield", "resistance",

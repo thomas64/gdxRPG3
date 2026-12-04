@@ -135,7 +135,15 @@ class BattleMenuManager(
     }
 
     private fun aSpecialIsSelectedInSpecialList(special: BattleAbilityItem) {
+        if (special.abilityItem.target == Target.SELF) {
+            return confirmSpecialOnSelf(special)
+        }
         openSubMenuFromAttackMenu { showTargetTable(special, actionSpecialTargetListener) }
+    }
+
+    private fun confirmSpecialOnSelf(special: BattleAbilityItem) {
+        attackMenuIndex = currentSelectedIndex
+        menuHandlers.showConfirmSpecialDialog.invoke(special, currentHero.name)
     }
 
     private fun aTargetIsSelectedForAttack(attack: BattleAbilityItem, target: String) {
@@ -219,7 +227,7 @@ class BattleMenuManager(
     private fun showTargetTable(selectedAttack: BattleAbilityItem, targetListener: SelectTargetListener) {
         val availableTargets: List<String> =
             when (selectedAttack.abilityItem.target) {
-                Target.SELF -> TODO()
+                Target.SELF -> listOf(currentHero.name)
                 Target.SELF_OR_ALLY -> turnManager.getOnlyHeroes().map { it.character.name }
                 Target.ALLY_ANYWHERE -> turnManager.getOnlyAllies().map { it.character.name }
                 Target.ALLY_RANGE_3 -> battleField.getTargetableAlliesInRangeOfActingHero(3).map { it.character.name }
@@ -292,20 +300,24 @@ class BattleMenuManager(
         val fleeAp: Int = maxOf(shownAp, participant.maximumAP)
 
         val canAttack: Boolean = currentAp >= participant.getCheapestUsableAttackAp(areEnemiesInRange)
+        val attackApLabel: String = participant.getCheapestAttackAp().toApLabel()
+
         val canUseSpecial: Boolean = currentAp >= participant.getCheapestUsableSpecialAp()
+        val specialApLabel: String = participant.getCheapestSpecialAp().toApLabel()
+
         val canMove: Boolean = battleField.getModifiedApForHero() > 0 && currentAp >= MOVE_AP
         val canSwap: Boolean = currentAp >= SWAP_AP && battleField.getSwappableAlliesOfActingHero().isNotEmpty()
         val canSwitchEquipment: Boolean = currentAp >= SWITCH_WEAPON_AP
         val canDrinkPotion: Boolean = currentAp >= POTION_AP
         val canDelayTurn: Boolean = currentAp >= 1 && getParticipantsToWaitFor().isNotEmpty()
-        val canPushOn: Boolean = currentSp >= pushOnSp && !participant.isPerforming && !participant.hasFailedToFlee
+        val canPushOn: Boolean = currentSp >= pushOnSp && !participant.isPerforming && !participant.hasFailedToFlee && !participant.isGuarding
         val canFlee: Boolean = currentAp >= fleeAp
         val canRest: Boolean = currentAp >= REST_AP
 
         return listOf(
             // @formatter:off
-            BattleMenuOption(ATTACK,       "2+ AP",                canAttack,          { openSubMenuFromMainMenu(::showAttackTable) }),
-            BattleMenuOption("Special",    "3+ AP",                canUseSpecial,      { openSubMenuFromMainMenu(::showSpecialTable) }),
+            BattleMenuOption(ATTACK,       attackApLabel,          canAttack,          { openSubMenuFromMainMenu(::showAttackTable) }),
+            BattleMenuOption("Special",    specialApLabel,         canUseSpecial,      { openSubMenuFromMainMenu(::showSpecialTable) }),
             BattleMenuOption(MOVE,         "1+ AP",                canMove,            { openSubMenuFromMainMenu(::showMoveTable) }),
             BattleMenuOption("Swap",       "$SWAP_AP AP",          canSwap,            { openSubMenuFromMainMenu(::showSwapTable) }),
             BattleMenuOption("Equipment",  "$SWITCH_WEAPON_AP AP", canSwitchEquipment, { openSubMenuFromMainMenu(::showActionWeaponTable) }),
@@ -319,6 +331,10 @@ class BattleMenuManager(
             BattleMenuOption(END_TURN,     "",                     true,               menuHandlers.endTurn)
             // @formatter:on
         )
+    }
+
+    private fun Int.toApLabel(): String {
+        return if (this == AP_UNAVAILABLE) "" else "$this+ AP"
     }
 
     private fun createPreviewAbilities(): List<BattleAbilityItem> {
@@ -382,20 +398,31 @@ class BattleMenuManager(
 
     private fun Participant.getCheapestUsableAttackAp(areEnemiesInRange: Boolean): Int {
         if (!areEnemiesInRange) return AP_UNAVAILABLE
-
-        return getCheapestUsableAp { !it.abilityItem.isSpecial }
+        return getAvailableAttacks().filter { it.hasEnoughApSp() }.getCheapestAp()
     }
 
     private fun Participant.getCheapestUsableSpecialAp(): Int {
-        return getCheapestUsableAp { it.abilityItem.isSpecial }
+        return getAvailableSpecials().filter { it.hasEnoughApSp() }.getCheapestAp()
     }
 
-    private fun Participant.getCheapestUsableAp(isWantedAbility: (BattleAbilityItem) -> Boolean): Int {
-        return getBattleAbilities()
-            .filter(isWantedAbility)
-            .filter { it.isWeaponAllowed() && it.hasEnoughApSp() }
-            .minOfOrNull { it.ap }
-            ?: AP_UNAVAILABLE
+    private fun Participant.getCheapestAttackAp(): Int {
+        return getAvailableAttacks().getCheapestAp()
+    }
+
+    private fun Participant.getCheapestSpecialAp(): Int {
+        return getAvailableSpecials().getCheapestAp()
+    }
+
+    private fun Participant.getAvailableAttacks(): List<BattleAbilityItem> {
+        return getBattleAbilities().filter { !it.abilityItem.isSpecial && it.isWeaponAllowed() }
+    }
+
+    private fun Participant.getAvailableSpecials(): List<BattleAbilityItem> {
+        return getBattleAbilities().filter { it.abilityItem.isSpecial && it.isWeaponAllowed() }
+    }
+
+    private fun List<BattleAbilityItem>.getCheapestAp(): Int {
+        return this.minOfOrNull { it.minimumAp } ?: AP_UNAVAILABLE
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -18,7 +18,6 @@ private const val DAMAGE_DISADVANTAGE_MULTIPLIER = 0.75f
 private const val CRIT_HIT_ADVANTAGE = 25
 private const val CRIT_HIT_DISADVANTAGE = -25
 private const val CRIT_DAMAGE_MULTIPLIER = 1.5f
-private const val AP_USE_ALL = 99
 
 private const val MENU_LINE_WIDTH: Int = 30
 private const val SP_FIELD_WIDTH: Int = 8
@@ -30,6 +29,7 @@ abstract class BattleAbilityItem(
     protected val id: AbilityItemId = abilityItem.id
     val name: String = abilityItem.name
     val ap: Int = calculateAp()
+    val minimumAp: Int = if (abilityItem.ap == AP_USE_REMAINING) MINIMUM_REMAINING_AP else ap
     val sp: Int = abilityItem.sp
 
     protected val currentWeapon: InventoryItem? get() = attacker.character.getInventoryItem(InventoryGroup.WEAPON)
@@ -37,14 +37,10 @@ abstract class BattleAbilityItem(
     lateinit var target: Participant
 
     private fun calculateAp(): Int {
-        if (abilityItem.ap == AP_USE_ALL) {
-            if (attacker.currentAP > attacker.maximumAP) {
-                return attacker.currentAP
-            } else {
-                return attacker.maximumAP
-            }
-        } else {
-            return abilityItem.ap
+        return when (abilityItem.ap) {
+            AP_USE_ALL -> maxOf(attacker.currentAP, attacker.maximumAP)
+            AP_USE_REMAINING -> maxOf(MINIMUM_REMAINING_AP, attacker.currentAP)
+            else -> abilityItem.ap
         }
     }
 
@@ -101,7 +97,12 @@ abstract class BattleAbilityItem(
     }
 
     private fun isBlock(): Boolean {
-        return getTargetDefense() > Random.nextInt(0, 100)
+        if (!canBlock()) return false
+        return getTargetDefenseWithGuard() > Random.nextInt(0, 100)
+    }
+
+    private fun canBlock(): Boolean {
+        return getTargetDefense() > 0
     }
 
     private fun handleFailure(attackData: AttackData) {
@@ -187,6 +188,10 @@ abstract class BattleAbilityItem(
 
     fun calculateDamageMinusProtection(): Int {
         return calculateDamage().minusProtection()
+    }
+
+    private fun getTargetDefenseWithGuard(): Int {
+        return getTargetDefense() + target.character.bonus.defenseFromGuard
     }
 
     open fun getTargetDefense(): Int {

@@ -36,9 +36,15 @@ class Participant(
     var performingType: AbilityItemId? = null
     val isPerforming: Boolean get() = performingType != null
     var hasFailedToFlee: Boolean = false
+    val isGuarding: Boolean get() = character.bonus.defenseFromGuard > 0
     private var timesPushedOn: Int = 0
     val pushOnSp: Int get() = BASE_PUSH_ON_SP + (timesPushedOn * PUSH_ON_SP_INCREASE)
 
+
+    fun startTurn() {
+        character.bonus.defenseFromGuard = 0
+        possibleRefreshActionPoints()
+    }
 
     fun finishTurn() {
         carryOverAp = calculateCarryOverAp()
@@ -70,20 +76,6 @@ class Participant(
 
     fun loseCarryOverAp() {
         carryOverAp = 0
-    }
-
-    fun refreshActionPoints() {
-        if (isDelayingTurn) {
-            isDelayingTurn = false
-            return
-        }
-
-        currentAP = calculateFreshAp()
-        apDebt = 0
-    }
-
-    private fun calculateFreshAp(): Int {
-        return (maximumAP + carryOverAp - apDebt).coerceIn(0, AP_CAP)
     }
 
     fun getPriorityFor(currentEnemy: Participant, isEnemyNextToHero: Boolean, apLeftForAttacking: Int?): Float {
@@ -210,6 +202,20 @@ class Participant(
         performingType = null
     }
 
+    private fun possibleRefreshActionPoints() {
+        if (isDelayingTurn) {
+            isDelayingTurn = false
+            return
+        }
+
+        currentAP = calculateFreshAp()
+        apDebt = 0
+    }
+
+    private fun calculateFreshAp(): Int {
+        return (maximumAP + carryOverAp - apDebt).coerceIn(0, AP_CAP)
+    }
+
     private fun dequipDisallowedWeapon() {
         val hero = character as HeroItem
         hero.getInventoryItem(InventoryGroup.WEAPON)?.let { weapon ->
@@ -239,6 +245,7 @@ class Participant(
             AbilityItemId.GHOST_TOUCH -> TODO()
             AbilityItemId.BACKSTAB -> TODO()
 
+            AbilityItemId.GUARD -> Guard(abilityItem, this)
             AbilityItemId.LAY_ON_HANDS -> LayOnHands(abilityItem, this)
             AbilityItemId.HEAL_WITH_HERBS -> HealWithHerbs(abilityItem, this)
             AbilityItemId.PERFORM_BEAUTY -> PerformBeauty(abilityItem, this)

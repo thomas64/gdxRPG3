@@ -122,7 +122,8 @@ internal class StatsTable(
         table.add(createCalcLabel(CalcAttributeId.DEFENSE, isPercentage = true))
         table.add("")
         table.add(selectedHero.getCalculatedTotalDefense().toString())
-        table.add("").row()
+        val bonusDefense: Int = selectedHero.bonus.defenseFromGuard
+        addExtraToTable(bonusDefense)
 
         table.add(createCalcLabel(CalcAttributeId.DAMAGE))
         table.add("")

@@ -1,4 +1,17 @@
 {
+  "guard"          : {
+    "name"       : "Guard",
+    "is_special" : true,
+    "target"     : "SELF",
+    "ap"         : 98,
+    "skill"      : "SHIELD",
+    "min_skill"  : 1,
+    "description": [
+      "Increases your Defense until your next turn.",
+      "The increase depends on the amount of AP you",
+      "have left, your shield, and your rank in 'Shield'."
+    ]
+  },
   "lay_on_hands"   : {
     "name"       : "Lay on Hands",
     "is_special" : true,

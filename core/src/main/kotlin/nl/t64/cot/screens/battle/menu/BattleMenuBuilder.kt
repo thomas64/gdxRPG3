@@ -200,7 +200,7 @@ class BattleMenuBuilder {
     private fun GdxList<BattleAbilityItem>.toSpecialTable(): Table {
         val listWithSpecials = this
         return createSelectionTable().apply {
-            add("Select Spell:").padBottom(10f).row()
+            add("Select Ability / Spell:").padBottom(10f).row()
             finish(listWithSpecials)
         }
     }
