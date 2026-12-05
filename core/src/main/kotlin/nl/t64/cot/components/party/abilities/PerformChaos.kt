@@ -26,7 +26,7 @@ class PerformChaos(
     override fun handle(): List<AttackData> {
         val specialData = AttackData()
         specialData.attacker = attacker.character.name
-        specialData.perform = AbilityItemId.PERFORM_CHAOS
+        specialData.ability = id
 
         attacker.startPerforming(id)
         BattleUtils.applyEffectsOfPerformance()

@@ -483,7 +483,7 @@ class BattleScreen : Screen {
         if (battleState.isDelayingTurn) return
 
         if (currentParticipant.isPerforming && !battleState.hasChosenToContinuePerforming) {
-            dialogManager.showContinuePerformDialog()
+            dialogManager.showContinuePerformDialog(onContinued = { specialOutcomeManager.playPerformScene(it) })
             return
         }
 

@@ -25,7 +25,6 @@ class AttackData {
     var isTargetDead: Boolean = false
 
     var isHeal: Boolean = false
-    var perform: AbilityItemId? = null
     var magicAbility: AbilityItemId? = null
 
     var castMessage: String = ""

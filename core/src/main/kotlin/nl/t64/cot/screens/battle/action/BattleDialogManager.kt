@@ -214,7 +214,7 @@ class BattleDialogManager(
         }
     }
 
-    fun showContinuePerformDialog() {
+    fun showContinuePerformDialog(onContinued: (Participant) -> Unit) {
         battleState.isDelayingTurn = true
         val performer: Participant = currentParticipant.invoke()
         val performingAbility: AbilityItem =
@@ -234,7 +234,7 @@ class BattleDialogManager(
                 performer.currentAP = 0
                 performer.character.currentSp -= performingAbility.sp
                 battleState.hasChosenToContinuePerforming = true
-                battleState.isDelayingTurn = false
+                onContinued.invoke(performer)
             }
             dialog.setActionAfterNo {
                 stopPerforming(performer)

@@ -13,6 +13,7 @@ import nl.t64.cot.screens.battle.BattleState
 import nl.t64.cot.screens.battle.effects.BlinkEffect
 import nl.t64.cot.screens.battle.effects.FloatingNumberEffect
 import nl.t64.cot.screens.battle.scene.GuardScene
+import nl.t64.cot.screens.battle.scene.PerformScene
 
 
 private const val DEFAULT_FLOATING_NUMBER_DELAY = 1.2f
@@ -27,10 +28,20 @@ class SpecialOutcomeManager(
     fun specialConfirmed(specialAction: SpecialAction) {
         val specialData: AttackData = specialAction.handle().single()
         battleState.isDelayingTurn = true
-        if (specialData.ability == AbilityItemId.GUARD) {
-            playGuardScene(specialData)
-        } else {
-            showOnBattleField(specialData)
+        when (specialData.ability) {
+            AbilityItemId.GUARD -> playGuardScene(specialData)
+            AbilityItemId.PERFORM_BEAUTY,
+            AbilityItemId.PERFORM_CHAOS -> playPerformScene(turnManager.getParticipant(specialData.attacker))
+            else -> showOnBattleField(specialData)
+        }
+    }
+
+    fun playPerformScene(performer: Participant) {
+        val scene = PerformScene(performer.character)
+        scene.play(stage, performer.performingType!!) {
+            scene.close {
+                battleState.isDelayingTurn = false
+            }
         }
     }
 
@@ -51,14 +62,6 @@ class SpecialOutcomeManager(
                 specialData.isHeal -> {
                     FloatingNumberEffect(battleFieldTable.invoke(), specialData.target, specialData.castMessage, Color.GREEN).floatDown()
                     playSe(AudioEvent.SE_POTION)
-                }
-                specialData.perform == AbilityItemId.PERFORM_BEAUTY -> {
-                    FloatingNumberEffect(battleFieldTable.invoke(), specialData.attacker, "~~+~~", Color.VIOLET).floatUp()
-                    playSe(AudioEvent.SE_PERFORM_BUFF)
-                }
-                specialData.perform == AbilityItemId.PERFORM_CHAOS -> {
-                    FloatingNumberEffect(battleFieldTable.invoke(), specialData.attacker, "~~-~~", Color.VIOLET).floatUp()
-                    playSe(AudioEvent.SE_PERFORM_DEBUFF)
                 }
                 specialData.castMessage.startsWith('+') -> {
                     FloatingNumberEffect(battleFieldTable.invoke(), specialData.target, specialData.castMessage, Color.YELLOW).floatDown()
