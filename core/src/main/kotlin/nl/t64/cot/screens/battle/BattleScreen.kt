@@ -132,7 +132,7 @@ class BattleScreen : Screen {
         battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState)
         menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::currentParticipant, ::getVisionSlots, createMenuHandlers())
         dialogManager = BattleDialogManager(stage, turnManager, ::currentParticipant, battleState)
-        confirmManager = BattleConfirmManager(stage, turnManager, battleHud::battleFieldTable, ::currentParticipant, battleState)
+        confirmManager = BattleConfirmManager(stage, turnManager, battleHud::heroTable, ::currentParticipant, battleState)
         attackOutcomeManager = AttackOutcomeManager(stage, turnManager, battleState)
         specialOutcomeManager = SpecialOutcomeManager(stage, turnManager, battleHud::battleFieldTable, battleState)
         resultManager = BattleResultManager(stage, battleObserver, battleId, enemies, turnManager, battleState)

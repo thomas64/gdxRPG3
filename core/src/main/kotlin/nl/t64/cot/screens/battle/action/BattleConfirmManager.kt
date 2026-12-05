@@ -8,22 +8,16 @@ import nl.t64.cot.audio.playSe
 import nl.t64.cot.audio.stopSe
 import nl.t64.cot.components.battle.*
 import nl.t64.cot.screens.battle.BattleState
-import nl.t64.cot.screens.battle.effects.FadeEffect
-import nl.t64.cot.screens.battle.scene.EndTurnScene
-import nl.t64.cot.screens.battle.scene.PotionScene
-import nl.t64.cot.screens.battle.scene.PushOnScene
-import nl.t64.cot.screens.battle.scene.RestScene
+import nl.t64.cot.screens.battle.scene.*
 import nl.t64.cot.screens.dialog.MessageDialog
 
 
-private const val FLEE_DELAY = 0.5f
-private const val FLEE_FADE_DURATION = 1f
 private const val TURN_SWITCH_DELAY = 0.5f
 
 class BattleConfirmManager(
     private val stage: Stage,
     private val turnManager: TurnManager,
-    private val battleFieldTable: () -> Table,
+    private val heroTable: () -> Table,
     private val currentParticipant: () -> Participant,
     private val battleState: BattleState
 ) {
@@ -51,9 +45,7 @@ class BattleConfirmManager(
         battleState.isDelayingTurn = true
 
         if (isSuccess) {
-            Utils.runWithDelay(FLEE_DELAY) {
-                fadeOutFledHero(onFled)
-            }
+            playFleeScene(onFled)
             return
         }
 
@@ -115,15 +107,13 @@ class BattleConfirmManager(
         }
     }
 
-    private fun fadeOutFledHero(onFled: () -> Unit) {
-        playSe(AudioEvent.SE_FLEE)
-        FadeEffect(battleFieldTable.invoke(),
-                   currentParticipant.invoke().character.name,
-                   FLEE_FADE_DURATION)
-            .start()
-        onFled.invoke()
-        Utils.runWithDelay(FLEE_FADE_DURATION) {
-            battleState.isDelayingTurn = false
+    private fun playFleeScene(onFled: () -> Unit) {
+        val scene = FleeScene(currentParticipant.invoke().character)
+        scene.play(stage, heroTable.invoke()) {
+            scene.close {
+                onFled.invoke()
+                battleState.isDelayingTurn = false
+            }
         }
     }
 

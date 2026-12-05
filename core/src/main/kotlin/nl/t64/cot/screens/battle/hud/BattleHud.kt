@@ -14,7 +14,7 @@ class BattleHud(
 ) {
     private val battleFieldBuilder = BattleFieldTableBuilder()
 
-    private var heroTable: Table = Table()
+    var heroTable: Table = Table(); private set
     private var enemyTable: Table = Table()
     private var turnTable: Table = Table()
     var battleFieldTable: Table = Table()
