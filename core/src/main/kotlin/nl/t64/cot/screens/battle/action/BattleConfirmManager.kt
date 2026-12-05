@@ -1,6 +1,5 @@
 package nl.t64.cot.screens.battle.action
 
-import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import nl.t64.cot.Utils
@@ -10,17 +9,16 @@ import nl.t64.cot.audio.stopSe
 import nl.t64.cot.components.battle.*
 import nl.t64.cot.screens.battle.BattleState
 import nl.t64.cot.screens.battle.effects.FadeEffect
-import nl.t64.cot.screens.battle.effects.FloatingNumberEffect
+import nl.t64.cot.screens.battle.scene.EndTurnScene
 import nl.t64.cot.screens.battle.scene.PotionScene
 import nl.t64.cot.screens.battle.scene.PushOnScene
 import nl.t64.cot.screens.battle.scene.RestScene
 import nl.t64.cot.screens.dialog.MessageDialog
 
 
-private const val DEFAULT_FLOATING_NUMBER_DELAY = 1.2f
 private const val FLEE_DELAY = 0.5f
 private const val FLEE_FADE_DURATION = 1f
-private const val TURN_SWITCH_DELAY_AFTER_REST = 0.5f
+private const val TURN_SWITCH_DELAY = 0.5f
 
 class BattleConfirmManager(
     private val stage: Stage,
@@ -97,32 +95,21 @@ class BattleConfirmManager(
         val scene = RestScene(currentParticipant.invoke().character)
         scene.play(stage, statChange) {
             scene.close {
-                Utils.runWithDelay(TURN_SWITCH_DELAY_AFTER_REST) {
-                    turnManager.setNextTurn()
-                    battleState.isDelayingTurn = false
-                }
+                switchTurnAfterDelay()
             }
         }
     }
 
     fun endTurn() {
-        val message: String = EndTurnAction(currentParticipant.invoke()).handle()
+        val carriedOverAp: StatChange? = EndTurnAction(currentParticipant.invoke()).handle()
         battleState.isDelayingTurn = true
-        if (message.isEmpty()) {
-            Utils.runWithDelay(0.5f) {
-                turnManager.setNextTurn()
-                battleState.isDelayingTurn = false
-            }
+        if (carriedOverAp == null) {
+            switchTurnAfterDelay()
         } else {
-            Utils.runWithDelay(0.5f) {
-                FloatingNumberEffect(battleFieldTable.invoke(),
-                                     currentParticipant.invoke().character.name,
-                                     message,
-                                     Color.WHITE)
-                    .floatDown()
-                Utils.runWithDelay(DEFAULT_FLOATING_NUMBER_DELAY) {
-                    turnManager.setNextTurn()
-                    battleState.isDelayingTurn = false
+            val scene = EndTurnScene(currentParticipant.invoke().character)
+            scene.play(stage, carriedOverAp) {
+                scene.close {
+                    switchTurnAfterDelay()
                 }
             }
         }
@@ -136,6 +123,13 @@ class BattleConfirmManager(
             .start()
         onFled.invoke()
         Utils.runWithDelay(FLEE_FADE_DURATION) {
+            battleState.isDelayingTurn = false
+        }
+    }
+
+    private fun switchTurnAfterDelay() {
+        Utils.runWithDelay(TURN_SWITCH_DELAY) {
+            turnManager.setNextTurn()
             battleState.isDelayingTurn = false
         }
     }
