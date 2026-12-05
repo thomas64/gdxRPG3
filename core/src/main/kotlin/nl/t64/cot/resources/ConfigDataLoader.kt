@@ -1,8 +1,10 @@
 package nl.t64.cot.resources
 
 import com.badlogic.gdx.Gdx
+import com.fasterxml.jackson.core.json.JsonReadFeature
 import com.fasterxml.jackson.core.type.TypeReference
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
+import com.fasterxml.jackson.databind.json.JsonMapper
+import com.fasterxml.jackson.module.kotlin.jacksonMapperBuilder
 import nl.t64.cot.components.battle.Battle
 import nl.t64.cot.components.battle.EnemyItem
 import nl.t64.cot.components.conversation.ConversationGraph
@@ -24,6 +26,10 @@ import nl.t64.cot.screens.battle.scene.BattleSceneAnimation
 
 
 object ConfigDataLoader {
+
+    private val mapper: JsonMapper = jacksonMapperBuilder()
+        .enable(JsonReadFeature.ALLOW_JAVA_COMMENTS)
+        .build()
 
     fun getShopIds(): List<String> {
         return getListWithFilenames("shops")
@@ -142,7 +148,6 @@ object ConfigDataLoader {
     }
 
     private inline fun <reified T> readValue(json: String): Map<String, T> {
-        val mapper = jacksonObjectMapper()
         val valueType = mapper.typeFactory.constructMapType(Map::class.java, String::class.java, T::class.java)
         return mapper.readValue(json, valueType)
     }
@@ -150,13 +155,11 @@ object ConfigDataLoader {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private fun <T> readValue(json: String, clazz: Class<T>): HashMap<String, T> {
-        val mapper = jacksonObjectMapper()
         val valueType = mapper.typeFactory.constructMapType(HashMap::class.java, String::class.java, clazz)
         return mapper.readValue(json, valueType)
     }
 
     private fun <T> readListValue(json: String, clazz: Class<T>): Map<String, List<T>> {
-        val mapper = jacksonObjectMapper()
         val valueType = object : TypeReference<Map<String, List<T>>>() {}
         return mapper.readValue(json, valueType)
     }

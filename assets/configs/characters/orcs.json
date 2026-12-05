@@ -177,8 +177,8 @@
       "intelligence": 5,
       "dexterity"   : 5,
       "strength"    : 30,
-      "speed"       : 9,
-      "willpower"   : 5,
+      "speed"       : 12, // the shield gives -3 speed, so it's 9.
+      "willpower"   : 2,
       "constitution": 30,
       "stamina"     : 20
     },
