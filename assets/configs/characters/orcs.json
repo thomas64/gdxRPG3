@@ -13,7 +13,7 @@
       "basic_light_helmet"   : 2,
       "basic_light_pants"    : 2,
       "basic_light_shoulders": 2,
-      "healing_potion"       : 5,
+      "healing_potion"       : 15,
       "gold"                 : 60
     },
     "stats"    : {
@@ -51,7 +51,7 @@
       "basic_light_helmet"   : 2,
       "basic_light_pants"    : 2,
       "basic_light_shoulders": 2,
-      "healing_potion"       : 5,
+      "healing_potion"       : 15,
       "gold"                 : 60
     },
     "stats"    : {
@@ -89,7 +89,7 @@
       "basic_light_helmet"   : 2,
       "basic_light_pants"    : 2,
       "basic_light_shoulders": 2,
-      "healing_potion"       : 5,
+      "healing_potion"       : 15,
       "gold"                 : 60
     },
     "stats"    : {
@@ -127,7 +127,7 @@
       "basic_light_helmet"   : 2,
       "basic_light_pants"    : 2,
       "basic_light_shoulders": 2,
-      "stealth_potion"       : 5,
+      "stealth_potion"       : 15,
       "gold"                 : 60
     },
     "stats"      : {
@@ -170,7 +170,7 @@
       "basic_heavy_helmet"   : 2,
       "basic_heavy_pants"    : 2,
       "basic_heavy_shoulders": 2,
-      "protection_potion"    : 5,
+      "protection_potion"    : 15,
       "gold"                 : 60
     },
     "stats"    : {
@@ -208,7 +208,7 @@
       "basic_light_helmet"   : 2,
       "basic_light_pants"    : 2,
       "basic_light_shoulders": 2,
-      "spice"                : 50,
+      "spice"                : 60,
       "gold"                 : 60
     },
     "stats"      : {
@@ -248,7 +248,7 @@
       "basic_light_helmet"   : 2,
       "basic_light_pants"    : 2,
       "basic_light_shoulders": 2,
-      "gemstone"             : 50,
+      "gemstone"             : 60,
       "gold"                 : 60
     },
     "stats"      : {
@@ -288,7 +288,7 @@
       "basic_light_helmet"   : 2,
       "basic_light_pants"    : 2,
       "basic_light_shoulders": 2,
-      "herb"                 : 50,
+      "herb"                 : 60,
       "gold"                 : 60
     },
     "stats"      : {
@@ -329,7 +329,7 @@
       "fine_medium_helmet"   : 2,
       "fine_medium_pants"    : 2,
       "fine_medium_shoulders": 2,
-      "healing_potion"       : 5,
+      "healing_potion"       : 15,
       "gold"                 : 60
     },
     "stats"    : {
@@ -370,7 +370,7 @@
       "fine_medium_helmet"   : 2,
       "fine_medium_pants"    : 2,
       "fine_medium_shoulders": 2,
-      "healing_potion"       : 5,
+      "healing_potion"       : 15,
       "gold"                 : 60
     },
     "stats"    : {
