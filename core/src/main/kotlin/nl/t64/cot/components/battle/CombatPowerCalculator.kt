@@ -39,7 +39,11 @@ class CombatPowerCalculator {
         val averageProtection: Float =
             (getCalculatedTotalProtection() + getCalculatedTotalMagicProtection()).coerceAtLeast(0) / 2f
         val blockChance: Int = getCalculatedTotalDefense().coerceIn(0, 100)
-        return (1f + averageProtection / 100f) * (1f + blockChance / 100f)
+        return survivabilityMultiplierOf(averageProtection) * survivabilityMultiplierOf(blockChance.toFloat())
+    }
+
+    private fun survivabilityMultiplierOf(percent: Float): Float {
+        return 100f / (100f - percent)
     }
 
     private fun Float.weightedAround(reference: Float, weight: Float): Float {

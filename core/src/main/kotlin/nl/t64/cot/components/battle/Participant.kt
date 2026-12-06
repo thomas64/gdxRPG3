@@ -93,7 +93,7 @@ class Participant(
         val stealthScore: Int = character.getCalculatedTotalSkillOf(SkillItemId.STEALTH)
         val lowHpScore: Float = character.currentHp / 25f
         val protectionScore: Float = enemyAbility.getTargetProtection() / 8f
-        val defenseScore: Float = enemyAbility.getTargetDefense() / 6f
+        val defenseScore: Float = enemyAbility.getTargetDefense() / 8f
         val totalScore: Float =
             stealthScore +
                 lowHpScore +
