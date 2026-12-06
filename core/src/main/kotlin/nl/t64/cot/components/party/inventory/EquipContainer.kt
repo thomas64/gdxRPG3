@@ -130,33 +130,11 @@ class EquipContainer() {
     }
 
     private fun getPossibleSetBonusOf(statItemId: StatItemId): Int {
-        return if (statItemId == StatItemId.SPEED) getBonusSpeedWhenArmorSetIsComplete() else 0
-    }
-
-    private fun getBonusSpeedWhenArmorSetIsComplete(): Int {
-        val item: InventoryItem = getInventoryItem(InventoryGroup.HELMET) ?: return 0
-        val itemPrefix: String = getPrefixOfId(item)
-        val hasCompleteSet: Boolean = doesEquippedArmorAllHaveSamePrefix(itemPrefix)
-        return if (hasCompleteSet) {
-            when {
-                itemPrefix.contains("light") -> 1
-                itemPrefix.contains("medium") -> 2
-                itemPrefix.contains("heavy") -> 3
-                else -> 0
-            }
-        } else 0
-    }
-
-    private fun getPrefixOfId(inventoryItem: InventoryItem): String {
-        val splittedId: List<String> = inventoryItem.id.split("_")
-        return splittedId[0] + "_" + splittedId[1]
-    }
-
-    private fun doesEquippedArmorAllHaveSamePrefix(prefix: String): Boolean {
-        return equipment.values
-            .filterNotNull()
-            .filter { it.group.isPartArmorOfSet() }
-            .count { it.id.startsWith(prefix) } == 9
+        return if (statItemId == StatItemId.SPEED) {
+            ArmorSetBonus.getPossibleSpeedBonus(this::getInventoryItem)
+        } else {
+            0
+        }
     }
 
 }

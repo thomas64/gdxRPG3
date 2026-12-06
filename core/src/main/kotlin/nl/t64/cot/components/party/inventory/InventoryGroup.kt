@@ -31,12 +31,18 @@ enum class InventoryGroup(override val title: String) : SuperEnum {
     ITEM("Item"),
     RESOURCE("Resource");
 
+    companion object {
+        fun getArmorSetParts(): List<InventoryGroup> {
+            return listOf(HELMET, SHOULDERS, CHEST, CLOAK, BRACERS, GLOVES, BELT, PANTS, BOOTS)
+        }
+    }
+
     fun hasImpactOnArmorSpeedStealth(): Boolean {
         return this in listOf(SHIELD, HELMET, SHOULDERS, CHEST, CLOAK, BRACERS, GLOVES, BELT, PANTS, BOOTS)
     }
 
     fun isPartArmorOfSet(): Boolean {
-        return this in listOf(HELMET, SHOULDERS, CHEST, CLOAK, BRACERS, GLOVES, BELT, PANTS, BOOTS)
+        return this in getArmorSetParts()
     }
 
     fun isStackable(): Boolean {
