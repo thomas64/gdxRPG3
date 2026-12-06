@@ -101,14 +101,12 @@ class AttackOutcomeManager(
 
     // the target is known from the start, because a killed target is removed from the battle before the messages show.
     private fun possibleCreateMessagesFrom(attackData: List<AttackData>, target: Character): Pair<String, AudioEvent> {
-        val isEnemyStaggeredMessage: String? = attackData.getPossibleStaggerMessage()
         val attackerWeaponBrokeMessage: String? = attackData.firstNotNullOfOrNull { it.attackerWeaponBrokeMessage }
         val attackerShieldBrokeMessage: String? = attackData.firstNotNullOfOrNull { it.attackerShieldBrokeMessage }
         val targetShieldBrokeMessage: String? = attackData.firstNotNullOfOrNull { it.targetShieldBrokeMessage }
         val isHeroShieldBroken: Boolean = targetShieldBrokeMessage != null && target is HeroItem
 
         val messages: String = listOfNotNull(
-            isEnemyStaggeredMessage,
             attackerWeaponBrokeMessage,
             attackerShieldBrokeMessage,
             targetShieldBrokeMessage
@@ -119,23 +117,6 @@ class AttackOutcomeManager(
             AudioEvent.SE_CONVERSATION_NEXT
         }
         return messages to audioEvent
-    }
-
-    private fun List<AttackData>.getPossibleStaggerMessage(): String? {
-        return when {
-            this.all { it.isStaggered == null } -> {
-                null
-            }
-            this.any { it.isStaggered == true } && this.none { it.isTargetDead } -> {
-                "${this[0].target} was successfully staggered!"
-            }
-            this.any { it.isStaggered == false } && this.none { it.isTargetDead } -> {
-                "The attack failed to stagger ${this[0].target}..."
-            }
-            else -> {
-                null
-            }
-        }
     }
 
 }

@@ -11,6 +11,7 @@ import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
 import nl.t64.cot.components.battle.AttackData
 import nl.t64.cot.components.battle.Character
+import nl.t64.cot.screens.FontProvider
 import nl.t64.cot.toTexture
 
 
@@ -115,6 +116,7 @@ class AttackScene(
             Actions.run { playImpact(singleData) },
             Actions.parallel(createHoldThen(attackEnd),
                              createWaitForNumber(singleData.getNumberDelay())),
+            createPossibleStaggerResult(singleData),
             createPossibleDeath(singleData)
         )
     }
@@ -230,6 +232,24 @@ class AttackScene(
         return Actions.sequence(Actions.delay(ATTACK_HOLD_DURATION), attackEnd)
     }
 
+    private fun createPossibleStaggerResult(singleData: AttackData): Action {
+        return if (singleData.hasStaggerResult()) {
+            Actions.sequence(
+                Actions.run { showStaggerResult(singleData.isStaggered!!) },
+                createWaitForNumber(numberDelay = 0f)
+            )
+        } else {
+            Actions.sequence()
+        }
+    }
+
+    private fun showStaggerResult(isStaggered: Boolean) {
+        val text: String = if (isStaggered) "Staggered!" else "Not staggered"
+        val color: Color = if (isStaggered) Color.GOLD else Color.LIGHT_GRAY
+        val result: Table = createNumber(text, FontProvider.barlowOutlined48, color, label = null)
+        showNumberRisingFrom(targetCombatant, result)
+    }
+
     private fun createPossibleDeath(singleData: AttackData): Action {
         return if (singleData.isTargetDead) {
             createDeath()
@@ -314,6 +334,10 @@ class AttackScene(
             this.isBlocked -> CombatantMotion.GUARD
             else -> CombatantMotion.DAMAGE
         }
+    }
+
+    private fun AttackData.hasStaggerResult(): Boolean {
+        return this.isStaggered != null && !this.isTargetDead
     }
 
     private fun AttackData.getShakeIntensity(): Float {
