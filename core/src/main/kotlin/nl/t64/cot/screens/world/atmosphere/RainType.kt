@@ -2,7 +2,7 @@ package nl.t64.cot.screens.world.atmosphere
 
 
 /**
- * Hoe de regen op een map uitpakt. De enum-naam in kleine letters is de waarde van de map-property.
+ * How the rain plays out on a map. The enum name in lowercase is the value of the map property.
  */
 enum class RainType(
     val isDimmingSunlight: Boolean,

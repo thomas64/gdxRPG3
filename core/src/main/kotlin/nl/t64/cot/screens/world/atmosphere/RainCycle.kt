@@ -6,33 +6,33 @@ import com.badlogic.gdx.math.MathUtils
 
 private const val RAINING_THRESHOLD = 0.5f
 
-private val KEYFRAMES: List<RainKeyframe> = listOf(
-    RainKeyframe("12:50", 0f),
-    RainKeyframe("13:00", 1f),
-    RainKeyframe("14:00", 1f),
-    RainKeyframe("14:10", 0f)
+private val SCHEDULE: List<RainMoment> = listOf(
+    RainMoment("12:50", 0f),
+    RainMoment("13:00", 1f),
+    RainMoment("14:00", 1f),
+    RainMoment("14:10", 0f)
 )
 
-private class RainKeyframe(
+private class RainMoment(
     override val time: String,
     val strength: Float
-) : ClockKeyframe
+) : ScheduleMoment
 
 object RainCycle {
 
     private val overcastTint: Color = Color()
 
-    /** Vanaf halverwege het aanzwellen tot halverwege het wegebben, zodat niemand over regen praat terwijl het nog droog is. */
+    /** From halfway through the build-up to halfway through the fade-out, so nobody talks about rain while it is still dry. */
     fun isRaining(): Boolean {
         return getRainStrength() >= RAINING_THRESHOLD
     }
 
     fun getRainStrength(): Float {
-        val segment: ClockSegment<RainKeyframe> = KEYFRAMES.getCurrentSegment()
+        val segment: ScheduleSegment<RainMoment> = SCHEDULE.getCurrentSegment()
         return MathUtils.lerp(segment.from.strength, segment.to.strength, segment.progress)
     }
 
-    /** Wit zonder regen, naar de RAIN-kleur bij volle regen. Bedoeld om het basislicht mee te vermenigvuldigen. */
+    /** White without rain, shifting to the RAIN color at full rain. Meant to be multiplied with the base light. */
     fun getOvercastTint(): Color {
         return overcastTint.set(Color.WHITE).lerp(AmbientLight.RAIN.color, getRainStrength())
     }

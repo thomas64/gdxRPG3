@@ -12,6 +12,7 @@ import kotlin.math.min
 
 private const val RAIN_PARTICLE = "rain"
 private const val MILLIS_PER_SECOND = 1000f
+private const val MAX_RAIN_DELTA = 1f / 30f
 
 class GameMapRain(
     private val mapPixelWidth: Float,
@@ -23,8 +24,12 @@ class GameMapRain(
     private val fallDistance: Vector2 = calculateLongestFallDistance()
 
     fun update(dt: Float) {
-        emitter.emission.setHigh(maxEmission * RainCycle.getRainStrength())
-        particle.update(dt)
+        val rainStrength: Float = RainCycle.getRainStrength()
+        emitter.emission.setHigh(maxEmission * rainStrength)
+        if (rainStrength == 0f) {
+            discardEmissionBacklog()
+        }
+        particle.update(min(dt, MAX_RAIN_DELTA))
     }
 
     fun render(batch: Batch, camera: Camera) {
@@ -37,7 +42,18 @@ class GameMapRain(
         particle.dispose()
     }
 
-    /** rain.p is attached: vallende druppels schuiven mee met de camera, zodat ze op het scherm altijd even schuin vallen. */
+    /**
+     * While the emission is zero, libGDX keeps adding the elapsed time to its emission backlog,
+     * which would release a burst of drops the moment it starts raining again.
+     * Only once the last drops have landed, so no falling drop disappears.
+     */
+    private fun discardEmissionBacklog() {
+        if (emitter.activeCount == 0) {
+            emitter.reset(false)
+        }
+    }
+
+    /** rain.p is attached: falling drops move along with the camera, so on screen they always fall at the same slant. */
     private fun followCamera(camera: Camera) {
         particle.setPosition(camera.position.x - fallDistance.x / 2f, camera.position.y - fallDistance.y / 2f)
     }
