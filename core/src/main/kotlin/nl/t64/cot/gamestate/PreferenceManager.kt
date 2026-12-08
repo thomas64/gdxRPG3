@@ -21,6 +21,7 @@ private const val SOUND_DEFAULT = true
 private const val TUTORIAL_DEFAULT = true
 private const val COMBAT_DETAILS_DEFAULT = false
 private const val DEBUG_MODE_DEFAULT = false
+private const val FAST_BATTLE_DEFAULT = false
 
 class PreferenceManager {
 
@@ -31,6 +32,7 @@ class PreferenceManager {
     var isTutorialOn = preferences[SETTING_TUTORIAL, TUTORIAL_DEFAULT]
     var isCombatDetailsOn = preferences[SETTING_COMBAT_DETAILS, COMBAT_DETAILS_DEFAULT]
     var isDebugModeOn = DEBUG_MODE_DEFAULT
+    var isFastBattleOn = FAST_BATTLE_DEFAULT
 
     fun toggleFullscreen() {
         if (Gdx.graphics.isFullscreen) {

@@ -86,6 +86,7 @@ class BattleScreen : Screen {
     @Volatile
     private var isEnemyActing: Boolean = false
     private var lastBlinkedTurn: Int = -1
+    private var isBlinking: Boolean = false
     private var hasWon: Boolean = false
     private var hasLost: Boolean = false
     private var hasFled: Boolean = false
@@ -116,6 +117,7 @@ class BattleScreen : Screen {
         hasWon = false
         hasLost = false
         hasFled = false
+        isBlinking = false
 
         val camera = Camera()
         stage = Stage(camera.viewport)
@@ -183,11 +185,11 @@ class BattleScreen : Screen {
     override fun render(dt: Float) {
         ScreenUtils.clear(Color.BLACK)
 
-        stage.act(dt)
+        stage.act(BattleSpeed.speedUp(dt))
         handleAudioFading()
         stage.draw()
 
-        if (!isLoaded || battleState.isBgmFading || battleState.isDelayingTurn || hasWon || hasLost || hasFled) {
+        if (!isLoaded || battleState.isBgmFading || battleState.isDelayingTurn || isBlinking || hasWon || hasLost || hasFled) {
             return
         }
 
@@ -482,6 +484,11 @@ class BattleScreen : Screen {
     private fun takeTurnHero() {
         if (battleState.isDelayingTurn) return
 
+        if (!hasBlinkedThisTurn()) {
+            blinkCurrentParticipant()
+            return
+        }
+
         if (currentParticipant.isPerforming && !battleState.hasChosenToContinuePerforming) {
             dialogManager.showContinuePerformDialog(onContinued = { specialOutcomeManager.playPerformScene(it) })
             return
@@ -509,7 +516,7 @@ class BattleScreen : Screen {
     }
 
     private fun startEnemyAction() {
-        possibleBlinkCurrentParticipant()
+        blinkActingEnemy()
         doEnemyAction()
     }
 
@@ -533,22 +540,22 @@ class BattleScreen : Screen {
         }
     }
 
-    private fun possibleBlinkCurrentParticipant() {
+    private fun blinkActingEnemy() {
         if (hasBlinkedThisTurn()) return
+        BattleSpeed.sleep(BLINK_DELAY_IN_MILLIS)
+        onRenderThread { blinkCurrentParticipant() }
+        BattleSpeed.sleep(ACTION_DELAY_IN_MILLIS)
+    }
+
+    // runs on the render thread only, because it touches the stage.
+    // isBlinking keeps render from rebuilding the battlefield table, which would wipe out the blink.
+    private fun blinkCurrentParticipant() {
         lastBlinkedTurn = turnManager.amountOfTurns
-        val participantToBlink: Participant = currentParticipant
-
-        if (isEnemyActing) Thread.sleep(BLINK_DELAY_IN_MILLIS)
-
-        onRenderThread {
-            battleState.isDelayingTurn = true
-            BlinkEffect(battleHud.battleFieldTable, participantToBlink.character.name, Color.BLACK).start()
-            Utils.runWithDelay(BLINK_DURATION) {
-                battleState.isDelayingTurn = false
-            }
+        isBlinking = true
+        BlinkEffect(battleHud.battleFieldTable, currentParticipant.character.name, Color.BLACK).start()
+        BattleSpeed.runWithDelay(BLINK_DURATION) {
+            isBlinking = false
         }
-
-        if (isEnemyActing) Thread.sleep(ACTION_DELAY_IN_MILLIS)
     }
 
     private fun hasBlinkedThisTurn(): Boolean {
@@ -570,7 +577,7 @@ class BattleScreen : Screen {
         } else {
             onRenderThread {
                 attackOutcomeManager.closeEnemyAttackScene {
-                    Utils.runWithDelay(END_TURN_DELAY) {
+                    BattleSpeed.runWithDelay(END_TURN_DELAY) {
                         turnManager.setNextTurn()
                         isEnemyActing = false
                     }
@@ -616,7 +623,7 @@ class BattleScreen : Screen {
 
     private fun fleeBattle() {
         hasFled = true
-        Utils.runWithDelay(FLED_EXIT_DELAY) {
+        BattleSpeed.runWithDelay(FLED_EXIT_DELAY) {
             resultManager.battleFledExitScreen()
         }
     }

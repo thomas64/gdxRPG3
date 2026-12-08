@@ -3,7 +3,6 @@ package nl.t64.cot.screens.battle.action
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Table
-import nl.t64.cot.Utils
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
 import nl.t64.cot.components.battle.*
@@ -57,7 +56,7 @@ class SpecialOutcomeManager(
     }
 
     private fun showOnBattleField(specialData: AttackData) {
-        Utils.runWithDelay(0.5f) {
+        BattleSpeed.runWithDelay(0.5f) {
             when {
                 specialData.isHeal -> {
                     FloatingNumberEffect(battleFieldTable.invoke(), specialData.target, specialData.castMessage, Color.GREEN).floatDown()
@@ -75,7 +74,7 @@ class SpecialOutcomeManager(
                 }
                 else -> throw IllegalArgumentException("SpecialOutcomeManager does not support this special action.")
             }
-            Utils.runWithDelay(DEFAULT_FLOATING_NUMBER_DELAY) {
+            BattleSpeed.runWithDelay(DEFAULT_FLOATING_NUMBER_DELAY) {
                 battleState.isDelayingTurn = false
             }
         }

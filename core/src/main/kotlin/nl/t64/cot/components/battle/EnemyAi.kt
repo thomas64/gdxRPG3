@@ -244,7 +244,7 @@ class EnemyAi(
             .filter { grid.enemySpaces[it] == null }
             .forEach {
                 grid.moveEnemyToSpace(actingEnemy, it)
-                Thread.sleep(500L)
+                BattleSpeed.sleep(500L)
             }
     }
 

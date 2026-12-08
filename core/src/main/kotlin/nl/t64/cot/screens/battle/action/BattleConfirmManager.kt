@@ -2,7 +2,6 @@ package nl.t64.cot.screens.battle.action
 
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Table
-import nl.t64.cot.Utils
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
 import nl.t64.cot.audio.stopSe
@@ -53,7 +52,7 @@ class BattleConfirmManager(
         messageDialog.setActionAfterHide {
             battleState.isDelayingTurn = false
         }
-        Utils.runWithDelay(0.5f) {
+        BattleSpeed.runWithDelay(0.5f) {
             messageDialog.show(stage, AudioEvent.SE_CONVERSATION_NEXT)
         }
     }
@@ -64,7 +63,7 @@ class BattleConfirmManager(
 
     fun delayTurnConfirmed(turnsToWait: Int) {
         battleState.isDelayingTurn = true
-        Utils.runWithDelay(0.75f) {
+        BattleSpeed.runWithDelay(0.75f) {
             turnManager.delayTurn(turnsToWait)
             battleState.isDelayingTurn = false
         }
@@ -118,7 +117,7 @@ class BattleConfirmManager(
     }
 
     private fun switchTurnAfterDelay() {
-        Utils.runWithDelay(TURN_SWITCH_DELAY) {
+        BattleSpeed.runWithDelay(TURN_SWITCH_DELAY) {
             turnManager.setNextTurn()
             battleState.isDelayingTurn = false
         }
