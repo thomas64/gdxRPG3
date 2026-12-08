@@ -1,6 +1,7 @@
 package nl.t64.cot.screens
 
 import com.badlogic.gdx.graphics.g2d.BitmapFont
+import com.github.tommyettinger.textra.Font
 import nl.t64.cot.Utils
 
 
@@ -18,6 +19,9 @@ object FontProvider {
             data.markupEnabled = true
         }
     }
+
+    // for a TypingLabel, which supports text effects like {GRADIENT}.
+    val typingInconsolata24: Font by lazy { Font(inconsolata24) }
 
     val barlow45: BitmapFont by lazy {
         Utils.resourceManager.getTrueTypeAsset("fonts/barlow_regular_45.ttf", 45)

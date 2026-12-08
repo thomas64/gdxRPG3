@@ -335,11 +335,30 @@ data class InventoryItem(
     }
 
     fun getDurabilityText(): String {
-        return if (durability > 5) {
-            "($durability/$maxDurability)"
+        val alarmEffectStart = "{GRADIENT=FIREBRICK;#B2222240;1.0;3.0}"
+        val alarmEffectEnd = "{ENDGRADIENT}"
+
+        return if (isAlmostBroken()) {
+            "($alarmEffectStart$durability$alarmEffectEnd/$maxDurability)"
         } else {
-            "([FIREBRICK]$durability[BLACK]/$maxDurability)"
+            "($durability/$maxDurability)"
         }
+    }
+
+    /**
+     * For a regular Label or List, which can't show the text effect of [getDurabilityText].
+     */
+    fun getStaticDurabilityText(): String {
+        return if (isAlmostBroken()) {
+            // [] restores the previous font color, instead of forcing one.
+            "([FIREBRICK]$durability[]/$maxDurability)"
+        } else {
+            "($durability/$maxDurability)"
+        }
+    }
+
+    fun isAlmostBroken(): Boolean {
+        return durability <= 5
     }
 
     fun isBrewableForAlchemistRank(rank: Int): Boolean {

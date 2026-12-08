@@ -27,8 +27,7 @@ class ShieldBash(
             """
                 $name
                 ${it.name} ${it.getDurabilityText()}
-                [GRAY]Neither advantage
-                nor disadvantage.[BLACK]
+                [GRAY]No (dis)advantage[BLACK]
 
                 Mod hit: 100 %
                 Damage:  ${String.format("%3d", defense)}

@@ -9,6 +9,7 @@ import nl.t64.cot.components.party.inventory.InventoryItem
 import nl.t64.cot.components.party.skills.SkillItemId
 import nl.t64.cot.components.party.stats.StatItemId
 import nl.t64.cot.removeColorCoding
+import nl.t64.cot.removeTextEffects
 import nl.t64.cot.screens.battle.BattleUtils
 
 
@@ -311,7 +312,7 @@ class WeaponAction(
 
     private fun Array<out String>.getLongestLineLength(): Int {
         return this.flatMap { it.lines() }
-            .map { it.removeColorCoding().trim() }
+            .map { it.removeTextEffects().removeColorCoding().trim() }
             .maxOf { it.length }
     }
 

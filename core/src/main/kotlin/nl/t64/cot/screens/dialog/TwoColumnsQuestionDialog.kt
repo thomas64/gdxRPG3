@@ -1,11 +1,8 @@
 package nl.t64.cot.screens.dialog
 
-import com.badlogic.gdx.graphics.g2d.BitmapFont
-import com.badlogic.gdx.scenes.scene2d.ui.Label
-import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.utils.Align
-import nl.t64.cot.screens.FontProvider
+import com.github.tommyettinger.textra.TypingLabel
 
 
 private const val FONT_SIZE = 24
@@ -28,7 +25,7 @@ class TwoColumnsQuestionDialog(
             dialog.contentTable.padRight(20f)   // padRight(20f)
             dialog.background.minWidth = 0f
         } else {
-            val label1 = dialog.contentTable.findActor("label1") as Label
+            val label1 = dialog.contentTable.findActor("label1") as TypingLabel
             (label1.parent as Table).getCell(label1).padRight(6f)
         }
     }
@@ -42,13 +39,9 @@ private fun Triple<String, String, String>.toDialogHeight(): Float {
 }
 
 private fun Triple<String, String, String>.toDialogTable(): Table {
-    val font: BitmapFont = FontProvider.inconsolata24
-    val label1 = Label("[BLACK]${this.first}", LabelStyle(font, null))
-    val label2 = Label("[BLACK]${this.second}", LabelStyle(font, null))
-    val label3 = Label("[BLACK]${this.third}", LabelStyle(font, null))
-    label1.setAlignment(Align.left)
-    label2.setAlignment(Align.left)
-    label3.setAlignment(Align.center)
+    val label1: TypingLabel = createLabelWithTextEffects(this.first, Align.left)
+    val label2: TypingLabel = createLabelWithTextEffects(this.second, Align.left)
+    val label3: TypingLabel = createLabelWithTextEffects(this.third, Align.center)
 
     label1.name = "label1"
 

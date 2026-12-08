@@ -5,6 +5,7 @@ import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.components.party.abilities.BattleAbilityItem
 import nl.t64.cot.components.party.abilities.ResourceType
 import nl.t64.cot.removeColorCoding
+import nl.t64.cot.removeTextEffects
 
 
 open class AttackAction(
@@ -145,7 +146,7 @@ open class AttackAction(
 
     private fun Array<out String>.getLongestLineLength(): Int {
         return this.flatMap { it.lines() }
-            .map { it.removeColorCoding().trim() }
+            .map { it.removeTextEffects().removeColorCoding().trim() }
             .maxOf { it.length }
     }
 

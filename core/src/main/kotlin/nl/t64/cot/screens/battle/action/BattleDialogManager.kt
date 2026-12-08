@@ -30,7 +30,7 @@ class BattleDialogManager(
         if (shouldShowErrorMessage(attackAction.isUnableWithCurrentWeapon())) return
 
         val message = attackAction.createPreviewMessage()
-        val dialog = MessageDialog(message)
+        val dialog = MessageDialog.withTextEffects(message)
         dialog.setLeftAlignment()
         dialog.setWidthToMinimum()
         dialog.show(stage, AudioEvent.SE_MENU_CONFIRM)
@@ -79,7 +79,7 @@ class BattleDialogManager(
     }
 
     private fun showSmallLeftAlignMessageDialog(message: String) {
-        val dialog = MessageDialog(message)
+        val dialog = MessageDialog.withTextEffects(message)
         dialog.setLeftAlignment()
         dialog.setWidthToMinimum()
         dialog.show(stage, AudioEvent.SE_MENU_ERROR)

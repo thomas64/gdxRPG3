@@ -239,8 +239,7 @@ abstract class BattleAbilityItem(
                    |"""
             }
             else -> {
-                """[GRAY]Neither advantage
-                   |nor disadvantage.[BLACK]
+                """[GRAY]No (dis)advantage[BLACK]
                    |"""
             }
         }

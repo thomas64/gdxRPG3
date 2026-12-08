@@ -369,5 +369,12 @@ fun Color.toTexture(): Texture {
 }
 
 fun String.removeColorCoding(): String {
-    return replace(Regex("""\[[A-Z]+]"""), "")
+    return replace(Regex("""\[[A-Z]*]"""), "")
+}
+
+/**
+ * Removes TypingLabel effect tokens like {GRADIENT=...} and {ENDGRADIENT}, e.g. to measure the visible text length.
+ */
+fun String.removeTextEffects(): String {
+    return replace(Regex("""\{[^}]*}"""), "")
 }

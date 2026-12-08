@@ -15,6 +15,7 @@ import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.inventory.BattleWeaponItem
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
+import nl.t64.cot.removeColorCoding
 import nl.t64.cot.screens.FontProvider
 import nl.t64.cot.toDrawable
 import com.badlogic.gdx.scenes.scene2d.ui.List as GdxList
@@ -247,12 +248,12 @@ class BattleMenuBuilder {
     }
 
     private fun createItemLine(prefix: String, currentItem: InventoryItem?): String {
-        return currentItem?.let { "$prefix ${it.name} (${it.durability}/${it.maxDurability})" } ?: "$prefix None"
+        return currentItem?.let { "$prefix ${it.name} ${it.getStaticDurabilityText()}" } ?: "$prefix None"
     }
 
     private fun createLine(weapon: String, shield: String): String {
         val minLineLength = 32
-        val maxLength = maxOf(weapon.length, shield.length, minLineLength)
+        val maxLength = maxOf(weapon.removeColorCoding().length, shield.removeColorCoding().length, minLineLength)
         return "_".repeat(maxLength)
     }
 

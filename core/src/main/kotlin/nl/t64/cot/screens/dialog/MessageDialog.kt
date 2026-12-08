@@ -5,8 +5,10 @@ import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Dialog
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle
+import com.badlogic.gdx.scenes.scene2d.ui.Widget
 import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.Null
+import com.github.tommyettinger.textra.TypingLabel
 import nl.t64.cot.Utils
 import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.audio.AudioEvent
@@ -19,8 +21,9 @@ private const val DIALOG_PAD = 60f
 
 private const val INPUT_DELAY = 0.5f
 
-class MessageDialog(
-    private val message: String
+class MessageDialog private constructor(
+    message: String,
+    private val label: Widget
 ) {
     private val font: BitmapFont = FontProvider.inconsolata24
     private val fontSize: Int = font.data.name.takeLast(2).toInt()
@@ -30,6 +33,8 @@ class MessageDialog(
     @Null
     private var actionAfterHide: (() -> Unit)? = null
     private var playClosingSound: Boolean = true
+
+    constructor(message: String) : this(message, createLabel(message))
 
     fun setActionAfterHide(actionAfterHide: () -> Unit) {
         this.actionAfterHide = actionAfterHide
@@ -52,7 +57,10 @@ class MessageDialog(
     }
 
     fun setLeftAlignment() {
-        (dialog.contentTable.getChild(0) as Label).setAlignment(Align.left)
+        when (label) {
+            is Label -> label.setAlignment(Align.left)
+            is TypingLabel -> label.alignment = Align.left
+        }
     }
 
     fun setWidthToMinimum() {
@@ -60,13 +68,11 @@ class MessageDialog(
     }
 
     private fun createDialog(): Dialog {
-        val label = Label("[BLACK]$message", LabelStyle(font, null))
-        label.setAlignment(Align.center)
         return Utils.createParchmentDialog(font).apply {
             padLeft(DIALOG_PAD)
             padRight(DIALOG_PAD)
             background.minHeight = dialogHeight
-            text(label)
+            contentTable.add(label)
         }
     }
 
@@ -84,6 +90,21 @@ class MessageDialog(
         dialog.hide()
         actionAfterHide?.invoke()
         actionAfterHide = null
+    }
+
+    companion object {
+        /**
+         * Only for text without key hints like `[A]`, see [createLabelWithTextEffects].
+         */
+        fun withTextEffects(message: String): MessageDialog {
+            return MessageDialog(message, createLabelWithTextEffects(message, Align.center))
+        }
+
+        private fun createLabel(message: String): Label {
+            return Label("[BLACK]$message", LabelStyle(FontProvider.inconsolata24, null)).apply {
+                setAlignment(Align.center)
+            }
+        }
     }
 
 }
