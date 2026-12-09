@@ -40,6 +40,8 @@ class Participant(
     private var timesPushedOn: Int = 0
     val pushOnSp: Int get() = BASE_PUSH_ON_SP + (timesPushedOn * PUSH_ON_SP_INCREASE)
 
+    private val stealth: Int get() = character.getCalculatedTotalSkillOf(SkillItemId.STEALTH)
+
 
     fun startTurn() {
         character.bonus.defenseFromGuard = 0
@@ -90,7 +92,7 @@ class Participant(
         val killableScore: Int = if (isKillableBy(currentEnemy, apLeftForAttacking)) -10 else 0
         val attackerHasAdvantageScore: Int = if (attackSkill.hasAdvantageOver(targetSkill)) -4 else 0
         val attackerHasDisadvantageScore: Int = if (attackSkill.hasDisadvantageFrom(targetSkill)) 4 else 0
-        val stealthScore: Int = character.getCalculatedTotalSkillOf(SkillItemId.STEALTH)
+        val stealthScore: Float = if (isEnemyNextToHero) stealth * 0.5f else stealth * 1.25f
         val lowHpScore: Float = character.currentHp / 25f
         val protectionScore: Float = enemyAbility.getTargetProtection() / 8f
         val defenseScore: Float = enemyAbility.getTargetDefense() / 8f
@@ -127,11 +129,11 @@ class Participant(
     }
 
     fun getFreeStealthSteps(): Int {
-        return character.getCalculatedTotalSkillOf(SkillItemId.STEALTH)
+        return stealth
     }
 
     fun getPenaltyAp(): Int {
-        return (PENALTY_AP - (character.getCalculatedTotalSkillOf(SkillItemId.STEALTH) / 3f)).toInt().coerceAtLeast(0)
+        return (PENALTY_AP - (stealth / 3f)).toInt().coerceAtLeast(0)
     }
 
     fun hasRangedWeapon(): Boolean {
