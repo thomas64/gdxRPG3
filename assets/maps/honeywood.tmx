@@ -72,9 +72,6 @@
   </data>
  </layer>
  <layer id="61" name="under_lit" width="96" height="78">
-  <properties>
-   <property name="litFrom" value="19:00"/>
-  </properties>
   <data encoding="base64" compression="zlib">
    eJzt2ssNwjAMAFDvAJvAscd2Ar5bwDKwKAxALqiiokSCUCr6nmTlECmWfLIcRwAAAAAAAAB9dlXEvnr/ns8cUm2PL+qbuwcAAAAA8krPOc1NH13qiGvdnl2l55x97y1S7uWT/P9u1kTMm/b8lVOq/XmC9QcAAAAAmIrcfwDfNZb/AADGyR5DWd2+Z+i9iKm79zurFOsUmxRbfRAAAAAAAAAAMKAbY8kpHQ==
   </data>
@@ -85,9 +82,6 @@
   </data>
  </layer>
  <layer id="65" name="over_lit" width="96" height="78">
-  <properties>
-   <property name="litFrom" value="19:00"/>
-  </properties>
   <data encoding="base64" compression="zlib">
    eJztwYEAAAAAw6D5U1/gCFUBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwDdQAAAQ==
   </data>
@@ -608,118 +602,46 @@
   <object id="567" x="960" y="1602" width="48" height="48">
    <properties>
     <property name="litFrom" value="18:00"/>
+    <property name="unlitFrom" value="08:30"/>
    </properties>
   </object>
   <object id="568" x="1152" y="1602" width="48" height="48">
    <properties>
     <property name="litFrom" value="18:00"/>
+    <property name="unlitFrom" value="08:30"/>
    </properties>
   </object>
-  <object id="570" x="1020" y="792" width="24" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="575" x="1170" y="804" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="576" x="402" y="810" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="577" x="354" y="810" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="578" x="402" y="1338" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="579" x="450" y="1338" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="580" x="498" y="1338" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="581" x="546" y="1338" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="582" x="450" y="1194" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="583" x="498" y="1194" width="12" height="12">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="584" x="684" y="1320" width="24" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="588" x="540" y="792" width="24" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="589" x="492" y="456" width="24" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="590" x="684" y="456" width="24" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="591" x="546" y="492" width="12" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="592" x="738" y="492" width="12" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="593" x="498" y="828" width="12" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="594" x="1074" y="828" width="12" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="595" x="642" y="1356" width="12" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
+  <object id="570" x="1020" y="792" width="24" height="24"/>
+  <object id="575" x="1170" y="804" width="12" height="12"/>
+  <object id="576" x="402" y="810" width="12" height="12"/>
+  <object id="577" x="354" y="810" width="12" height="12"/>
+  <object id="578" x="402" y="1338" width="12" height="12"/>
+  <object id="579" x="450" y="1338" width="12" height="12"/>
+  <object id="580" x="498" y="1338" width="12" height="12"/>
+  <object id="581" x="546" y="1338" width="12" height="12"/>
+  <object id="582" x="450" y="1194" width="12" height="12"/>
+  <object id="583" x="498" y="1194" width="12" height="12"/>
+  <object id="584" x="684" y="1320" width="24" height="24"/>
+  <object id="588" x="540" y="792" width="24" height="24"/>
+  <object id="589" x="492" y="456" width="24" height="24"/>
+  <object id="590" x="684" y="456" width="24" height="24"/>
+  <object id="591" x="546" y="492" width="12" height="24"/>
+  <object id="592" x="738" y="492" width="12" height="24"/>
+  <object id="593" x="498" y="828" width="12" height="24"/>
+  <object id="594" x="1074" y="828" width="12" height="24"/>
+  <object id="595" x="642" y="1356" width="12" height="24"/>
  </objectgroup>
  <objectgroup id="59" name="particles">
   <object id="566" name="torch" x="972" y="1614" width="24" height="24">
    <properties>
     <property name="litFrom" value="18:00"/>
+    <property name="unlitFrom" value="08:30"/>
    </properties>
   </object>
   <object id="569" name="torch" x="1164" y="1614" width="24" height="24">
    <properties>
     <property name="litFrom" value="18:00"/>
+    <property name="unlitFrom" value="08:30"/>
    </properties>
   </object>
  </objectgroup>

@@ -93,8 +93,8 @@ class MapManager : ProfileObserver {
     fun getLightmapPlayer(): Sprite? = currentMap.lightmapPlayer
     fun getAmbientLightColor(): Color? = currentMap.getAmbientLightColor()
     fun getTorches(): List<GameMapParticle> = currentMap.torches
-    fun getCurrentUnderLampLayer(): TiledMapTileLayer? = currentMap.underLampLayers.getCurrentLayer()
-    fun getCurrentOverLampLayer(): TiledMapTileLayer? = currentMap.overLampLayers.getCurrentLayer()
+    fun getCurrentUnderLampLayer(): TiledMapTileLayer? = currentMap.underLampLayer.getCurrentLayer()
+    fun getCurrentOverLampLayer(): TiledMapTileLayer? = currentMap.overLampLayer.getCurrentLayer()
     fun getRain(): GameMapRain? = currentMap.rain
     fun getLowerConditionTextures(): List<GameMapConditionTexture> = currentMap.lowerTextures
     fun getUpperConditionTextures(): List<GameMapConditionTexture> = currentMap.upperTextures
@@ -113,6 +113,8 @@ class MapManager : ProfileObserver {
     fun updateMapEffects(dt: Float) {
         currentMap.torches.forEach { it.update(dt) }
         currentMap.lights.forEach { it.update(dt) }
+        currentMap.underLampLayer.update()
+        currentMap.overLampLayer.update()
         currentMap.rain?.update(dt)
     }
 

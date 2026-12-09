@@ -14,8 +14,6 @@ import nl.t64.cot.screens.world.map.GameMap
 import nl.t64.cot.screens.world.schedule.DoorScheduleDatabase
 
 
-private const val DEFAULT_DOOR_LIT_FROM = "19:00"
-
 class DoorLoader(
     private val currentMap: GameMap
 ) {
@@ -50,7 +48,8 @@ class DoorLoader(
 
     private fun createLitSchedule(gameMapDoor: RectangleMapObject, door: Door): LitSchedule? {
         if (!hasLitSprite(door)) return null
-        return LitSchedule(gameMapDoor.properties, getDefaultLitFrom())
+        val center: Vector2 = gameMapDoor.rectangle.getCenter(Vector2())
+        return LitSchedule(gameMapDoor.properties, currentMap.lamps.getOffsetSecondsAt(center), getDefaultLitFrom())
     }
 
     private fun hasLitSprite(door: Door): Boolean {
@@ -58,7 +57,7 @@ class DoorLoader(
     }
 
     private fun getDefaultLitFrom(): String {
-        return if (currentMap.ambientLight == AmbientLight.DAY_CYCLE) DEFAULT_DOOR_LIT_FROM else LitSchedule.NEVER
+        return if (currentMap.ambientLight == AmbientLight.DAY_CYCLE) LitSchedule.DEFAULT_LIT_FROM else LitSchedule.NEVER
     }
 
 }

@@ -70,17 +70,11 @@
   </data>
  </layer>
  <layer id="23" name="under_lit" width="66" height="50">
-  <properties>
-   <property name="litFrom" value="19:00"/>
-  </properties>
   <data encoding="base64" compression="zlib">
    eJztzzENACAMAMEaqn894AImUEATNsjd+tNHAAAAAMD7Wkb0vO+/GPtxHj6rDgAAAAAAAADUFjAdCNU=
   </data>
  </layer>
  <layer id="20" name="over_lit" width="66" height="50">
-  <properties>
-   <property name="litFrom" value="19:00"/>
-  </properties>
   <data encoding="base64" compression="zlib">
    eJzt0DERACAQxMAz9ArBBQgGC1RfsKsgkwQAAAAAAAAAAADejUpmdVf0W/fB9gEAAL5yAHlZAtM=
   </data>
@@ -188,30 +182,10 @@
   </object>
  </objectgroup>
  <objectgroup color="#ffffff" id="21" name="lights">
-  <object id="95" x="534" y="894" width="36" height="30">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="96" x="540" y="456" width="24" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="97" x="732" y="456" width="24" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="98" x="630" y="492" width="36" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
-  <object id="99" x="966" y="396" width="36" height="24">
-   <properties>
-    <property name="litFrom" value="19:00"/>
-   </properties>
-  </object>
+  <object id="95" x="534" y="894" width="36" height="30"/>
+  <object id="96" x="540" y="456" width="24" height="24"/>
+  <object id="97" x="732" y="456" width="24" height="24"/>
+  <object id="98" x="630" y="492" width="36" height="24"/>
+  <object id="99" x="966" y="396" width="36" height="24"/>
  </objectgroup>
 </map>

@@ -7,29 +7,35 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject
 import com.badlogic.gdx.math.Vector2
 import nl.t64.cot.Utils.resourceManager
 import nl.t64.cot.screens.world.atmosphere.LitSchedule
+import nl.t64.cot.screens.world.map.GameMapLampContainer
 
 
 private const val TORCH_SCALE = 0.3f
 private const val TORCH_Y_OFFSET = -9f
 private const val PRE_WARM_TIMES = 60
 
-class GameMapParticle(rectObject: RectangleMapObject) : GameMapObject(rectObject.rectangle) {
+class GameMapParticle(rectObject: RectangleMapObject,
+                      lamps: GameMapLampContainer,
+                      defaultLitFrom: String
+) : GameMapObject(rectObject.rectangle) {
 
     private val name: String = rectObject.name
     private val center: Vector2 = rectObject.getCenter()
-    private val litSchedule = LitSchedule(rectObject.properties)
+    private val litSchedule = LitSchedule(rectObject.properties, lamps.getOffsetSecondsAt(center), defaultLitFrom)
     private var isLit: Boolean = litSchedule.isLit()
+    private var isFadingOut: Boolean = false
     private val particle: ParticleEffect = createParticle()
 
     fun update(dt: Float) {
         updateLitState()
-        if (isLit) {
+        if (isBurning()) {
             particle.update(dt)
         }
+        updateFadingOut()
     }
 
     fun render(batch: Batch) {
-        if (isLit) {
+        if (isBurning()) {
             particle.draw(batch)
         }
     }
@@ -43,12 +49,31 @@ class GameMapParticle(rectObject: RectangleMapObject) : GameMapObject(rectObject
         isLit = litSchedule.isLit()
         if (!wasLit && isLit) {
             ignite()
+        } else if (wasLit && !isLit) {
+            extinguish()
+        }
+    }
+
+    private fun isBurning(): Boolean {
+        return isLit || isFadingOut
+    }
+
+    private fun updateFadingOut() {
+        if (isFadingOut && particle.isComplete) {
+            isFadingOut = false
         }
     }
 
     /** Without pre-warming, so the player sees the flame rise. */
     private fun ignite() {
+        isFadingOut = false
         particle.reset(false)
+    }
+
+    /** No new particles are emitted, so the player sees the flame die out. */
+    private fun extinguish() {
+        isFadingOut = true
+        particle.allowCompletion()
     }
 
     private fun createParticle(): ParticleEffect {

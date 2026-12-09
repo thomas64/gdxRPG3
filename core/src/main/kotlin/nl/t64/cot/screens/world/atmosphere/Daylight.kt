@@ -11,7 +11,7 @@ private val SCHEDULE: List<DaylightMoment> = listOf(
     DaylightMoment("17:30", AmbientLight.DAY, 1f),
     DaylightMoment("18:30", AmbientLight.SUNSET, 0.5f),
     DaylightMoment("18:45", AmbientLight.SUNSET, 0f),
-    DaylightMoment("19:15", AmbientLight.DUSK, 0f),
+    DaylightMoment("19:05", AmbientLight.DUSK, 0f),
     DaylightMoment("19:31", AmbientLight.DUSK, 0f) // not necessary, because the last moment is always used as fallback.
 )
 

@@ -94,8 +94,6 @@ class GameMap(
     val lightmapPlayer: Sprite? = tiledMap.propertyOrNull<String>(LIGHTMAP_PLAYER_PROPERTY)
         ?.let { Sprite(Lightmap.of(it).texture) }
     private val defaultStepSound: String = tiledMap.property(STEP_SOUND_PROPERTY, DEFAULT_STEP_SOUND)
-    val underLampLayers = GameMapLampLayers(tiledMap, UNDER_LAMP_LAYERS_PREFIX)
-    val overLampLayers = GameMapLampLayers(tiledMap, OVER_LAMP_LAYERS_PREFIX)
 
     var playerSpawnLocation: Vector2 = Vector2()
     var playerSpawnDirection: Direction = Direction.NONE
@@ -117,8 +115,13 @@ class GameMap(
     val sparkles: List<GameMapSparkle> = loader.loadWhereNameStartsWithAndTransform(REST_LAYER, "sparkle") { GameMapSparkle(it) }
     val chests: List<GameMapChest> = loader.loadWhereNameStartsWithAndTransform(REST_LAYER, "chest") { GameMapChest(it) }
     val doors: List<RectangleMapObject> = loader.loadWhereNameStartsWith(REST_LAYER, "door")
-    val lights: List<GameMapLight> = loader.loadAllRectanglesAndTransform(LIGHTS_LAYER) { GameMapLight(it, doors) }
-    val torches: List<GameMapParticle> = loader.loadWhereNameEqualsAndTransform(PARTICLES_LAYER, "torch") { GameMapParticle(it) }
+    private val lightRectangles: List<RectangleMapObject> = loader.loadAllRectanglesFromLayer(LIGHTS_LAYER)
+    val lamps = GameMapLampContainer(tiledMap, doors, lightRectangles)
+    private val defaultLitFrom: String = if (ambientLight == AmbientLight.DAY_CYCLE) LitSchedule.DEFAULT_LIT_FROM else LitSchedule.ALWAYS
+    val underLampLayer = GameMapLampLayer(tiledMap, UNDER_LAMP_LAYERS_PREFIX, lamps, defaultLitFrom)
+    val overLampLayer = GameMapLampLayer(tiledMap, OVER_LAMP_LAYERS_PREFIX, lamps, defaultLitFrom)
+    val torches: List<GameMapParticle> = loader.loadWhereNameEqualsAndTransform(PARTICLES_LAYER, "torch") { GameMapParticle(it, lamps, defaultLitFrom) }
+    val lights: List<GameMapLight> = lightRectangles.map { GameMapLight(it, doors, torches, lamps, defaultLitFrom) }
     val storage: List<GameMapStorage> = loader.loadWhereNameStartsWithAndTransform(REST_LAYER, "storage") { GameMapStorage(it) }
     val minimapIcons: List<GameMapIcon> = loader.loadWhereNameStartsWithAndTransform(REST_LAYER, "icon") { GameMapIcon(it) }
 

@@ -108,7 +108,11 @@ class Clock {
     }
 
     fun isCurrentTimeBefore(time: String): Boolean {
-        return currentTime.isBefore(time.toGameTime())
+        return isCurrentTimeBefore(time.toGameTime())
+    }
+
+    fun isCurrentTimeBefore(gameTime: LocalDateTime): Boolean {
+        return currentTime.isBefore(gameTime)
     }
 
     fun isCurrentTimeInBetween(startTime: String, endTime: String): Boolean {
@@ -116,7 +120,18 @@ class Clock {
     }
 
     fun isCurrentTimeAfter(time: String): Boolean {
-        return currentTime.isNowOrAfter(time.toGameTime())
+        return isCurrentTimeAfter(time.toGameTime())
+    }
+
+    fun isCurrentTimeAfter(gameTime: LocalDateTime): Boolean {
+        return currentTime.isNowOrAfter(gameTime)
+    }
+
+    /** The offset shifts the given time earlier or later by a number of game seconds. */
+    fun toGameTime(time: String, offsetSeconds: Long): LocalDateTime {
+        return time.removePrefix("0").split(":").let {
+            toGameTime(it[0].toLong(), it[1].toLong(), offsetSeconds)
+        }
     }
 
     fun isCurrentTimeAt(time: String): Boolean {
@@ -157,13 +172,11 @@ class Clock {
     }
 
     private fun String.toGameTime(): LocalDateTime {
-        return removePrefix("0").split(":").let {
-            toGameTime(it[0].toLong(), it[1].toLong())
-        }
+        return toGameTime(this, 0L)
     }
 
-    private fun toGameTime(hours: Long, minutes: Long): LocalDateTime {
-        val givenTime: LocalDateTime = LocalDateTime.MIN.plusHours(hours).plusMinutes(minutes)
+    private fun toGameTime(hours: Long, minutes: Long, seconds: Long): LocalDateTime {
+        val givenTime: LocalDateTime = LocalDateTime.MIN.plusHours(hours).plusMinutes(minutes).plusSeconds(seconds)
         val deltaInSeconds: Long = Duration.between(startOfDay, givenTime).toSeconds()
         return startOfDay.plusSeconds(deltaInSeconds * 2L)
     }
