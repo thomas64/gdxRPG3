@@ -1,0 +1,942 @@
+{
+inventory: {
+	class: nl.t64.cot.components.party.inventory.InventoryProgress
+	items: [
+		{
+			id: crystal_of_time
+			amount: 1
+		}
+		{
+			id: basic_dagger
+			slot: 2
+			amount: 1
+		}
+		{
+			id: basic_bow
+			slot: 3
+			amount: 1
+		}
+		{
+			id: basic_grace_ribbon
+			slot: 4
+			amount: 1
+		}
+		{
+			id: healing_potion
+			slot: 55
+			amount: 4
+		}
+		{
+			id: energy_potion
+			slot: 56
+			amount: 1
+		}
+		{
+			id: herb
+			slot: 57
+			amount: 6
+		}
+		{
+			id: spice
+			slot: 58
+			amount: 3
+		}
+		{
+			id: gemstone
+			slot: 59
+			amount: 7
+		}
+		{
+			id: green_jelly
+			slot: 60
+			amount: 4
+		}
+		{
+			id: blue_bat_wing
+			slot: 61
+			amount: 5
+		}
+		{
+			id: leather
+			slot: 62
+			amount: 11
+		}
+		{
+			id: wood
+			slot: 63
+			amount: 10
+		}
+		{
+			id: metal
+			slot: 64
+			amount: 4
+		}
+		{
+			id: gold
+			slot: 65
+			amount: 57
+		}
+	]
+}
+storage: {
+	class: nl.t64.cot.components.party.inventory.InventoryProgress
+	items: [
+		{
+			id: tow_rope
+			amount: 2
+		}
+		{
+			id: horseshoe
+			slot: 1
+			amount: 4
+		}
+		{
+			id: horse_medicine
+			slot: 2
+			amount: 1
+		}
+	]
+}
+conversations: {
+	class: nl.t64.cot.components.conversation.ConversationProgress
+}
+numberOfCycles: {
+	class: java.lang.Integer
+	value: 4
+}
+clock: {
+	class: nl.t64.cot.components.time.Clock
+	countdown: 86166.016
+	hasStarted: true
+}
+isComparingEnabled: {
+	class: java.lang.Boolean
+	value: true
+}
+loot: {
+	class: java.util.LinkedHashMap
+	chest0001: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+			gold: 1
+		}
+	}
+	chest0007: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+			gold: 1
+		}
+	}
+	chest0009: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+			gold: 1
+		}
+	}
+	chest0010: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+			gold: 1
+		}
+	}
+	chest0011: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+			gold: 1
+		}
+	}
+	chest0012: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+			gold: 1
+		}
+	}
+	chest0014: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+			gold: 1
+		}
+	}
+	quest_mother_fairy: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+		isXpGained: true
+	}
+	sparkle0001: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0003: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0004: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0005: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_orc_sword: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0006: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0007: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0008: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0009: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_orc_axe: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0010: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0011: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0012: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0013: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_honeywood_1: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_honeywood_2: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_honeywood_3: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_honeywood_4: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_honeywood_5: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_honeywood_6: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_honeywood_7: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_honeywood_9: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle0021: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_farm_1: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_farm_2: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_farm_3: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_farm_4: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_farm_5: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_farm_6: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+	sparkle_farm_7: {
+		class: nl.t64.cot.components.loot.LootProgress
+		changedContent: {
+			class: java.util.LinkedHashMap
+		}
+	}
+}
+spoils: {
+	class: nl.t64.cot.components.loot.SpoilsContainer
+}
+doors: {
+	class: java.util.LinkedHashMap
+	door_small_honeywood_cave: {
+		class: nl.t64.cot.components.door.DoorProgress
+		isOpened: true
+	}
+	door_honeywood_house_elder_b1: {
+		class: nl.t64.cot.components.door.DoorProgress
+		isUnlocked: true
+	}
+}
+quests: {
+	class: java.util.LinkedHashMap
+	quest_grace_is_missing: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		tasks: {
+			class: java.util.LinkedHashMap
+			1: {
+				isComplete: true
+				isPhraseUpdated: true
+			}
+			2: {
+				isComplete: true
+				isPhraseUpdated: true
+			}
+			3: {
+				isComplete: true
+				isPhraseUpdated: true
+			}
+			9: {
+				isComplete: true
+				isPhraseUpdated: true
+			}
+			10: {
+				isComplete: true
+			}
+		}
+	}
+	quest_orc_guards: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		tasks: {
+			class: java.util.LinkedHashMap
+			4: {
+				isReset: true
+			}
+			5: {
+				isReset: true
+			}
+			6: {
+				isReset: true
+			}
+		}
+	}
+	quest_mother_fairy: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		tasks: {
+			class: java.util.LinkedHashMap
+			1: {
+				isComplete: true
+			}
+			2: {
+				isComplete: true
+			}
+			3: {
+				isReset: true
+				isPhraseUpdated: true
+			}
+		}
+	}
+	quest_royal_sacrifice: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: ACCEPTED
+		tasks: {
+			class: java.util.LinkedHashMap
+			4: {
+				isComplete: true
+			}
+			6: {}
+		}
+	}
+	quest_sub_royal_sacrifice: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		isHidden: true
+		tasks: {
+			class: java.util.LinkedHashMap
+			1: {
+				isComplete: true
+			}
+			2: {
+				isComplete: true
+			}
+			3: {
+				isComplete: true
+			}
+		}
+	}
+	quest_to_lastdenn_then: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: ACCEPTED
+		isHidden: true
+		tasks: {
+			class: java.util.LinkedHashMap
+			1: {
+				isComplete: true
+			}
+		}
+	}
+	quest_to_lastdenn_then2: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		currentState: ACCEPTED
+		tasks: {
+			class: java.util.LinkedHashMap
+			1: {
+				isComplete: true
+			}
+		}
+	}
+	quest_helping_horse: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		tasks: {
+			class: java.util.LinkedHashMap
+			1: {
+				isReset: true
+			}
+			11: {
+				isReset: true
+				isPhraseUpdated: true
+			}
+			18: {
+				isReset: true
+			}
+			19: {
+				isReset: true
+			}
+		}
+	}
+	quest_get_tow_rope: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		tasks: {
+			class: java.util.LinkedHashMap
+			12: {
+				isReset: true
+			}
+			13: {
+				isReset: true
+				isPhraseUpdated: true
+			}
+			15: {
+				isReset: true
+			}
+			16: {
+				isReset: true
+			}
+			17: {
+				isReset: true
+			}
+		}
+	}
+	quest_get_horse: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		tasks: {
+			class: java.util.LinkedHashMap
+			2: {
+				isReset: true
+			}
+			6: {
+				isReset: true
+			}
+			7: {
+				isReset: true
+			}
+			8: {
+				isReset: true
+			}
+			10: {
+				isReset: true
+			}
+		}
+	}
+	quest_get_medicine_academy_shop: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		tasks: {
+			class: java.util.LinkedHashMap
+			3: {
+				isReset: true
+				isComplete: true
+			}
+			4: {
+				isReset: true
+			}
+			5: {
+				isReset: true
+			}
+		}
+	}
+	quest_honeywood_inn_price-1: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: ACCEPTED
+	}
+	quest_honeywood_swordmaster_school: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: ACCEPTED
+	}
+	quest_honeywood_elder: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: FINISHED
+		tasks: {
+			class: java.util.LinkedHashMap
+			2: {
+				isComplete: true
+			}
+			3: {
+				isComplete: true
+			}
+			4: {
+				isComplete: true
+			}
+			5: {
+				isComplete: true
+			}
+			6: {
+				isComplete: true
+			}
+			7: {
+				isComplete: true
+			}
+			11: {
+				isReset: true
+			}
+		}
+	}
+	quest_luana_before_10: {
+		class: nl.t64.cot.components.quest.QuestProgress
+		resetState: ACCEPTED
+		tasks: {
+			class: java.util.LinkedHashMap
+			8: {
+				isReset: true
+			}
+			9: {
+				isReset: true
+			}
+		}
+	}
+}
+events: {
+	class: java.util.LinkedHashMap
+	guide_event_action: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_clock: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_inventory: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_enemy: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_quest: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_threat: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_minimap: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_manual: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_equipment: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_conversation: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_slow: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_xp: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_spell: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_fast: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_quest_reminder: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_storage: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_conversation_reminder: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_skills: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_party_member: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	guide_event_battle_rows: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_advantage: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_battle_lock: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_ap: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_turn_order: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_turn_order_visibility: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_delay_turn: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_push_on: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_special: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_durability: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	guide_event_battle_enemy_focus: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	stop_intro_bgm: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	start_bgm: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	play_se_hidden_door: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	play_se_hidden_cave: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	find_grace_before_dark: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	found_grace_ribbon: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+		isRepeated: true
+	}
+	found_honeywood_cave: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	talking_orc_guards: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	find_dead_orcs: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	enter_great_tree: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	find_great_tree: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	notice_dense_fog: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	event_outside_home_cycle_2: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	event_outside_home_cycle_3: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	event_ridiculous: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	event_to_honeywood_farm: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	event_failed_to_save_luana: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	event_quest_honeywood_elder: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+	event_dont_forget_to_save: {
+		class: nl.t64.cot.components.event.EventProgress
+		hasPlayed: true
+	}
+}
+removedBlockers: {
+	class: nl.t64.cot.components.blocker.RemovedBlockerContainer
+}
+cutscenes: {
+	class: nl.t64.cot.components.cutscene.CutsceneContainer
+	cutsceneEverPlayedBefore: {
+		class: java.util.LinkedHashMap
+		scene_intro: true
+		scene_ardor_first_time: true
+		scene_ardor_first_time_after_win_from_generals: false
+		scene_ardor_killing_grace: true
+		scene_cycle_1_in_heaven: true
+		scene_cycle_2_in_heaven: true
+		scene_cycle_3_in_heaven: true
+		scene_use_crystal_of_time: true
+		scene_cycle_4_begins: true
+		scene_honeywood_farm_attack_1: true
+		scene_honeywood_farm_attack_2: true
+		scene_honeywood_farm_attack_3: true
+		scene_honeywood_farm_attack_after_win: true
+		scene_honeywood_farm_attack_1_alt: false
+		scene_honeywood_farm_attack_2_alt: false
+		scene_honeywood_farm_attack_3_alt: false
+		scene_honeywood_farm_attack_after_win_alt: false
+		scene_honeywood_farm_too_late: false
+		scene_ghost_possesses_garrin: false
+		scene_santino_murdered: false
+		scene_ardor_later_time: false
+		scene_ardor_later_time_after_win_from_generals: false
+		scene_game_ending: false
+	}
+}
+mapTitle: {
+	class: java.lang.String
+	value: honeywood
+}
+shops: {
+	class: java.util.LinkedHashMap
+}
+battles: {
+	class: java.util.LinkedHashMap
+	battle0001: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0003: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0004: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0005: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0006: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0007: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0008: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0009: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0010: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	battle0011: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	farm_battle1: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	farm_battle2: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	farm_battle3: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	quest_get_medicine_academy_shop: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	alva_battle_01: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+	alva_battle_03: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
+}
+portals: {
+	class: nl.t64.cot.components.portal.PortalContainer
+	portals: {
+		class: java.util.LinkedHashMap
+		HONEYWOOD_HOUSE_MOZES: true
+		HONEYWOOD_GREAT_TREE: true
+		HONEYWOOD_HOUSE_ELDER_B2: true
+		LASTDENN: false
+	}
+}
+isTooltipEnabled: {
+	class: java.lang.Boolean
+	value: true
+}
+}

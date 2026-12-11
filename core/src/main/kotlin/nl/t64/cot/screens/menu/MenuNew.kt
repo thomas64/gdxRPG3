@@ -12,12 +12,14 @@ import com.badlogic.gdx.utils.ScreenUtils
 import nl.t64.cot.Utils
 import nl.t64.cot.Utils.audioManager
 import nl.t64.cot.Utils.gameData
+import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.Utils.profileManager
 import nl.t64.cot.Utils.resourceManager
 import nl.t64.cot.Utils.screenManager
 import nl.t64.cot.audio.stopAllBgm
 import nl.t64.cot.constants.Constant
 import nl.t64.cot.constants.ScreenType
+import nl.t64.cot.gamestate.Checkpoint
 
 
 private const val PROFILE_LABEL = "Enter profile name:"
@@ -104,9 +106,28 @@ class MenuNew : MenuScreen() {
 
     private fun createNewGame() {
         screenManager.getScreen(ScreenType.WORLD) // just load the constructor.
+        val checkpoint: Checkpoint? = findCheckpointNamedLikeProfileInDebugMode()
+        if (checkpoint == null) {
+            startAtBeginning()
+        } else {
+            startAt(checkpoint)
+        }
+    }
+
+    private fun findCheckpointNamedLikeProfileInDebugMode(): Checkpoint? {
+        if (!preferenceManager.isDebugModeOn) return null
+        return Checkpoint.findByProfileName(finalProfileName)
+    }
+
+    private fun startAtBeginning() {
         profileManager.createNewProfile(finalProfileName)
         gameData.cutscenes.setPlayedEver(ScreenType.SCENE_INTRO)
         screenManager.setScreen(ScreenType.SCENE_INTRO)
+    }
+
+    private fun startAt(checkpoint: Checkpoint) {
+        profileManager.createNewProfileFrom(checkpoint, finalProfileName)
+        screenManager.setScreen(ScreenType.WORLD)
     }
 
     override fun setAllTextButtonsToDefault() {

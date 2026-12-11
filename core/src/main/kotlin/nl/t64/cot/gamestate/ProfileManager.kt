@@ -8,6 +8,9 @@ import ktx.json.fromJson
 import nl.t64.cot.Utils.brokerManager
 import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.Utils.worldScreen
+import nl.t64.cot.components.party.HeroContainer
+import nl.t64.cot.components.party.HeroItem
+import nl.t64.cot.components.party.PartyContainer
 import nl.t64.cot.constants.Constant
 import nl.t64.cot.screens.world.map.FogOfWar
 
@@ -45,6 +48,13 @@ class ProfileManager {
         saveState.clear()
         brokerManager.profileObservers.notifyCreateProfile(this)
         writeProfileTo(getManualSaveFileOf(selectedProfileIndex))
+    }
+
+    fun createNewProfileFrom(checkpoint: Checkpoint, profileId: String) {
+        currentProfileId = profileId
+        loadWorldStateWithOnlyThePlayerInParty(checkpoint)
+        checkpoint.replayPartyHistory()
+        saveAndReloadSoTheWorldShowsTheWholeParty()
     }
 
     @Suppress("NON_PUBLIC_CALL_FROM_PUBLIC_INLINE")
@@ -132,6 +142,28 @@ class ProfileManager {
         return AUTOSAVE_SUFFIXES.split(",").map {
             SaveFile("autosave$profileNumber$it.dat", "autofow$profileNumber$it.dat", isAutosave = true)
         }
+    }
+
+    private fun loadWorldStateWithOnlyThePlayerInParty(checkpoint: Checkpoint) {
+        saveState = json.fromJson(checkpoint.readWorldStateJson())
+        putPartyWithOnlyThePlayerInSaveState()
+        brokerManager.profileObservers.notifyLoadProfile(this)
+    }
+
+    private fun putPartyWithOnlyThePlayerInSaveState() {
+        val heroes = HeroContainer()
+        val player: HeroItem = heroes.getCertainHero(Constant.PLAYER_ID)
+        heroes.removeHero(Constant.PLAYER_ID)
+        val party = PartyContainer().apply { addHero(player) }
+        saveState["heroes"] = heroes.toProgress()
+        saveState["party"] = party.toProgress()
+    }
+
+    private fun saveAndReloadSoTheWorldShowsTheWholeParty() {
+        val saveFile: SaveFile = getManualSaveFileOf(selectedProfileIndex)
+        brokerManager.profileObservers.notifySaveProfile(this)
+        writeProfileTo(saveFile)
+        loadProfile(saveFile)
     }
 
     private fun writeProfileTo(saveFile: SaveFile) {
