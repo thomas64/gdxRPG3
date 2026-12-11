@@ -54,7 +54,7 @@
         "taskPhrase": "Leave Honeywood Village through the south past the guards.",
         "type"      : "DISCOVER"
       },
-      "11": {
+      "12": {
         "taskPhrase": "Travel to Lastdenn to find answers.",
         "type"      : "DISCOVER"
       }
@@ -72,11 +72,11 @@
         "taskPhrase": "Leave Honeywood Village through the south past the guards.",
         "type"      : "DISCOVER"
       },
-      "11": {
+      "12": {
         "taskPhrase": "Travel to Lastdenn to find answers.",
         "type"      : "DISCOVER"
       },
-      "12": {
+      "13": {
         "taskPhrase"     : "Find the priest of Lastdenn.",
         "type"           : "DELIVER_MESSAGE",
         "conversationIds": ["santino_prepare_morning", "santino_service_start", "santino_counseling", "santino_busy_errand"],

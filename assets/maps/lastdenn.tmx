@@ -496,12 +496,12 @@
  <objectgroup color="#ffff00" id="18" name="quest">
   <object id="205" name="quest_to_lastdenn_then2" type="discover" x="468" y="2256" width="12" height="336">
    <properties>
-    <property name="task" value="11"/>
+    <property name="task" value="12"/>
    </properties>
   </object>
   <object id="206" name="quest_to_lastdenn_then" type="discover" x="456" y="2256" width="12" height="336">
    <properties>
-    <property name="task" value="11"/>
+    <property name="task" value="12"/>
    </properties>
   </object>
   <object id="223" type="blocker" x="216" y="2376" height="144">
@@ -517,12 +517,12 @@
   </object>
   <object id="295" name="quest_to_lastdenn_then" type="discover" x="480" y="2496" width="192" height="12">
    <properties>
-    <property name="task" value="11"/>
+    <property name="task" value="12"/>
    </properties>
   </object>
   <object id="296" name="quest_to_lastdenn_then2" type="discover" x="480" y="2508" width="192" height="12">
    <properties>
-    <property name="task" value="11"/>
+    <property name="task" value="12"/>
    </properties>
   </object>
   <object id="307" type="blocker" x="600" y="786" width="192" height="12">

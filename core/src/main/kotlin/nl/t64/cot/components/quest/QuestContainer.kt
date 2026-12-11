@@ -7,6 +7,10 @@ class QuestContainer {
 
     private val quests: Map<String, QuestGraph> = ConfigDataLoader.createQuests()
 
+    init {
+        quests.values.forEach { verifyNoTaskIdIsSharedWithLinkedQuests(it) }
+    }
+
     fun toProgress(): Map<String, QuestProgress> {
         return quests
             .filterValues { it.isChanged() }
@@ -71,6 +75,20 @@ class QuestContainer {
         return quests.values
             .filterNot { it.isSubQuest }
             .filter { it.linkedWith.contains(questId) }
+    }
+
+    private fun verifyNoTaskIdIsSharedWithLinkedQuests(quest: QuestGraph) {
+        val linkedQuests: List<QuestGraph> = quest.linkedWith.map { getQuestById(it) }
+        val sharedTaskIds: Set<String> = (listOf(quest) + linkedQuests)
+            .flatMap { it.tasks.keys }
+            .groupingBy { it }
+            .eachCount()
+            .filterValues { it > 1 }
+            .keys
+        check(sharedTaskIds.isEmpty()) {
+            "Quest '${quest.id}' shares task ids $sharedTaskIds with its linked quests ${quest.linkedWith}, " +
+                "so one task would overwrite the other."
+        }
     }
 
 }
