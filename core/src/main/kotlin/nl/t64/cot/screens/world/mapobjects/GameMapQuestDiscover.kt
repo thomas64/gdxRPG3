@@ -15,7 +15,7 @@ class GameMapQuestDiscover(rectObject: RectangleMapObject) : GameMapObject(rectO
 
     private val quest: QuestGraph = gameData.quests.getQuestById(rectObject.name)
     private val taskId: String = rectObject.property("task")
-    private val conditions: List<String> = createConditions(rectObject)
+    private val conditions: List<String> = rectObject.readConditions()
 
     init {
         brokerManager.collisionObservers.addObserver(this)

@@ -17,7 +17,7 @@ import nl.t64.cot.subjects.BlockObserver
 class GameMapConditionBlocker(rectObject: RectangleMapObject) : GameMapObject(rectObject.rectangle), BlockObserver {
 
     private val quest: QuestGraph? = rectObject.name?.let { gameData.quests.getQuestById(it) }
-    private val conditions: List<String> = createCertainConditions(rectObject)
+    private val conditions: List<String> = rectObject.readCertainConditions()
     private val allowedDirection: Direction = createDirection(rectObject)
     private var isActive: Boolean = false
 

@@ -10,6 +10,7 @@ import ktx.tiled.height
 import ktx.tiled.tileHeight
 import ktx.tiled.tileWidth
 import ktx.tiled.width
+import nl.t64.cot.screens.world.mapobjects.readConditions
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
@@ -39,6 +40,7 @@ private const val SCRAMBLE_MULTIPLIER_2 = -0x3d4d51cb
  * Windows and doors of one floor of a house share one offset, so they all go on at the same moment.
  * Outdoor lamps each keep an offset of their own.
  * Lights, torches and doors take over the offset of the lamp on their spot, so tiles, glow and flame go on together.
+ * A light with a condition puts that condition on the lamp it lies on, so its tiles and its glow switch together.
  */
 class GameMapLampContainer(tiledMap: TiledMap,
                            private val doors: List<RectangleMapObject>,
@@ -54,6 +56,7 @@ class GameMapLampContainer(tiledMap: TiledMap,
     private val lampIdPerCell: IntArray = IntArray(width * height) { NO_LAMP }
     private val cellsPerLamp: List<IntArray> = splitIntoLamps()
     val lampIds: IntRange = cellsPerLamp.indices
+    private val conditionsPerLamp: Map<Int, List<String>> = findConditionsPerLamp(lights)
     private val windowLights: List<Rectangle> = findWindowLights(lights)
     private val windowLampIds: Set<Int> = findWindowLampIds()
     private val tilelessWindowLights: List<Rectangle> = windowLights.filter { findLampAt(it.getCenter(Vector2())) == null }
@@ -71,6 +74,10 @@ class GameMapLampContainer(tiledMap: TiledMap,
 
     fun getCells(lampId: Int): List<GridPoint2> {
         return cellsPerLamp[lampId].map { GridPoint2(cellX(it), cellY(it)) }
+    }
+
+    fun getConditions(lampId: Int): List<String> {
+        return conditionsPerLamp[lampId] ?: emptyList()
     }
 
     /**
@@ -125,6 +132,14 @@ class GameMapLampContainer(tiledMap: TiledMap,
 
     private fun hasLampTile(index: Int): Boolean {
         return layers.any { it.getCell(cellX(index), cellY(index))?.tile != null }
+    }
+
+    private fun findConditionsPerLamp(lights: List<RectangleMapObject>): Map<Int, List<String>> {
+        return lights
+            .mapNotNull { light -> findLampAt(light.rectangle.getCenter(Vector2()))?.let { lampId -> lampId to light.readConditions() } }
+            .filter { (_, conditions) -> conditions.isNotEmpty() }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { (_, conditionsOfLights) -> conditionsOfLights.flatten() }
     }
 
     private fun findWindowLights(lights: List<RectangleMapObject>): List<Rectangle> {

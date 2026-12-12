@@ -2,6 +2,7 @@ package nl.t64.cot.screens.world.map
 
 import com.badlogic.gdx.maps.tiled.TiledMap
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer
+import nl.t64.cot.components.condition.areAllTrue
 import nl.t64.cot.screens.world.atmosphere.LitSchedule
 
 
@@ -36,12 +37,16 @@ class GameMapLampLayer(tiledMap: TiledMap,
     fun update() {
         if (mixedLayer == null) return
 
-        litSchedules.forEachIndexed { lampId, litSchedule ->
-            val isLit: Boolean = litSchedule.isLit()
+        litSchedules.indices.forEach { lampId ->
+            val isLit: Boolean = isLampLit(lampId)
             if (shownLitStates[lampId] != isLit) {
                 showLamp(lampId, isLit, mixedLayer)
             }
         }
+    }
+
+    private fun isLampLit(lampId: Int): Boolean {
+        return litSchedules[lampId].isLit() && lamps.getConditions(lampId).areAllTrue()
     }
 
     private fun showLamp(lampId: Int, isLit: Boolean, mixedLayer: TiledMapTileLayer) {

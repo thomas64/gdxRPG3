@@ -18,7 +18,7 @@ open class GameMapNpc(rectObject: RectangleMapObject) : GameMapObject(rectObject
     val state: EntityState = createState(rectObject)
     val direction: Direction = createDirection(rectObject)
     val conversation: String = createConversation(rectObject)
-    val conditions: List<String> = createConditions(rectObject)
+    val conditions: List<String> = rectObject.readConditions()
     val position: Vector2 get() = Vector2(rectangle.x, rectangle.y)
     val isEnemy: Boolean = createIsEnemy(rectObject)
     val hasRecruitMarker: Boolean = createHasRecruitMarker(rectObject)

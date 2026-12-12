@@ -34,7 +34,7 @@ class GameMapLight(rectObject: RectangleMapObject,
     private val height: Float = texture.height * rectangle.height / FULL_SIZE_RECTANGLE
     private val x: Float = center.x - width / 2f
     private val y: Float = center.y - height / 2f
-    private val conditions: List<String> = createConditions(rectObject)
+    private val conditions: List<String> = rectObject.readConditions()
     private val litSchedule = LitSchedule(rectObject.properties, lamps.getOffsetSecondsAt(center), defaultLitFrom)
     // A light whose center lies within a door belongs to that door, and only shines while it is open.
     private val doorId: String? = doors.find { it.rectangle.contains(center) }?.name

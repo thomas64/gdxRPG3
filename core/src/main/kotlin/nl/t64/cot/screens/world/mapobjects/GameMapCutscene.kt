@@ -16,7 +16,7 @@ import nl.t64.cot.subjects.CollisionObserver
 class GameMapCutscene(rectObject: RectangleMapObject) : GameMapObject(rectObject.rectangle), CollisionObserver {
 
     private val cutsceneScreenType: ScreenType = ScreenType.fromId(rectObject.name)
-    private val conditions: List<String> = createConditions(rectObject)
+    private val conditions: List<String> = rectObject.readConditions()
     private val mustContinueBgm: Boolean = rectObject.propertyOrNull<Boolean>("mustContinueBgm") ?: false
 
     init {

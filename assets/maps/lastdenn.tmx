@@ -75,12 +75,12 @@
  </layer>
  <layer id="27" name="under_unlit" width="76" height="116">
   <data encoding="base64" compression="zlib">
-   eJzt2bENgzAQBdAbyfMxRVLDEInIZGEB3KFYQsgFsQXvde5Ov7BO/yIAAAAAAAAAAAAAAADgfOMQMQ2tp9g8UsQztZ5i35yz+nSU1ytn9e44LwAAAADgOsr+tvc+t7Wyv9XnAgBQw75dx74NAAAA0Lejvss9+tdR3+UeDf/jf6rzzdksaf8NAAAAAAAA3M8Kl+Yi4Q==
+   eJzt2UEKgzAQBdA5Us7nKXTdHqJFT2Yv0OxKBZFQagZ8b5fd8Alh+IkAAAAAAAAAAAAAAACA/7sNEfeh9xQfY4mYSu8p9s01qyVRXo+a1TNxXgAAAABXt+27svdfvW37Lv1XLu5zG/cZAIBf2Lfb2LcBAAAAcjvqu/xHfzvqu/xHw3m8T23Wms2r7J8BAAAAAACA63kD3jMpZQ==
   </data>
  </layer>
  <layer id="26" name="under_lit" width="76" height="116">
   <data encoding="base64" compression="zlib">
-   eJzt2UFKw0AUBuB3BwW9id7KbptArqD3ULD300UHQigU22mKTV6Z74MswrxF8hZvhn8iAAAAAIDs3oaIzVBfr9W14r304ONMH6b1Wl0rPksPvs70YVqv1dG2a+dQq3Pr2jnU6tya5s93eXYz/n9uPQAAAAAAcHs/XcRvt/ZXHDwNEc+J7xMe+ojHfu2vOHgpvXpN3C8AAACgXdlyp+yy5U7wl+P8Nnueu7bj/Faey3+yz85jnwW4L/a50aXnbfvcyHkbAAAAaEUtP8uar9XyrlvdR9fys6z5Wi3vch/NkrLOlaXMnU9Z58pStqU33XD6HQAAAAAAAGjPHtVtWk0=
+   eJzt2UFqwzAQBdC5QwrNTdpbpds64Cu090gguV+7qMCYQCBRHLA9Re+BF0Za2IMYia8IAAAAACC7XR/x0dfHa/Na8VVq8H2nDuN4bV4rDqUGxzt1GMdr82jbs32o1b71bB9qtW+N/edUnvOE/586HwAAAAAAmN9PF/Hbrf0VF699xDbxfcJmH/GyX/srLt5Krd4T1wsAAABoV7bcaS3Xedet/Ctb7rSW67xL/pXLo+uZgfXMnOyz09hnAf4X+9zg0fO2fW7gvA0AAAC0opafZc3XannXXPfRtfwsa75Wy7vcR7OkrH1lKVP7U9a+spTPUpuuv/0OAAAAAAAAtOcPRINfeQ==
   </data>
  </layer>
  <layer id="25" name="over_lit" width="76" height="116">
@@ -411,88 +411,6 @@
   <object id="22" name="lastdenn_bar" x="528" y="1074" width="48" height="24"/>
   <object id="23" name="lastdenn_house_mayor" x="1248" y="546" width="48" height="24"/>
  </objectgroup>
- <objectgroup id="28" name="lower_texture">
-  <object id="382" gid="12432" x="336" y="1440" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_before_19:00 | is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="383" gid="12433" x="360" y="1440" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_before_19:00 | is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="384" gid="12464" x="336" y="1464" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_before_19:00 | is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="385" gid="12465" x="360" y="1464" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_before_19:00 | is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="386" gid="32279" x="336" y="1440" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_after_19:00, !is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="387" gid="32280" x="360" y="1440" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_after_19:00, !is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="388" gid="32311" x="336" y="1464" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_after_19:00, !is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="389" gid="32312" x="360" y="1464" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_after_19:00, !is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="392" gid="12432" x="432" y="1440" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_before_19:00 | is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="393" gid="12433" x="456" y="1440" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_before_19:00 | is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="394" gid="12464" x="432" y="1464" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_before_19:00 | is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="395" gid="12465" x="456" y="1464" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_before_19:00 | is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="396" gid="32279" x="432" y="1440" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_after_19:00, !is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="397" gid="32280" x="456" y="1440" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_after_19:00, !is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="398" gid="32311" x="432" y="1464" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_after_19:00, !is_garrin_possessed"/>
-   </properties>
-  </object>
-  <object id="399" gid="32312" x="456" y="1464" width="24" height="24">
-   <properties>
-    <property name="condition" value="_time_after_19:00, !is_garrin_possessed"/>
-   </properties>
-  </object>
- </objectgroup>
  <objectgroup color="#ffff00" id="18" name="quest">
   <object id="205" name="quest_to_lastdenn_then2" type="discover" x="468" y="2256" width="12" height="336">
    <properties>
@@ -643,12 +561,12 @@
   <object id="379" x="1410" y="516" width="12" height="18"/>
   <object id="390" x="354" y="1428" width="12" height="12">
    <properties>
-    <property name="condition" value="!is_garrin_possessed"/>
+    <property name="condition" value="_time_before_08:00 | !is_garrin_possessed"/>
    </properties>
   </object>
   <object id="391" x="450" y="1428" width="12" height="12">
    <properties>
-    <property name="condition" value="!is_garrin_possessed"/>
+    <property name="condition" value="_time_before_08:00 | !is_garrin_possessed"/>
    </properties>
   </object>
  </objectgroup>

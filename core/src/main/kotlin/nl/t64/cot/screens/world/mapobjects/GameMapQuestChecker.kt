@@ -17,7 +17,7 @@ class GameMapQuestChecker(rectObject: RectangleMapObject) : GameMapObject(rectOb
     private val quest: QuestGraph = gameData.quests.getQuestById(rectObject.name)
     private val taskIdToComplete: String? = rectObject.propertyOrNull("task")
     private val taskIdToFail: String? = rectObject.propertyOrNull("fail")
-    private val conditions: List<String> = createConditions(rectObject)
+    private val conditions: List<String> = rectObject.readConditions()
 
     init {
         brokerManager.actionObservers.addObserver(this)

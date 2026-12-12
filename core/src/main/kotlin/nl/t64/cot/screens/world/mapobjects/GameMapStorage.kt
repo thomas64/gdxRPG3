@@ -12,7 +12,7 @@ import nl.t64.cot.subjects.ActionObserver
 
 class GameMapStorage(rectObject: RectangleMapObject) : GameMapObject(rectObject.rectangle), ActionObserver {
 
-    private val conditions: List<String> = createConditions(rectObject)
+    private val conditions: List<String> = rectObject.readConditions()
 
     init {
         brokerManager.actionObservers.addObserver(this)

@@ -19,7 +19,7 @@ class GameMapTemporaryBlocker(
     rectObject: RectangleMapObject
 ) : GameMapObject(rectObject.rectangle), BlockObserver, BumpObserver {
 
-    private val conditions: List<String> = createConditions(rectObject)
+    private val conditions: List<String> = rectObject.readConditions()
     private val allowedDirection: Direction = createDirection(rectObject)
     private val isUnlocked: Boolean get() = gameData.removedBlockers.contains(mapTitle, rectangle)
     private val shouldBeActive: Boolean get() = !isUnlocked && conditions.areAllTrue()
