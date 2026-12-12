@@ -29,9 +29,9 @@ class ShieldBash(
                 ${it.name} ${it.getDurabilityText()}
                 [GRAY]No (dis)advantage[BLACK]
 
-                Mod hit: 100 %
-                Damage:  ${String.format("%3d", defense)}
-                Crit:      0 %
+                Hit:    100 %
+                Damage: ${String.format("%3d", defense)}
+                Crit:     0 %
             """.trimIndent().trimMargin()
         } ?: createNoShieldMessage()
     }

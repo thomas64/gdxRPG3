@@ -13,17 +13,17 @@
     "damage"       : 4
   },
   "basic_elven_bow": {
-    "name"            : "Elven Bow",
-    "group"           : "WEAPON",
-    "sort"            : 1499,
-    "skill"           : "BOW",
-    "is_two_handed"   : true,
-    "price"           : 30,
-    "durability"      : 10,
-    "min_intelligence": 11,
-    "range"           : [6, 7, 8, 9],
-    "base_hit"        : 75,
-    "damage"          : 6
+    "name"         : "Elven Bow",
+    "group"        : "WEAPON",
+    "sort"         : 1499,
+    "skill"        : "BOW",
+    "is_two_handed": true,
+    "price"        : 30,
+    "durability"   : 10,
+    "min_dexterity": 11,
+    "range"        : [6, 7, 8, 9],
+    "base_hit"     : 75,
+    "damage"       : 6
   },
   "basic_bow"      : {
     "name"         : "Basic Bow",

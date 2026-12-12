@@ -8,7 +8,7 @@ basic_mozes_axe,            Mozes' Axe,                 WEAPON,   1198,   AXE,  
 basic_orc_axe,              Orc Axe,                    WEAPON,   1199,   AXE,      30,     20,     0,       0,       11,      70,     10,
 
 basic_mozes_bow,            Mozes' Bow,                 WEAPON,   1498,   BOW,      30,     15,     0,       10,      0,       80,     4,
-basic_elven_bow,            Elven Bow,                  WEAPON,   1499,   BOW,      30,     10,     11,      0,       0,       75,     6,
+basic_elven_bow,            Elven Bow,                  WEAPON,   1499,   BOW,      30,     10,     0,       11,      0,       75,     6,
 
 
 basic_sword,                Basic Sword,                WEAPON,   1003,   SWORD,    10,     30,     0,       0,       10,      80,     10,

@@ -71,7 +71,7 @@ class Stagger(
                 $name
                 ${it.name} ${it.getDurabilityText()}
                 ${createEffectiveMessage()}
-                Mod hit: ${String.format("%3d", calculateHitPercentageForVisual())} %
+                Hit:     ${String.format("%3d", calculateHitPercentageForVisual())} %
                 Stagger: ${String.format("%3d", calculateStaggerPercentage())} %
                 Damage:  ${String.format("%3d", calculateDamageForVisual().minusProtection())}
                 Crit:    ${String.format("%3d", calculateCriticalHitPercentage())} %
