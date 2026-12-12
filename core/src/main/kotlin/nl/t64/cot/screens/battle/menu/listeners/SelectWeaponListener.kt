@@ -10,7 +10,9 @@ import nl.t64.cot.constants.Constant
 
 class SelectWeaponListener(
     private val weapon: (BattleWeaponItem) -> Unit,
-    private val back: () -> Unit
+    private val back: () -> Unit,
+    private val showInventory: () -> Unit,
+    private val showHelp: () -> Unit
 ) : BattleMenuListener() {
 
     override fun keyDownInMenu(event: InputEvent, keycode: Int) {
@@ -19,6 +21,8 @@ class SelectWeaponListener(
             Input.Keys.DOWN -> playSe(AudioEvent.SE_MENU_CURSOR)
             Constant.KEYCODE_BOTTOM, Input.Keys.ENTER, Input.Keys.A -> event.handleEnter()
             Constant.KEYCODE_RIGHT, Input.Keys.ESCAPE -> handleEscape(back)
+            Constant.KEYCODE_TOP, Input.Keys.I -> showInventory.invoke()
+            Constant.KEYCODE_L3, Input.Keys.T -> showHelp.invoke()
         }
     }
 

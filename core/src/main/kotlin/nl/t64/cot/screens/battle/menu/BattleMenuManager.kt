@@ -50,25 +50,25 @@ class BattleMenuManager(
 
     private lateinit var selectedPotion: BattlePotionItem
 
-    private val preBattleMainMenuListener = SelectPreBattleListener(menuHandlers.winBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreenPreBattle)
-    private val actionMainMenuListener = SelectActionListener(menuHandlers.winBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreen)
-    private val preBattleEquipmentListener = SelectWeaponListener(menuHandlers.showConfirmWeaponDialogPreBattle, ::goBack)
-    private val actionEquipmentListener = SelectWeaponListener(menuHandlers.showConfirmWeaponDialog, ::goBack)
-    private val preBattleHeroForEquipmentListener = SelectHeroListener(menuHandlers.heroIsSelectedForPreEquipment, ::goBack)
-    private val preBattleHeroForPotionListener = SelectHeroListener(menuHandlers.heroIsSelectedForPrePotion, ::goBack)
-    private val preBattleHeroForPreviewListener = SelectHeroListener(menuHandlers.heroIsSelectedForPrePreview, ::goBack)
-    private val previewAttacksListener = SelectAttackListener(::anAttackIsSelectedInPreview, ::goBack)
-    private val actionAttackListener = SelectAttackListener(::anAttackIsSelectedInAttackList, ::goBack)
-    private val actionSpecialListener = SelectAttackListener(::aSpecialIsSelectedInSpecialList, ::goBack)
-    private val previewTargetListener = SelectTargetListener(menuHandlers.showPreviewDialog, ::goBack)
-    private val actionAttackTargetListener = SelectTargetListener(::aTargetIsSelectedForAttack, ::goBack)
-    private val actionSpecialTargetListener = SelectTargetListener(::aTargetIsSelectedForSpecial, ::goBack)
-    private val actionMoveListener = SelectMoveListener(battleField::moveHeroLeft, battleField::moveHeroRight, menuHandlers.confirmMovement, ::goBack)
-    private val stealthMovementListener = SelectMoveListener(battleField::moveHeroLeftWithStealth, battleField::moveHeroRightWithStealth, menuHandlers.confirmStealthMovement, battleField::cancelMovement)
-    private val actionSwapListener = SelectHeroListener(menuHandlers.trySwapWith, ::goBack)
-    private val actionDelayListener = SelectDelayListener(menuHandlers.delayTurnConfirmed, ::goBack)
-    private val preBattlePotionListener = SelectPotionListener(::aPotionIsSelectedInPreBattle, ::goBack)
-    private val actionPotionListener = SelectPotionListener(menuHandlers.showConfirmPotionDialog, ::goBack)
+    private val preBattleMainMenuListener = SelectPreBattleListener(menuHandlers.winBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreenPreBattle, menuHandlers.showHelpScreen)
+    private val actionMainMenuListener = SelectActionListener(menuHandlers.winBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val preBattleEquipmentListener = SelectWeaponListener(menuHandlers.showConfirmWeaponDialogPreBattle, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionEquipmentListener = SelectWeaponListener(menuHandlers.showConfirmWeaponDialog, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val preBattleHeroForEquipmentListener = SelectHeroListener(menuHandlers.heroIsSelectedForPreEquipment, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val preBattleHeroForPotionListener = SelectHeroListener(menuHandlers.heroIsSelectedForPrePotion, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val preBattleHeroForPreviewListener = SelectHeroListener(menuHandlers.heroIsSelectedForPrePreview, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val previewAttacksListener = SelectAttackListener(::anAttackIsSelectedInPreview, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionAttackListener = SelectAttackListener(::anAttackIsSelectedInAttackList, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionSpecialListener = SelectAttackListener(::aSpecialIsSelectedInSpecialList, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val previewTargetListener = SelectTargetListener(menuHandlers.showPreviewDialog, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionAttackTargetListener = SelectTargetListener(::aTargetIsSelectedForAttack, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionSpecialTargetListener = SelectTargetListener(::aTargetIsSelectedForSpecial, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionMoveListener = SelectMoveListener(battleField::moveHeroLeft, battleField::moveHeroRight, menuHandlers.confirmMovement, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val stealthMovementListener = SelectMoveListener(battleField::moveHeroLeftWithStealth, battleField::moveHeroRightWithStealth, menuHandlers.confirmStealthMovement, battleField::cancelMovement, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionSwapListener = SelectHeroListener(menuHandlers.trySwapWith, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionDelayListener = SelectDelayListener(menuHandlers.delayTurnConfirmed, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val preBattlePotionListener = SelectPotionListener(::aPotionIsSelectedInPreBattle, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionPotionListener = SelectPotionListener(menuHandlers.showConfirmPotionDialog, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -114,6 +114,10 @@ class BattleMenuManager(
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    private fun refuseInventoryScreen() {
+        playSe(AudioEvent.SE_MENU_ERROR)
+    }
 
     private fun possibleResetCursorForNewTurn() {
         if (lastActionMenuTurn == turnManager.amountOfTurns) return

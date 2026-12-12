@@ -8,7 +8,9 @@ import nl.t64.cot.constants.Constant
 
 class SelectAttackListener(
     private val attack: (BattleAbilityItem) -> Unit,
-    private val back: () -> Unit
+    private val back: () -> Unit,
+    private val showInventory: () -> Unit,
+    private val showHelp: () -> Unit
 ) : BattleMenuListener() {
 
     override fun keyDownInMenu(event: InputEvent, keycode: Int) {
@@ -17,6 +19,8 @@ class SelectAttackListener(
             Input.Keys.DOWN -> event.selectNextNonGrayOption<BattleAbilityItem>()
             Constant.KEYCODE_BOTTOM, Input.Keys.ENTER, Input.Keys.A -> event.handleEnter()
             Constant.KEYCODE_RIGHT, Input.Keys.ESCAPE -> handleEscape(back)
+            Constant.KEYCODE_TOP, Input.Keys.I -> showInventory.invoke()
+            Constant.KEYCODE_L3, Input.Keys.T -> showHelp.invoke()
         }
     }
 

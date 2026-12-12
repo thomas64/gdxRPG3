@@ -44,12 +44,25 @@ class HelpScreen : ParchmentScreen() {
     private lateinit var window: Window
     private lateinit var buttonLabel: Label
 
+    private var fromScreen: ScreenType = ScreenType.WORLD
     private var currentFilter: HelpFilter = HelpFilter.NORMAL
     private var isScrollingUp: Boolean = false
     private var isScrollingDown: Boolean = false
 
     companion object {
-        fun load() {
+        fun loadFromWorld() {
+            loadFrom(ScreenType.WORLD, HelpFilter.NORMAL)
+        }
+
+        fun loadFromBattle() {
+            loadFrom(ScreenType.BATTLE, HelpFilter.BATTLE)
+        }
+
+        private fun loadFrom(fromScreen: ScreenType, startingFilter: HelpFilter) {
+            (screenManager.getScreen(ScreenType.HELP) as HelpScreen).apply {
+                this.fromScreen = fromScreen
+                this.currentFilter = startingFilter
+            }
             playSe(AudioEvent.SE_SCROLL)
             screenManager.openParchmentLoadScreen(ScreenType.HELP)
         }
@@ -79,7 +92,7 @@ class HelpScreen : ParchmentScreen() {
 
         stage.addActor(window)
         stage.addActor(buttonLabel)
-        stage.addListener(HelpScreenListener({ closeScreen() },
+        stage.addListener(HelpScreenListener({ closeScreen(fromScreen) },
                                              { changeFilter(HelpFilter.NORMAL) },
                                              { changeFilter(HelpFilter.BATTLE) },
                                              { isScrollingUp = true },

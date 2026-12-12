@@ -10,7 +10,9 @@ import nl.t64.cot.constants.Constant
 
 class SelectTargetListener(
     private val enemy: (BattleAbilityItem, String) -> Unit,
-    private val back: () -> Unit
+    private val back: () -> Unit,
+    private val showInventory: () -> Unit,
+    private val showHelp: () -> Unit
 ) : BattleMenuListener() {
     private lateinit var selectedAttack: BattleAbilityItem
 
@@ -20,6 +22,8 @@ class SelectTargetListener(
             Input.Keys.DOWN -> playSe(AudioEvent.SE_MENU_CURSOR)
             Constant.KEYCODE_BOTTOM, Input.Keys.ENTER, Input.Keys.A -> event.handleEnter()
             Constant.KEYCODE_RIGHT, Input.Keys.ESCAPE -> handleEscape(back)
+            Constant.KEYCODE_TOP, Input.Keys.I -> showInventory.invoke()
+            Constant.KEYCODE_L3, Input.Keys.T -> showHelp.invoke()
         }
     }
 

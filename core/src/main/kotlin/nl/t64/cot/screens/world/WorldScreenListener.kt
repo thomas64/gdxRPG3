@@ -63,7 +63,7 @@ internal class WorldScreenListener(
             Constant.KEYCODE_START, Input.Keys.ESCAPE -> MenuPause.load()
             Constant.KEYCODE_TOP, Input.Keys.I -> InventoryScreen.load()
             Constant.KEYCODE_LEFT, Input.Keys.L -> QuestLogScreen.load()
-            Constant.KEYCODE_L3, Input.Keys.T -> HelpScreen.load()
+            Constant.KEYCODE_L3, Input.Keys.T -> HelpScreen.loadFromWorld()
 
         }
 

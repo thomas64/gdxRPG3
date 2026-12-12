@@ -9,7 +9,8 @@ import nl.t64.cot.screens.battle.menu.BattleMenuOption
 class SelectActionListener(
     private val winBattle: () -> Unit,
     private val pauseMenu: () -> Unit,
-    private val selectParty: () -> Unit
+    private val showInventory: () -> Unit,
+    private val showHelp: () -> Unit
 ) : BattleMenuListener() {
 
     override fun keyDownInMenu(event: InputEvent, keycode: Int) {
@@ -19,7 +20,8 @@ class SelectActionListener(
             Input.Keys.DOWN -> event.selectNextNonGrayOption<BattleMenuOption>()
             Constant.KEYCODE_RIGHT -> event.dontLoseFocusAfterEsc()
             Constant.KEYCODE_BOTTOM, Input.Keys.ENTER, Input.Keys.A -> event.handleEnter()
-            Constant.KEYCODE_TOP, Input.Keys.I -> selectParty.invoke()
+            Constant.KEYCODE_TOP, Input.Keys.I -> showInventory.invoke()
+            Constant.KEYCODE_L3, Input.Keys.T -> showHelp.invoke()
             Input.Keys.W -> handleWin(winBattle)
         }
     }

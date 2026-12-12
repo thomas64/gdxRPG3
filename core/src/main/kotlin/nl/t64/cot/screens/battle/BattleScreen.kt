@@ -37,6 +37,7 @@ import nl.t64.cot.screens.battle.menu.BattleMenuBuilder
 import nl.t64.cot.screens.battle.menu.BattleMenuHandlers
 import nl.t64.cot.screens.battle.menu.BattleMenuManager
 import nl.t64.cot.screens.dialog.MessageDialog
+import nl.t64.cot.screens.help.HelpScreen
 import nl.t64.cot.screens.inventory.InventoryScreen
 import nl.t64.cot.screens.menu.MenuPause
 import nl.t64.cot.screens.world.Camera
@@ -603,6 +604,11 @@ class BattleScreen : Screen {
         MenuPause.loadForBattle()
     }
 
+    private fun showHelpScreen() {
+        shouldKeepState = true
+        HelpScreen.loadFromBattle()
+    }
+
     private fun showInventoryScreenPreBattle() {
         shouldKeepState = true
         InventoryScreen.loadForPreBattle()
@@ -638,6 +644,7 @@ class BattleScreen : Screen {
         return BattleMenuHandlers(
             winBattle = ::winBattle,
             openPauseMenu = ::openPauseMenu,
+            showHelpScreen = ::showHelpScreen,
 
             showInventoryScreenPreBattle = ::showInventoryScreenPreBattle,
             startBattle = ::startStealthMovementPhase,
