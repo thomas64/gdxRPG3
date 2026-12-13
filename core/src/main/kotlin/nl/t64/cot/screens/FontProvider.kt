@@ -50,6 +50,11 @@ object FontProvider {
             .apply { data.markupEnabled = true }
     }
 
+    val spectralRegular17: BitmapFont by lazy {
+        Utils.resourceManager.getTrueTypeAsset("fonts/spectral_regular_17.ttf", 17)
+            .apply { data.markupEnabled = true }
+    }
+
     val spectralRegular24: BitmapFont by lazy {
         Utils.resourceManager.getTrueTypeAsset("fonts/spectral_regular_24.ttf", 24)
             .apply { data.markupEnabled = true }

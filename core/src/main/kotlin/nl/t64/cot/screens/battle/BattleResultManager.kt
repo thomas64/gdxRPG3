@@ -10,6 +10,7 @@ import nl.t64.cot.audio.playBgm
 import nl.t64.cot.audio.stopAllBgm
 import nl.t64.cot.components.battle.EnemyContainer
 import nl.t64.cot.components.battle.TurnManager
+import nl.t64.cot.components.kill.KillTitle
 import nl.t64.cot.components.loot.Loot
 import nl.t64.cot.constants.Constant
 import nl.t64.cot.screens.dialog.MessageDialog
@@ -34,17 +35,25 @@ class BattleResultManager(
             Actions.run {
                 gameData.battles.setBattleWon(battleId)
 
+                val titlesEarnedBefore: List<KillTitle> = gameData.kills.getEarnedTitles()
+                registerDefeatedEnemies()
+                val newlyEarnedTitles: List<KillTitle> = gameData.kills.getEarnedTitles() - titlesEarnedBefore.toSet()
+
                 val totalXpWon: Int = enemies.getTotalXp()
                 turnManager.getHeroesStillFighting().forEach { it.gainXp(totalXpWon) }
 
-                val messageDialog = MessageDialog(createWinMessage(totalXpWon))
+                val messageDialog = MessageDialog(createWinMessage(totalXpWon, newlyEarnedTitles))
                 messageDialog.setActionAfterHide { battleWonExitScreen() }
                 messageDialog.show(stage, AudioEvent.SE_CONVERSATION_NEXT)
             }
         ))
     }
 
-    private fun createWinMessage(totalXpWon: Int): String {
+    private fun createWinMessage(totalXpWon: Int, newlyEarnedTitles: List<KillTitle>): String {
+        return createXpMessage(totalXpWon) + createNewTitlesMessage(newlyEarnedTitles)
+    }
+
+    private fun createXpMessage(totalXpWon: Int): String {
         return if (turnManager.getHeroesStillFighting().size == 1) {
             val heroName = turnManager.getHeroesStillFighting().first().name
             """
@@ -61,6 +70,13 @@ class BattleResultManager(
         }
     }
 
+    private fun createNewTitlesMessage(newlyEarnedTitles: List<KillTitle>): String {
+        if (newlyEarnedTitles.isEmpty()) return ""
+        return newlyEarnedTitles.joinToString(separator = System.lineSeparator(),
+                                              prefix = System.lineSeparator().repeat(2),
+                                              transform = { "New title: [MAROON]${it.title}[BLACK]!" })
+    }
+
     private fun battleWonExitScreen() {
         gameData.clock.takeHalfHour()
         val spoils: Loot = enemies.getSpoils()
@@ -68,6 +84,7 @@ class BattleResultManager(
     }
 
     fun battleFledExitScreen() {
+        registerDefeatedEnemies()
         gameData.clock.takeQuarterHour()
         exitScreen { battleObserver.notifyBattleFled() }
     }
@@ -110,6 +127,7 @@ class BattleResultManager(
     }
 
     private fun gameOverExitScreen() {
+        registerDefeatedEnemies()
         exitScreen { battleObserver.notifyBattleLost(battleId) }
     }
 
@@ -124,6 +142,10 @@ class BattleResultManager(
             Actions.run { endPossibleBgmFade(shouldBgmFadeOut) },
             Actions.run { actionAfterExit.invoke() }
         ))
+    }
+
+    private fun registerDefeatedEnemies() {
+        gameData.kills.registerDefeated(enemies.getAll())
     }
 
     private fun startPossibleBgmFade(shouldBgmFadeOut: Boolean) {

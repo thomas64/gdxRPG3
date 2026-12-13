@@ -57,8 +57,7 @@ class AlchemistScreen : ParchmentScreen() {
 
     private fun backToInventoryScreen() {
         alchemistUI.stopTablesScrolling()
-        val screenShot = stage.actors[0] as Image
-        val parchment = stage.actors[1] as Image
+        val (screenShot: Image, parchment: Image) = getBackground()
         InventoryScreen.loadFromAlchemist(screenShot, parchment)
     }
 

@@ -5,6 +5,7 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent
 import com.badlogic.gdx.scenes.scene2d.ui.Dialog
 import com.badlogic.gdx.scenes.scene2d.ui.List
 import com.badlogic.gdx.scenes.scene2d.ui.Table
+import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
 
@@ -28,9 +29,11 @@ fun InputEvent.handlePause(pauseMenu: () -> Unit) {
     pauseMenu.invoke()
 }
 
-fun handleWin(winBattle: () -> Unit) {
-    playSe(AudioEvent.SE_MENU_ERROR)
-    winBattle.invoke()
+fun handleCheatWin(cheatWinBattle: () -> Unit) {
+    if (preferenceManager.isDebugModeOn) {
+        playSe(AudioEvent.SE_MENU_ERROR)
+        cheatWinBattle.invoke()
+    }
 }
 
 fun <T> InputEvent.possibleSelectNonGrayOption(keycode: Int) {

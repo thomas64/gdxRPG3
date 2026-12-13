@@ -6,6 +6,7 @@ import com.fasterxml.jackson.core.type.TypeReference
 import com.fasterxml.jackson.databind.json.JsonMapper
 import com.fasterxml.jackson.module.kotlin.jacksonMapperBuilder
 import nl.t64.cot.components.battle.Battle
+import nl.t64.cot.components.battle.EnemyFamily
 import nl.t64.cot.components.battle.EnemyItem
 import nl.t64.cot.components.conversation.ConversationGraph
 import nl.t64.cot.components.door.Door
@@ -106,6 +107,15 @@ object ConfigDataLoader {
     fun createEnemies(): Map<String, EnemyItem> {
         return loadConfigData<EnemyItem>("characters")
             .mapValues { it.value.createCopy(id = it.key) }
+    }
+
+    fun createEnemyFamilies(): Map<String, EnemyFamily> {
+        return getListWithFilenames("characters")
+            .flatMap { filename ->
+                val family: EnemyFamily = EnemyFamily.fromConfigFilename(filename)
+                readValue<Any>(readString("characters", filename)).keys.map { enemyId -> enemyId to family }
+            }
+            .toMap()
     }
 
     fun createStats(): Map<String, StatItem> {

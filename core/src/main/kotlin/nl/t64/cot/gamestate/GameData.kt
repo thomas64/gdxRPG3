@@ -11,6 +11,7 @@ import nl.t64.cot.components.door.DoorContainer
 import nl.t64.cot.components.door.DoorProgress
 import nl.t64.cot.components.event.EventContainer
 import nl.t64.cot.components.event.EventProgress
+import nl.t64.cot.components.kill.KillContainer
 import nl.t64.cot.components.loot.LootContainer
 import nl.t64.cot.components.loot.LootProgress
 import nl.t64.cot.components.loot.ShopContainer
@@ -49,6 +50,7 @@ class GameData : ProfileObserver {
     lateinit var cutscenes: CutsceneContainer
     lateinit var portals: PortalContainer
     lateinit var removedBlockers: RemovedBlockerContainer
+    lateinit var kills: KillContainer
     var isTooltipEnabled = false
     var isComparingEnabled = false
     var numberOfCycles = 0
@@ -82,6 +84,7 @@ class GameData : ProfileObserver {
         cutscenes = CutsceneContainer()
         portals = PortalContainer()
         removedBlockers = RemovedBlockerContainer()
+        kills = KillContainer()
         isTooltipEnabled = true
         isComparingEnabled = true
         scenario.startNewGame()
@@ -105,6 +108,7 @@ class GameData : ProfileObserver {
         profileManager.setProperty("cutscenes", cutscenes)
         profileManager.setProperty("portals", portals)
         profileManager.setProperty("removedBlockers", removedBlockers)
+        profileManager.setProperty("kills", kills)
         profileManager.setProperty("isTooltipEnabled", isTooltipEnabled)
         profileManager.setProperty("isComparingEnabled", isComparingEnabled)
         profileManager.setProperty("numberOfCycles", numberOfCycles)
@@ -160,6 +164,7 @@ class GameData : ProfileObserver {
         cutscenes = profileManager.getProperty("cutscenes")
         portals = profileManager.getProperty("portals")
         removedBlockers = profileManager.getProperty("removedBlockers")
+        kills = profileManager.getProperty<KillContainer?>("kills") ?: KillContainer() // todo, ?: uiteindelijk weg
         isTooltipEnabled = profileManager.getProperty("isTooltipEnabled")
         isComparingEnabled = profileManager.getProperty("isComparingEnabled")
         numberOfCycles = profileManager.getProperty("numberOfCycles")

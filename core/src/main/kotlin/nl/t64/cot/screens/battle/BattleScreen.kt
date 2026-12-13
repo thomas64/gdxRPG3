@@ -621,6 +621,11 @@ class BattleScreen : Screen {
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+    private fun cheatWinBattle() {
+        enemies.getAll().forEach { it.takeDamage(it.currentHp) }
+        winBattle()
+    }
+
     private fun winBattle() {
         if (battleState.isDelayingTurn || hasWon) return
         hasWon = true
@@ -642,7 +647,7 @@ class BattleScreen : Screen {
 
     private fun createMenuHandlers(): BattleMenuHandlers {
         return BattleMenuHandlers(
-            winBattle = ::winBattle,
+            cheatWinBattle = ::cheatWinBattle,
             openPauseMenu = ::openPauseMenu,
             showHelpScreen = ::showHelpScreen,
 

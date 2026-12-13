@@ -6,7 +6,7 @@ import nl.t64.cot.components.party.inventory.BattleWeaponItem
 
 
 class BattleMenuHandlers(
-    val winBattle: () -> Unit,
+    val cheatWinBattle: () -> Unit,
     val openPauseMenu: () -> Unit,
     val showHelpScreen: () -> Unit,
 

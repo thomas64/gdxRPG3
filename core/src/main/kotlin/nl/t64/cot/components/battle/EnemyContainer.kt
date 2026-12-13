@@ -43,7 +43,7 @@ class EnemyContainer(
     }
 
     private fun Battler.isVariantEnemy(): Boolean {
-        return this.id.count { it == '_' } == 2
+        return EnemyDatabase.isVariantEnemy(this.id)
     }
 
     private fun List<Battler>.toStandardEnemies(): List<EnemyItem> {
@@ -82,7 +82,7 @@ class EnemyContainer(
     }
 
     private fun Battler.extractBaseType(): String {
-        return this.id.substringBeforeLast('_')
+        return EnemyDatabase.extractBaseType(this.id)
     }
 
 }

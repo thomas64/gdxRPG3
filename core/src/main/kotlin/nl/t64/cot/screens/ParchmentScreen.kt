@@ -58,6 +58,13 @@ abstract class ParchmentScreen : Screen {
         fadeParchment(fadeToScreen)
     }
 
+    protected fun switchToScreenOnSameParchment(screenType: ScreenType) {
+        playSe(AudioEvent.SE_MENU_CURSOR)
+        val (screenshot: Image, parchment: Image) = getBackground()
+        (screenManager.getScreen(screenType) as ParchmentScreen).setBackground(screenshot, parchment)
+        screenManager.setScreen(screenType)
+    }
+
     protected fun setInputProcessors(inputProcessor: InputProcessor?) {
         Gdx.input.inputProcessor = inputProcessor
         Utils.setGamepadInputProcessor(inputProcessor)
@@ -74,11 +81,14 @@ abstract class ParchmentScreen : Screen {
     }
 
     protected fun prepareBackgroundForFade(): Image {
-        val screenshot = stage.actors[0] as Image
-        val parchment = stage.actors[1] as Image
+        val (screenshot: Image, parchment: Image) = getBackground()
         stage.clear()
         setBackground(screenshot, parchment)
         return parchment
+    }
+
+    protected fun getBackground(): Pair<Image, Image> {
+        return stage.actors[0] as Image to stage.actors[1] as Image
     }
 
     open fun setBackground(screenshot: Image, parchment: Image) {

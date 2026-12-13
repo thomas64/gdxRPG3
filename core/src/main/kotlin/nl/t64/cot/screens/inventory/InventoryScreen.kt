@@ -15,49 +15,43 @@ import nl.t64.cot.components.party.HeroItem
 import nl.t64.cot.components.party.abilities.ResourceType
 import nl.t64.cot.components.party.inventory.InventoryDatabase
 import nl.t64.cot.components.party.skills.SkillItemId
-import nl.t64.cot.constants.Constant
 import nl.t64.cot.constants.ScreenType
 import nl.t64.cot.screens.ParchmentScreen
 import nl.t64.cot.screens.ScreenUI
 import nl.t64.cot.screens.dialog.MessageDialog
-import nl.t64.cot.screens.questlog.QuestLogScreen
 import nl.t64.cot.screens.world.conversation.ConversationDialog
 import nl.t64.cot.screens.world.conversation.ConversationObserver
 
 
 private const val TRY_CRYSTAL_MESSAGE = "Select and use the Crystal of Time to revert time to 07:30."
+private const val DEFAULT_TABLE_INDEX = 4
+private const val SKILL_SCREEN_TABLE_INDEX = 1
 
 class InventoryScreen : ParchmentScreen(), ConversationObserver {
 
     private val conversationDialog: ConversationDialog = ConversationDialog(this)
     private lateinit var inventoryUI: InventoryUI
     private lateinit var listener: InventoryScreenListener
-    private var startingSelectedTableIndex: Int = 4
+    private var startingSelectedTableIndex: Int = DEFAULT_TABLE_INDEX
     private var loadedFromSkillScreen: SkillItemId? = null
     private var savedBackground: Pair<Image, Image>? = null
     private var isBackgroundSet: Boolean = false
 
     companion object {
         fun loadFromMechanic(screenShot: Image, parchment: Image) {
-            playSe(AudioEvent.SE_MENU_CURSOR)
-            (screenManager.getScreen(ScreenType.INVENTORY) as InventoryScreen).apply {
-                this.setBackground(screenShot, parchment)
-                this.startingSelectedTableIndex = 1
-                this.loadedFromSkillScreen = SkillItemId.MECHANIC
-                this.createRegularListener()
-            }
-            screenManager.setScreen(ScreenType.INVENTORY)
+            loadOnSameParchment(screenShot, parchment, SKILL_SCREEN_TABLE_INDEX, SkillItemId.MECHANIC)
         }
 
         fun loadFromAlchemist(screenShot: Image, parchment: Image) {
-            playSe(AudioEvent.SE_MENU_CURSOR)
-            (screenManager.getScreen(ScreenType.INVENTORY) as InventoryScreen).apply {
-                this.setBackground(screenShot, parchment)
-                this.startingSelectedTableIndex = 1
-                this.loadedFromSkillScreen = SkillItemId.ALCHEMIST
-                this.createRegularListener()
-            }
-            screenManager.setScreen(ScreenType.INVENTORY)
+            loadOnSameParchment(screenShot, parchment, SKILL_SCREEN_TABLE_INDEX, SkillItemId.ALCHEMIST)
+        }
+
+        fun loadFromQuestLog(screenShot: Image, parchment: Image) {
+            loadOnSameParchment(screenShot, parchment, DEFAULT_TABLE_INDEX, null)
+        }
+
+        fun loadFromKillLog(screenShot: Image, parchment: Image) {
+            loadOnSameParchment(screenShot, parchment, DEFAULT_TABLE_INDEX, null)
         }
 
         fun loadFromCancelCrystal() {
@@ -110,11 +104,25 @@ class InventoryScreen : ParchmentScreen(), ConversationObserver {
             }
         }
 
+        private fun loadOnSameParchment(screenShot: Image,
+                                        parchment: Image,
+                                        tableIndex: Int,
+                                        skillScreen: SkillItemId?) {
+            playSe(AudioEvent.SE_MENU_CURSOR)
+            (screenManager.getScreen(ScreenType.INVENTORY) as InventoryScreen).apply {
+                this.setBackground(screenShot, parchment)
+                this.startingSelectedTableIndex = tableIndex
+                this.loadedFromSkillScreen = skillScreen
+                this.createRegularListener()
+            }
+            screenManager.setScreen(ScreenType.INVENTORY)
+        }
+
         private fun loadAndGetInventoryScreen(): InventoryScreen {
             playSe(AudioEvent.SE_SCROLL)
             screenManager.openParchmentLoadScreen(ScreenType.INVENTORY)
             return (screenManager.getScreen(ScreenType.INVENTORY) as InventoryScreen).apply {
-                this.startingSelectedTableIndex = 4
+                this.startingSelectedTableIndex = DEFAULT_TABLE_INDEX
                 this.loadedFromSkillScreen = null
             }
         }
@@ -122,7 +130,7 @@ class InventoryScreen : ParchmentScreen(), ConversationObserver {
         private fun prepareReturnFromCrystal(): InventoryScreen {
             return (screenManager.getScreen(ScreenType.INVENTORY) as InventoryScreen).apply {
                 this.possibleSetBackground()
-                this.startingSelectedTableIndex = 4
+                this.startingSelectedTableIndex = DEFAULT_TABLE_INDEX
                 this.loadedFromSkillScreen = null
             }
         }
@@ -197,7 +205,7 @@ class InventoryScreen : ParchmentScreen(), ConversationObserver {
     }
 
     private fun createRegularListener() {
-        createAndSetListener(openQuestLogFunction = { openQuestLogScreen() },
+        createAndSetListener(openQuestLogFunction = { switchToScreenOnSameParchment(ScreenType.QUEST_LOG) },
                              closeScreenFunction = { closeScreen() },
                              doActionFunction = { doAction() },
                              tryToDropItemFunction = { tryToDropItem() },
@@ -248,11 +256,6 @@ class InventoryScreen : ParchmentScreen(), ConversationObserver {
                                            { toggleCompare() },
                                            { cheatAddGold() },
                                            { cheatRemoveGold() })
-    }
-
-    private fun openQuestLogScreen() {
-        closeScreen()
-        Utils.runWithDelay(Constant.FADE_DURATION + 0.1f) { QuestLogScreen.load() }
     }
 
     private fun doCrystalTryAction() {

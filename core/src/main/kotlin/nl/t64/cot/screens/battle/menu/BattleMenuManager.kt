@@ -50,8 +50,8 @@ class BattleMenuManager(
 
     private lateinit var selectedPotion: BattlePotionItem
 
-    private val preBattleMainMenuListener = SelectPreBattleListener(menuHandlers.winBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreenPreBattle, menuHandlers.showHelpScreen)
-    private val actionMainMenuListener = SelectActionListener(menuHandlers.winBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val preBattleMainMenuListener = SelectPreBattleListener(menuHandlers.cheatWinBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreenPreBattle, menuHandlers.showHelpScreen)
+    private val actionMainMenuListener = SelectActionListener(menuHandlers.cheatWinBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val preBattleEquipmentListener = SelectWeaponListener(menuHandlers.showConfirmWeaponDialogPreBattle, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
     private val actionEquipmentListener = SelectWeaponListener(menuHandlers.showConfirmWeaponDialog, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val preBattleHeroForEquipmentListener = SelectHeroListener(menuHandlers.heroIsSelectedForPreEquipment, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)

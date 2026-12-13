@@ -8,7 +8,7 @@ import nl.t64.cot.constants.Constant
 import nl.t64.cot.screens.battle.menu.BattleMenuOption
 
 class SelectPreBattleListener(
-    private val winBattle: () -> Unit,
+    private val cheatWinBattle: () -> Unit,
     private val pauseMenu: () -> Unit,
     private val showInventory: () -> Unit,
     private val showHelp: () -> Unit
@@ -23,7 +23,7 @@ class SelectPreBattleListener(
             Constant.KEYCODE_BOTTOM, Input.Keys.ENTER, Input.Keys.A -> event.handleEnter()
             Constant.KEYCODE_TOP, Input.Keys.I -> showInventory.invoke()
             Constant.KEYCODE_L3, Input.Keys.T -> showHelp.invoke()
-            Input.Keys.W -> handleWin(winBattle)
+            Input.Keys.W -> handleCheatWin(cheatWinBattle)
         }
     }
 

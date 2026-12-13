@@ -11,6 +11,7 @@ import nl.t64.cot.screens.inventory.InventoryScreen
 import nl.t64.cot.screens.loot.*
 import nl.t64.cot.screens.mechanic.MechanicScreen
 import nl.t64.cot.screens.menu.*
+import nl.t64.cot.screens.questlog.KillLogScreen
 import nl.t64.cot.screens.questlog.QuestLogScreen
 import nl.t64.cot.screens.school.SchoolScreen
 import nl.t64.cot.screens.shop.ShopScreen
@@ -40,6 +41,7 @@ enum class ScreenType(val screenClass: Class<out Screen>) {
     RESET_TIME(ResetTimeScreen::class.java),
     INVENTORY(InventoryScreen::class.java),
     QUEST_LOG(QuestLogScreen::class.java),
+    KILL_LOG(KillLogScreen::class.java),
     HELP(HelpScreen::class.java),
     STORAGE(StorageScreen::class.java),
     SHOP(ShopScreen::class.java),

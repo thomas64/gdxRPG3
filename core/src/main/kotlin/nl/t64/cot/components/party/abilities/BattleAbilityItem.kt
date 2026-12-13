@@ -2,6 +2,8 @@ package nl.t64.cot.components.party.abilities
 
 import nl.t64.cot.Utils.gameData
 import nl.t64.cot.components.battle.AttackData
+import nl.t64.cot.components.battle.EnemyDatabase
+import nl.t64.cot.components.battle.EnemyItem
 import nl.t64.cot.components.battle.Participant
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
@@ -167,7 +169,8 @@ abstract class BattleAbilityItem(
         val attackerCriticalHitPercentage: Int = attacker.character.getCalculatedTotalSkillOf(critSkill) * 4
         val weaponCrit: Int = currentWeapon?.critHit ?: 0
         val weaponTriangle: Int = getAdvantageBonusCrit()
-        return (attackerCriticalHitPercentage + weaponCrit + weaponTriangle).coerceAtLeast(0).coerceAtMost(100)
+        val killTitleBonus: Int = getKillTitleBonusCrit()
+        return (attackerCriticalHitPercentage + weaponCrit + weaponTriangle + killTitleBonus).coerceIn(0, 100)
     }
 
     protected open fun getCriticalHitSkillId(): SkillItemId {
@@ -284,6 +287,12 @@ abstract class BattleAbilityItem(
             hasWeaponTriangleDisadvantage() -> CRIT_HIT_DISADVANTAGE
             else -> 0
         }
+    }
+
+    private fun getKillTitleBonusCrit(): Int {
+        if (!attacker.isHero || target.isHero) return 0
+        val enemy: EnemyItem = target.character as EnemyItem
+        return gameData.kills.getCritBonusAgainst(EnemyDatabase.getFamilyOf(enemy))
     }
 
     private fun getAdvantageMultiplierDamage(): Float {

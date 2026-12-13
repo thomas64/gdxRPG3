@@ -2,6 +2,7 @@ package nl.t64.cot.screens.questlog
 
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
+import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle
 import com.badlogic.gdx.scenes.scene2d.ui.Window
@@ -12,7 +13,6 @@ import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
 import nl.t64.cot.components.quest.QuestGraph
 import nl.t64.cot.components.quest.QuestState
-import nl.t64.cot.constants.Constant
 import nl.t64.cot.constants.ScreenType
 import nl.t64.cot.screens.FontProvider
 import nl.t64.cot.screens.ParchmentScreen
@@ -30,6 +30,7 @@ private const val SUMMARY_WINDOW_POSITION_Y = 834f
 private const val TASKS_WINDOW_POSITION_X = 18f
 private const val TASKS_WINDOW_POSITION_Y = 50f
 private const val LABEL_PADDING_LEFT = 300f
+private const val CLOSE_LABEL_PADDING_LEFT = 890f
 private const val LABEL_PADDING_BOTTOM = 36f
 
 class QuestLogScreen : ParchmentScreen() {
@@ -42,6 +43,7 @@ class QuestLogScreen : ParchmentScreen() {
     private val taskListTable: TaskListTable = TaskListTable()
     private val taskListWindow: Window = Utils.createDefaultWindow(TITLE_TASKS, taskListTable.container)
     private val buttonLabel: Label = Label("", LabelStyle(FontProvider.default, Color.BLACK))
+    private val closeButtonLabel: Label = Label("", LabelStyle(FontProvider.default, Color.BLACK))
 
     companion object {
         fun load() {
@@ -71,9 +73,12 @@ class QuestLogScreen : ParchmentScreen() {
         stage.addActor(taskListWindow)
         buttonLabel.setText(createText())
         stage.addActor(buttonLabel)
+        closeButtonLabel.setText(createCloseText())
+        stage.addActor(closeButtonLabel)
         stage.addListener(QuestLogScreenListener(questListTable.questList,
                                                  { closeScreen() },
                                                  { openInventoryScreen() },
+                                                 { switchToScreenOnSameParchment(ScreenType.KILL_LOG) },
                                                  { showLegend() },
                                                  { populateQuestSpecifics(it) },
                                                  { cheatAllQuestsFinished() }))
@@ -89,8 +94,8 @@ class QuestLogScreen : ParchmentScreen() {
     }
 
     private fun openInventoryScreen() {
-        closeScreen()
-        Utils.runWithDelay(Constant.FADE_DURATION + 0.1f) { InventoryScreen.load() }
+        val (screenshot: Image, parchment: Image) = getBackground()
+        InventoryScreen.loadFromQuestLog(screenshot, parchment)
     }
 
     private fun showLegend() {
@@ -114,9 +119,17 @@ class QuestLogScreen : ParchmentScreen() {
 
     private fun createText(): String {
         return if (Utils.isGamepadConnected()) {
-            "[LB] Page-up      [RB] Page-down      [Select] Legend      [B] Back"
+            "[LB] Page-up      [RB] Page-down      [Select] Legend      [X] Kills"
         } else {
-            "[Left] Page-up      [Right] Page-down      [H] Legend      [L] Back"
+            "[Left] Page-up      [Right] Page-down      [H] Legend      [K] Kills"
+        }
+    }
+
+    private fun createCloseText(): String {
+        return if (Utils.isGamepadConnected()) {
+            "[B] Close"
+        } else {
+            "[L] Close"
         }
     }
 
@@ -126,6 +139,7 @@ class QuestLogScreen : ParchmentScreen() {
         summaryWindow.setPosition(quarterOfScreenX + SUMMARY_WINDOW_POSITION_X, SUMMARY_WINDOW_POSITION_Y)
         taskListWindow.setPosition(quarterOfScreenX + TASKS_WINDOW_POSITION_X, TASKS_WINDOW_POSITION_Y)
         buttonLabel.setPosition(LABEL_PADDING_LEFT, LABEL_PADDING_BOTTOM)
+        closeButtonLabel.setPosition(CLOSE_LABEL_PADDING_LEFT, LABEL_PADDING_BOTTOM)
     }
 
     private fun cheatAllQuestsFinished() {
