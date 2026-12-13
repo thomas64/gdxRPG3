@@ -9,15 +9,15 @@ import nl.t64.cot.constants.Constant
 object AfterHoneywoodPartyHistory : PartyHistory() {
 
     override fun replay() {
-        playEarlierCyclesWithMozesAlone()
-        playFourthCycleWithLuana()
+        playWithMozesAlone()
+        playWithLuanaInParty()
         trainMozes()
         equipParty()
         wearDownUsedGear()
         gameData.party.fullRecover()
     }
 
-    private fun playEarlierCyclesWithMozesAlone() {
+    private fun playWithMozesAlone() {
         winBattles("battle0001", "battle0003", "battle0004", "battle0005", "battle0006", "battle0007",
                    "battle0008", "battle0009", "battle0010", "battle0011", "quest_get_medicine_academy_shop")
         receiveXpRewardOf("quest_mother_fairy")
@@ -25,7 +25,7 @@ object AfterHoneywoodPartyHistory : PartyHistory() {
         receiveSpellRewardOf("fairy_school")
     }
 
-    private fun playFourthCycleWithLuana() {
+    private fun playWithLuanaInParty() {
         recruit("luana")
         winBattles("farm_battle1", "farm_battle2", "farm_battle3", "alva_battle_01", "alva_battle_03")
         receiveXpRewardOf("mr_isembert_after_11_after_win")

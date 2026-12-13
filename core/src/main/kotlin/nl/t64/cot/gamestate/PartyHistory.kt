@@ -20,7 +20,7 @@ abstract class PartyHistory {
     abstract fun replay()
 
     protected fun winBattles(vararg battleIds: String) {
-        battleIds.forEach { gameData.party.gainXp(EnemyContainer(it).getTotalXp()) }
+        battleIds.forEach { winBattle(it) }
     }
 
     protected fun receiveXpRewardOf(lootId: String) {
@@ -78,6 +78,13 @@ abstract class PartyHistory {
         val item: InventoryItem = InventoryDatabase.createInventoryItem(itemId)
         item.durability -= lostDurability
         gameData.inventory.autoSetItem(item)
+    }
+
+    private fun winBattle(battleId: String) {
+        val enemies = EnemyContainer(battleId)
+        gameData.party.gainXp(enemies.getTotalXp())
+        enemies.getAll().forEach { it.takeDamage(it.currentHp) }
+        gameData.kills.registerDefeated(enemies.getAll())
     }
 
     private fun getLootFromConfig(lootId: String): Loot {

@@ -939,4 +939,7 @@ isTooltipEnabled: {
 	class: java.lang.Boolean
 	value: true
 }
+kills: {
+	class: nl.t64.cot.components.kill.KillContainer
+}
 }
