@@ -27,7 +27,7 @@ object AfterHoneywoodPartyHistory : PartyHistory() {
 
     private fun playWithLuanaInParty() {
         recruit("luana")
-        winBattles("farm_battle1", "farm_battle2", "farm_battle3", "alva_battle_01", "alva_battle_03")
+        winBattles("farm_battle1", "farm_battle2", "farm_battle3", "alva_battle_01", "alva_battle_02", "alva_battle_03")
         receiveXpRewardOf("mr_isembert_after_11_after_win")
     }
 

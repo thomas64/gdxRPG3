@@ -8,7 +8,7 @@ import kotlin.math.sqrt
 
 
 private const val AP_WEIGHT: Float = 1.6f       // > 1: more than linear, many attacks in one turn can kill at once
-private const val SPEED_WEIGHT: Float = 2.75f   // > 1: more than linear, a fast character acts earlier and more often
+private const val SPEED_WEIGHT: Float = 2.0f    // > 1: more than linear, a fast character acts earlier and more often
 
 // A fixed reference point, not an average to keep up to date: leave it as is when new enemies are added.
 // The weights only count the distance to this point, so changing a weight does not change the overall scale

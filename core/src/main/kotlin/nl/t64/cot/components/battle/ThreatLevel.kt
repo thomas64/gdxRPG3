@@ -27,8 +27,8 @@ enum class ThreatLevel(val color: Color) {
          * Lower this if all enemies are estimated too strong.
          * Raise this if all enemies are estimated too weak.
          */
-        private const val CALIBRATION = 1f
-        private const val CROWD_DAMPENER = 0.9f // < 1: more enemies count less, > 1: more enemies count more
+        private const val CALIBRATION = 0.9f
+        private const val CROWD_DAMPENER = 0.8f // < 1: more enemies count less, > 1: more enemies count more
 
         fun forBattle(battleId: String): ThreatLevel {
             val partyPower: List<Float> =
