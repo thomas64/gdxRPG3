@@ -10,11 +10,15 @@
       "5" : {"text": ["If you'll help me achieve that, perhaps I can use those witchy things to help you out in return."], "choices": [{"command": "KNOW_QUEST", "nextId": "6"}]},
       "6" : {
         "choices": [
-          {"text": "*Ask what she needs.*", "command": "ACCEPT_QUEST", "nextId": "10"},
+          {"condition": ["i_hero_reignald"], "text": "*Ask what she needs.*", "command": "ACCEPT_QUEST", "nextId": "7"},
+          {"condition": ["i_hero_!reignald"], "text": "*Ask what she needs.*", "command": "ACCEPT_QUEST", "nextId": "10"},
           {"text": "*No illegal prison break for you. Take your leave.*", "command": "AUTO_SAVE"}
         ]
       },
-      "10": {"text": ["A guard is off duty somewhere in the bar."]},
+      "7" : {"face": "reignald", "name": "Reignald", "text": ["I signed the order for your arrest. Three men swore you were a witch. I did not question it."]},
+      "8" : {"face": "ryiah", "name": "Ryiah", "text": ["At least you say it to my face, Commander."]},
+      "9" : {"face": "reignald", "name": "Reignald", "text": ["I could order this cell opened. But the mayor's word is law here, and I swore to uphold it. If Mozes finds another way, I will not stand in it."]},
+      "10": {"face": "ryiah", "name": "Ryiah", "text": ["A guard is off duty somewhere in the bar."]},
       "11": {"text": ["How do I know that? Because I'm a witch! I know things."]},
       "12": {"text": ["He has my jail key. And you need to get it from him."]},
       "13": {"text": ["He is probably drunk, so this shouldn't be too difficult, but also not easy."]},
@@ -64,12 +68,14 @@
           {"condition": ["diplomat1"], "text": "[Diplomat 1] *Press him: the arrest was never just, and he knows it.*", "nextId": "1004"},
           {"condition": ["jester1"], "text": "[Jester 1] *Quip the mayor would charge admission to her cell.*", "nextId": "1007"},
           {"text": "*Grab a fistful of his collar.*", "nextId": "1001"},
-          {"text": "*Threaten to report a guard drunk with the cell keys.*", "nextId": "1002"},
+          {"condition": ["i_hero_!reignald"], "text": "*Threaten to report a guard drunk with the cell keys.*", "nextId": "1002"},
+          {"condition": ["i_hero_reignald"], "text": "*Point out that his commander is standing right here.*", "nextId": "1003"},
           {"text": "*Leave him to his bottle.*", "command": "EXIT"}
         ]
       },
       "1001": {"text": ["Careful now. Shake me any harder and you'll be wearing my ale."], "choices": [{"nextId": "1000"}]},
       "1002": {"text": ["Report it - a guard drunk with the keys on his belt? Aye, a breeeach. But that doesn't get you the key from me."], "choices": [{"nextId": "1000"}]},
+      "1003": {"text": ["Then he can tell me himshelf. *Hic* ...He's not saying anything, is he?"], "choices": [{"nextId": "1000"}]},
       "1004": {"text": ["...You may be *Hic* right, but it's not my... c... call."]},
       "1005": {"text": ["...Is it? The mayor will have my... my hide if I let her go."], "choices": [{"nextId": "2000"}]},
       "1007": {"text": ["Hah! ...Aye, he would and all, the greasy little toad. A copper a gawk, and the coin shtraight... in his purse."]},
@@ -79,12 +85,14 @@
           {"condition": ["barbarian1"], "text": "[Barbarian 1] *Promise a witch's curse for every night she's caged.*", "nextId": "1014"},
           {"condition": ["jester1"], "text": "[Jester 1] *Quip the mayor would charge admission to her cell.*", "nextId": "1017"},
           {"text": "*Grab a fistful of his collar.*", "nextId": "1011"},
-          {"text": "*Threaten to report a guard drunk with the cell keys.*", "nextId": "1012"},
+          {"condition": ["i_hero_!reignald"], "text": "*Threaten to report a guard drunk with the cell keys.*", "nextId": "1012"},
+          {"condition": ["i_hero_reignald"], "text": "*Point out that his commander is standing right here.*", "nextId": "1013"},
           {"text": "*Leave him to his bottle.*", "command": "EXIT"}
         ]
       },
       "1011": {"text": ["Careful now. Shake me any harder and you'll be wearing my ale."], "choices": [{"nextId": "1010"}]},
       "1012": {"text": ["Report it - a guard drunk with the keys on his belt? Aye, a breeeach. But that doesn't get you the key from me."], "choices": [{"nextId": "1010"}]},
+      "1013": {"text": ["Then he can tell me himshelf. *Hic* ...He's not saying anything, is he?"], "choices": [{"nextId": "1010"}]},
       "1014": {"text": ["...Stop that. Don't - don't go callin' her curse down on me."]},
       "1015": {"text": ["I... I shouldn't. The mayor would... *Hic* But I'll be shleeping with one eye open tonight."], "choices": [{"nextId": "2000"}]},
       "1017": {"text": ["Hah! ...Aye, he would and all, the greasy little toad. A copper a gawk, and the coin shtraight... in his purse."]},
@@ -94,12 +102,14 @@
           {"condition": ["barbarian1"], "text": "[Barbarian 1] *Promise a witch's curse for every night she's caged.*", "nextId": "1024"},
           {"condition": ["diplomat1"], "text": "[Diplomat 1] *Press him: the arrest was never just, and he knows it.*", "nextId": "1027"},
           {"text": "*Grab a fistful of his collar.*", "nextId": "1021"},
-          {"text": "*Threaten to report a guard drunk with the cell keys.*", "nextId": "1022"},
+          {"condition": ["i_hero_!reignald"], "text": "*Threaten to report a guard drunk with the cell keys.*", "nextId": "1022"},
+          {"condition": ["i_hero_reignald"], "text": "*Point out that his commander is standing right here.*", "nextId": "1023"},
           {"text": "*Leave him to his bottle.*", "command": "EXIT"}
         ]
       },
       "1021": {"text": ["Careful now. Shake me any harder and you'll be wearing my ale."], "choices": [{"nextId": "1020"}]},
       "1022": {"text": ["Report it - a guard drunk with the keys on his belt? Aye, a breeeach. But that doesn't get you the key from me."], "choices": [{"nextId": "1020"}]},
+      "1023": {"text": ["Then he can tell me himshelf. *Hic* ...He's not saying anything, is he?"], "choices": [{"nextId": "1020"}]},
       "1024": {"text": ["...Stop that. Don't - don't go callin' her curse down on me."]},
       "1025": {"text": ["I... I shouldn't. The mayor would... *Hic* But I'll be shleeping with one eye open tonight."], "choices": [{"nextId": "2010"}]},
       "1027": {"text": ["...You may be *Hic* right, but it's not my... c... call."]},
@@ -154,19 +164,27 @@
       "11"  : {"text": ["I know I can be a handful, but I promised to be useful, and I keep my promises."]},
       "12"  : {
         "face": "mozes", "name": "Mozes", "choices": [
-          {"text": "*Briefly explain your time-travel predicament to defeat Ardor.*", "nextId": "13"}
+          {"text": "*Briefly explain your time-loop predicament to defeat Ardor.*", "nextId": "30"}
         ]
       },
       "13"  : {
-        "choices": [
+        "face": "mozes", "name": "Mozes", "choices": [
+          {"text": "*Ask why she was asking about curses.*", "nextId": "40"},
           {"text": "*Ask Ryiah to join you on your quest.* [BLUE](Join party)", "nextId": "14"},
           {"text": "*Tell her you don't need her help right now.*", "nextId": "20"}
         ]
       },
       "14"  : {"face": "ryiah", "name": "Ryiah", "text": ["You just broke a witch out of jail. Let's make it worth the trouble."]},
-      "15"  : {"text": ["By the way, I have hidden a few of my belongings in a crate in front of the equipment shop. We should really go pick them up before we leave town."], "choices": [{"command": "HERO_JOIN"}]},
-      "20"  : {"face": "ryiah", "name": "Ryiah", "text": ["Fine, but don't forget that I owe you one. If you ever need my help, just ask."], "choices": [{"command": "EXIT"}]},
-      "9000": {"face": "ryiah", "name": "Ryiah", "text": ["I cannot repay my debt to you if I cannot join you. Make some room in your party and then talk to me again."], "choices": [{"command": "EXIT"}]}
+      "15"  : {"text": ["By the way, before they locked me up, I hid a few of my belongings in a crate in front of the equipment shop. We should really go pick them up before we leave town."], "choices": [{"command": "HERO_JOIN"}]},
+      "20"  : {"face": "ryiah", "name": "Ryiah", "text": ["Fine, but don't forget that I owe you one. I guess I'll have to get out of here by myself."], "choices": [{"command": "EXIT", "nextId": "13"}]},
+      "30"  : {"face": "ryiah", "name": "Ryiah", "text": ["So you tell people what is coming, and they look at you as if you're mad. I know that look."]},
+      "31"  : {"text": ["I warned a fisherman about a storm. He lost his boat. By morning, I was the one who had sent it."]},
+      "32"  : {"text": ["It didn't help that I had been asking the whole town about curses."], "choices": [{"nextId": "13"}]},
+      "40"  : {"face": "ryiah", "name": "Ryiah", "text": ["A friend of mine has one. Luthais. The best healer I know, and he can't heal himself."]},
+      "41"  : {"text": ["Every morning there is a little less of him. He jokes about it. He isn't funny."]},
+      "42"  : {"text": ["But if everything starts over as you say, he doesn't get any worse, does he?"]},
+      "43"  : {"text": ["...Then I have time. I didn't have that yesterday."], "choices": [{"nextId": "13"}]},
+      "9000": {"face": "ryiah", "name": "Ryiah", "text": ["But it seems your party is full. I guess I'll have to get out of here by myself."], "choices": [{"command": "EXIT", "nextId": "14"}]}
     }
   },
   "dismiss_ryiah"         : {

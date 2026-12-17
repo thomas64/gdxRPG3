@@ -159,6 +159,10 @@ class PartyContainer {
         return index <= party.size - 1
     }
 
+    fun containsAlive(heroId: String): Boolean {
+        return getAllHeroesAlive().any { it.id == heroId }
+    }
+
     fun getPlayer(): HeroItem {
         return getHero(0)
     }

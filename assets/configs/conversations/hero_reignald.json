@@ -48,8 +48,14 @@
       "60"  : {"text": ["Accepted!"], "choices": [{"command": "DELIVER_QUEST_MESSAGE", "nextId": "61"}]},
       "61"  : {"text": ["I will brief the duty captain and hand off the roster."]},
       "62"  : {"text": ["If we march together, you keep pace, hold formation, and listen the first time!"]},
-      "63"  : {"text": ["Do that, and I will make you harder to kill!"]},
-      "64"  : {"text": ["When the road gets ugly, good! I know how to handle ugly."], "choices": [{"command": "HERO_JOIN"}]},
+      "63"  : {
+        "text": ["Do that, and I will make you harder to kill!"], "choices": [
+          {"condition": ["_hero_luana"], "nextId": "64", "orElseId": "66"}
+        ]
+      },
+      "64"  : {"face": "luana", "name": "Luana", "text": ["[GRAY](Is he always like this?)"]},
+      "65"  : {"face": "reignald", "name": "Reignald", "text": ["Yes!"]},
+      "66"  : {"text": ["When the road gets ugly, good! I know how to handle ugly."], "choices": [{"command": "HERO_JOIN"}]},
       "9000": {"text": ["Your party is full. Make room, then come back. I do not wait forever!"], "choices": [{"command": "EXIT"}]}
     }
   },

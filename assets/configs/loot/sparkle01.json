@@ -71,7 +71,7 @@
   "sparkle_lastdenn_06"    : {"content": {"gemstone": 1}},
   "sparkle_lastdenn_07"    : {"content": {"herb": 1}},
   "sparkle_lastdenn_08"    : {"content": {"herb": 1}},
-  "sparkle_ryiah_crate"    : {"condition": ["_hero_ryiah"], "content": {"basic_staff_thunder": 1, "basic_dagger": 1, "basic_light_cloak": 1, "gold": 30}},
+  "sparkle_ryiah_crate"    : {"condition": ["_recruited_ryiah"], "content": {"basic_staff_thunder": 1, "basic_dagger": 1, "basic_light_cloak": 1, "gold": 30}},
   "sparkle_lastdenn_barrel": {"condition": ["_conv_lastdenn_book_==_100"], "content": {"book_green_slime": 1}},
   "sparkle_alva_south_01"  : {"content": {"wood": 1}},
   "sparkle_alva_south_02"  : {"content": {"gemstone": 2}, "gatherLevel": 2},

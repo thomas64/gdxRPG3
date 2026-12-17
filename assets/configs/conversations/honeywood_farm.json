@@ -146,7 +146,7 @@
           {"condition": ["_hero_luana"], "nextId": "3", "orElseId": "4"}
         ]
       },
-      "3"   : {"face": "luana", "name": "luana", "text": ["[GRAY](I helped out too, you know...)"]},
+      "3"   : {"face": "luana", "name": "Luana", "text": ["[GRAY](I helped out too, you know...)"]},
       "4"   : {"face": "oldman02", "name": "Mr. Isembert", "text": ["You're a hero! You saved the oldest farm in the village!"]},
       "5"   : {"text": ["It will remain in our family for generations!"], "choices": [{"command": "DELIVER_QUEST_MESSAGE", "nextId": "6"}]},
       "6"   : {"text": ["My home is your home. You're even welcome to use the {COLOR=BLUE}back door{COLOR=BLACK} if you like."], "choices": [{"command": "RECEIVE_ITEM"}]},

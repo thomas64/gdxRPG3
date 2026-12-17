@@ -78,7 +78,7 @@
   },
   "note_forest_trail_cabin"        : {
     "type"      : "messagebox",
-    "condition" : ["_hero_!galen"],
+    "condition" : ["_recruited_!galen"],
     "text"      : ["Out chopping wood. I’ll be back around 11:00."],
     "doesRepeat": true
   }

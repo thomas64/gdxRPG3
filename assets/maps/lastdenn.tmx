@@ -450,7 +450,7 @@
   </object>
   <object id="309" name="quest_lastdenn_ryiah" type="check" x="1344" y="1632" width="48" height="48">
    <properties>
-    <property name="condition" value="_hero_ryiah"/>
+    <property name="condition" value="_recruited_ryiah"/>
     <property name="task" value="3"/>
    </properties>
   </object>

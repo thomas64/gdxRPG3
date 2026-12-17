@@ -111,11 +111,11 @@ object ConditionConverter {
         return when {
             conditionId.contains("_hero_!") -> {
                 val heroId: String = conditionId.substringAfter("_hero_!")
-                !gameData.party.contains(heroId)
+                !gameData.party.containsAlive(heroId)
             }
             conditionId.contains("_hero_") -> {
                 val heroId: String = conditionId.substringAfter("_hero_")
-                gameData.party.contains(heroId)
+                gameData.party.containsAlive(heroId)
             }
             else -> throw IllegalArgumentException("No defined state found.")
         }
