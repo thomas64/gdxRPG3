@@ -1,0 +1,36 @@
+{
+  "event_help_galen"        : {
+    "type"          : "conversation",
+    "condition"     : ["_time_before_10:00", "_recruited_!galen"],
+    "conversationId": "help_galen",
+    "entityId"      : "galen",
+    "doesRepeat"    : true
+  },
+  "event_galen_dies"        : {
+    "type"          : "conversation",
+    "condition"     : ["_time_at_09:59", "_recruited_!galen"],
+    "conversationId": "galen_dies",
+    "entityId"      : "galen",
+    "doesRepeat"    : true
+  },
+  "event_galen_body"        : {
+    "type"          : "conversation",
+    "condition"     : ["_time_after_10:00", "_recruited_!galen"],
+    "conversationId": "galen_body",
+    "entityId"      : "mozes",
+    "doesRepeat"    : true
+  },
+  "event_galen_name_list"   : {
+    "type"          : "conversation",
+    "condition"     : ["_hero_galen"],
+    "conversationId": "galen_name_list",
+    "entityId"      : "mozes",
+    "doesRepeat"    : true
+  },
+  "event_galen_introduction": {
+    "type"          : "conversation",
+    "condition"     : ["_hero_galen", "helped_galen"],
+    "conversationId": "galen_introduction",
+    "entityId"      : "mozes"
+  }
+}

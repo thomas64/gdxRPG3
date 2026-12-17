@@ -201,6 +201,7 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
             ConversationCommand.NONE -> continueConversation(nextId)
             ConversationCommand.EXIT -> endConversation(nextId)
             ConversationCommand.HERO_JOIN -> tryToAddHeroToParty(nextId)
+            ConversationCommand.HERO_JOIN_AND_START_BATTLE -> tryToAddHeroToPartyAndStartBattle(nextId)
             ConversationCommand.HERO_DISMISS -> dismissHero(nextId)
             ConversationCommand.LOAD_SHOP -> loadShop(nextId)
             ConversationCommand.LOAD_ACADEMY -> loadAcademy(nextId)
@@ -255,11 +256,24 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
     }
 
     private fun tryToAddHeroToParty(nextId: String) {
+        whenPartyHasRoom { addHeroToParty(nextId) }
+    }
+
+    private fun tryToAddHeroToPartyAndStartBattle(nextId: String) {
+        whenPartyHasRoom { addHeroToPartyAndStartBattle(nextId) }
+    }
+
+    private fun whenPartyHasRoom(action: () -> Unit) {
         if (gameData.party.isFull) {
             continueConversation(Constant.PHRASE_ID_PARTY_FULL)
         } else {
-            addHeroToParty(nextId)
+            action.invoke()
         }
+    }
+
+    private fun addHeroToPartyAndStartBattle(nextId: String) {
+        addHeroToParty(nextId)
+        conversationObserver.notifyShowBattleScreen(conversationId)
     }
 
     private fun addHeroToParty(nextId: String) {

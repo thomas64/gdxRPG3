@@ -4,6 +4,7 @@ package nl.t64.cot.components.conversation
 enum class ConversationCommand {
     EXIT,
     HERO_JOIN,
+    HERO_JOIN_AND_START_BATTLE,
     HERO_DISMISS,
     LOAD_SHOP,
     LOAD_ACADEMY,

@@ -1,0 +1,112 @@
+{
+  "help_galen"        : {
+    "phrases": {
+      "1"   : {"face": "galen", "text": ["Help me! I am being attacked by orcs!"]},
+      "2"   : {"text": ["I was just cutting down a tree when they came out of nowhere!"]},
+      "3"   : {
+        "choices": [
+          {"text": "*Help the man fight the orcs.* [BLUE](Join party)", "command": "HERO_JOIN_AND_START_BATTLE"},
+          {"text": "*Leave him to his fate.*", "nextId": "4"}
+        ]
+      },
+      "4"   : {"text": ["Wait! Where are you going?"], "choices": [{"command": "EXIT"}]},
+      "9000": {"text": ["Your party is full?! I don't think I can handle this fight alone!"], "choices": [{"command": "EXIT"}]}
+    }
+  },
+  "galen_dies"        : {
+    "phrases": {
+      "1": {"face": "orc_sergeant", "name": "Orc", "text": ["Now you die!"]},
+      "2": {"face": "galen", "name": "Man", "text": ["Aaarrrgghh!!"], "choices": [{"command": "RELOAD_NPCS_1"}]}
+    }
+  },
+  "galen_body"        : {
+    "phrases": {
+      "1": {
+        "face": "mozes", "name": "Mozes", "text": ["This man was attacked recently! That's terrible!"], "choices": [
+          {"condition": ["_hero_reignald"], "nextId": "2", "orElseId": "3"}
+        ]
+      },
+      "2": {"face": "reignald", "name": "Reignald", "text": ["I think I have seen his face before..."]},
+      "3": {"face": "mozes", "name": "Mozes", "text": ["If only I had been here {COLOR=BLUE}earlier{COLOR=BLACK}, maybe I could have saved him."], "choices": [{"command": "EXIT"}]}
+    }
+  },
+  "galen_introduction": {
+    "name"   : "Galen",
+    "phrases": {
+      "1" : {"face": "galen", "text": ["That was the last of them. Catch your breath. You've earned it."]},
+      "2" : {"text": ["Thank you. That was more orcs than these old arms could handle. Without you, I would be lying next to that tree."]},
+      "3" : {"text": ["My name is Galen. I live a quiet life as a woodcutter out here in this forest, and I have grown very fond of it."]},
+      "4" : {
+        "text": ["But today was not a quiet day."], "choices": [
+          {"condition": ["_hero_reignald"], "nextId": "10", "orElseId": "20"}
+        ]
+      },
+      "10": {"face": "reignald", "name": "Reignald", "text": ["I recognize you! General Galen, of the king's army! Sir!"]},
+      "11": {"face": "galen", "name": "Galen", "text": ["At ease, friend. There is no general here. Only a man with an axe."]},
+      "12": {"face": "reignald", "name": "Reignald", "text": ["Every recruit knew your name, sir! And then one spring, you were gone! No word, no successor! My guards would call that desertion!"]},
+      "13": {"face": "galen", "name": "Galen", "text": ["After my last battle, I read out the names of our dead. Halfway down the list, I could no longer remember their faces. So I laid down my command."]},
+      "14": {"face": "reignald", "name": "Reignald", "text": ["I lost eleven. I still see every one of them. And I stayed at my post!"]},
+      "15": {"face": "galen", "name": "Galen", "text": ["And yet here you are, far from any post."]},
+      "16": {"face": "reignald", "name": "Reignald", "text": [". . ."], "choices": [{"nextId": "30"}]},
+      "20": {"face": "mozes", "name": "Mozes", "text": ["You don't fight like a woodcutter."]},
+      "21": {"face": "galen", "name": "Galen", "text": ["No, I suppose I don't. A long time ago, I was a general in the king's army."]},
+      "22": {"text": ["After my last battle, I read out the names of our dead. Halfway down the list, I could no longer remember their faces. So I laid down my command."], "choices": [{"nextId": "30"}]},
+      "30": {"face": "galen", "name": "Galen", "text": ["When I left the army, I came to live among these trees. They grow slowly, and they ask nothing of me. It took me years, but I found my peace here."]},
+      "31": {"text": ["But enough about me. What brings you to this forest?"]},
+      "32": {"face": "mozes", "name": "Mozes", "text": ["My sister Grace was taken. I'm going to bring her back."]},
+      "33": {"face": "galen", "name": "Galen", "text": ["Your sister... And still you stopped to help a stranger."]},
+      "34": {"text": ["I thought I was done with fighting. But I owe you my life, and that is a better reason to raise my axe than any king ever gave me. If you'll have me, I will come with you."]},
+      "35": {"face": "mozes", "name": "Mozes", "text": ["I'd be glad to have you with me."]},
+      "36": {"face": "galen", "name": "Galen", "text": ["Then let's go and save your sister. The trees can wait."]},
+      "37": {"text": ["We should stop by my {COLOR=BLUE}cabin{COLOR=BLACK} on the way. There are some things in the cellar that I never thought I would need again."], "choices": [{"command": "EXIT"}]}
+    }
+  },
+  "galen_name_list"   : {
+    "phrases": {
+      "1": {"face": "mozes", "name": "Mozes", "text": ["A list of names, with a few words next to each. 'Red beard.' 'Always singing.'"]},
+      "2": {"text": ["Halfway down, there are only names."]},
+      "3": {"face": "galen", "name": "Galen", "text": ["I wrote down what I still remembered. I should have started sooner."], "choices": [{"command": "EXIT"}]}
+    }
+  },
+  "dismiss_galen"     : {
+    "name"   : "Galen",
+    "phrases": {
+      "1": {"text": ["You think it's time for me to put down my axe?"]},
+      "2": {
+        "choices": [
+          {"text": "*Yes, he has earned his rest.* [BLUE](Dismiss Galen)", "nextId": "3"},
+          {"text": "*Not yet. You still need him at your side.*", "command": "EXIT"}
+        ]
+      },
+      "3": {"text": ["All right. My knees won't complain. But if you need me again, just ask."], "choices": [{"command": "HERO_DISMISS"}]}
+    }
+  },
+  "bury_galen"        : {
+    "name"   : "Galen",
+    "phrases": {
+      "1": {"text": ["All his equipment will also be gone once you bury him."]},
+      "2": {
+        "choices": [
+          {"text": "*Yes, let the funeral continue.* [RED](Dismiss Galen)", "command": "HERO_DISMISS"},
+          {"text": "*No, take precautions first.*", "command": "EXIT"}
+        ]
+      }
+    }
+  },
+  "galen_rejoin"      : {
+    "name"   : "Galen",
+    "phrases": {
+      "1"   : {"text": ["Good to see you. Sit down for a moment, if you have one."]},
+      "2"   : {"text": ["Or is it time to pick up my axe again?"]},
+      "3"   : {
+        "choices": [
+          {"text": "*Ask Galen to fight at your side again.* [BLUE](Join party)", "nextId": "10"},
+          {"text": "*Let him rest a little longer.*", "nextId": "20"}
+        ]
+      },
+      "10"  : {"text": ["I was hoping you would ask. Rest is good, but your sister comes first."], "choices": [{"command": "HERO_JOIN"}]},
+      "20"  : {"text": ["Then I'll keep my axe sharp. Take care of yourself out there."], "choices": [{"command": "EXIT"}]},
+      "9000": {"text": ["You have plenty of good people with you already. Make some room first, and I will come along."], "choices": [{"command": "EXIT"}]}
+    }
+  }
+}

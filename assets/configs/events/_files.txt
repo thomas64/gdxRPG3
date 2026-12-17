@@ -6,4 +6,5 @@ honeywood_forest.json
 honeywood.json
 alva_road.json
 lastdenn.json
+forest_trail.json
 mysterious_tunnel.json

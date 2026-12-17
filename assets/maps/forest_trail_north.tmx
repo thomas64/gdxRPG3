@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.11" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="54" height="78" tilewidth="24" tileheight="24" infinite="0" nextlayerid="25" nextobjectid="139">
+ <properties>
+  <property name="ambient_light" value="dusk"/>
+  <property name="bgm" value="bgm_cave"/>
+  <property name="rain" value="sunny"/>
+ </properties>
+ <tileset firstgid="1" name="forest_trail_north" tilewidth="24" tileheight="24" tilecount="2860" columns="65">
+  <image source="tilesets/forest_trail_north.png" width="1560" height="1056"/>
+ </tileset>
+ <tileset firstgid="2861" name="damage1" tilewidth="24" tileheight="24" tilecount="384" columns="24">
+  <image source="../sprites/characters/damage1.png" width="576" height="384"/>
+ </tileset>
+ <layer id="2" name="under0_none" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAeBpB0AAB
+  </data>
+ </layer>
+ <layer id="1" name="under1_ground" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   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
+  </data>
+ </layer>
+ <layer id="3" name="under2_none" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAeBpB0AAB
+  </data>
+ </layer>
+ <layer id="4" name="under3_none" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAeBpB0AAB
+  </data>
+ </layer>
+ <layer id="5" name="under4_none" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAeBpB0AAB
+  </data>
+ </layer>
+ <layer id="6" name="under5_none" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAeBpB0AAB
+  </data>
+ </layer>
+ <layer id="7" name="over6_none" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAeBpB0AAB
+  </data>
+ </layer>
+ <layer id="8" name="over7_none" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAeBpB0AAB
+  </data>
+ </layer>
+ <layer id="9" name="over8_none" width="54" height="78">
+  <data encoding="base64" compression="zlib">
+   eJztwTEBAAAAwqD1T20JT6AAAAAAAAAAAAAAAAAAAAAAeBpB0AAB
+  </data>
+ </layer>
+ <objectgroup id="10" name="camera_blocker"/>
+ <objectgroup color="#ffaa7f" id="11" name="save"/>
+ <objectgroup color="#aaffff" id="12" name="bgs_volume"/>
+ <objectgroup color="#0055ff" id="13" name="sound" visible="0">
+  <object id="116" name="sand" x="624" y="1872">
+   <polygon points="0,0 0,-72 24,-96 48,-72 48,0"/>
+  </object>
+  <object id="117" name="stone" x="624" y="1632" width="48" height="96"/>
+  <object id="118" name="stone" x="624" y="1488" width="48" height="96"/>
+  <object id="119" name="stone" x="624" y="1344" width="48" height="96"/>
+  <object id="120" name="stone" x="600" y="1224" width="96" height="96"/>
+  <object id="122" name="sand" x="624" y="1152">
+   <polygon points="0,-24 24,-48 48,-24 48,24 24,48 0,24"/>
+  </object>
+  <object id="123" name="sand" x="720" y="816">
+   <polygon points="0,24 0,72 24,96 72,96 96,72 96,48 120,48 144,24 144,-24 120,-48 72,-48 48,-24 48,0 24,0"/>
+  </object>
+  <object id="124" name="sand" x="336" y="504">
+   <polygon points="0,0 0,-72 -72,-144 48,-216 144,-120 96,-96 96,-72 48,-48 48,-24"/>
+  </object>
+  <object id="125" name="sand" x="336" y="648">
+   <polygon points="0,0 24,-24 48,-24 48,-48 72,-72 144,-72 144,-120 192,-120 192,-168 336,-168 336,-216 408,-216 432,-192 432,-168 456,-168 480,-144 480,-96 456,-72 216,-72 168,24 144,24 144,96 120,120 90,120 90,78 24,78 0,96"/>
+  </object>
+ </objectgroup>
+ <objectgroup color="#aa5500" id="14" name="collision_low"/>
+ <objectgroup color="#aa0000" id="15" name="collision">
+  <object id="6" x="0" y="0" width="1296" height="288"/>
+  <object id="8" x="0" y="288" width="312" height="144"/>
+  <object id="9" x="312" y="288" width="72" height="96"/>
+  <object id="10" x="0" y="432" width="288" height="96"/>
+  <object id="13" x="0" y="528" width="240" height="384"/>
+  <object id="15" x="0" y="912" width="192" height="96"/>
+  <object id="16" x="0" y="1008" width="240" height="96"/>
+  <object id="17" x="0" y="1104" width="336" height="48"/>
+  <object id="18" x="0" y="1152" width="384" height="30"/>
+  <object id="20" x="576" y="1200" width="24" height="144"/>
+  <object id="23" x="912" y="288" width="48" height="48"/>
+  <object id="24" x="960" y="288" width="336" height="96"/>
+  <object id="25" x="1008" y="384" width="288" height="144"/>
+  <object id="26" x="1056" y="528" width="240" height="240"/>
+  <object id="27" x="1056" y="912" width="240" height="96"/>
+  <object id="29" x="1008" y="1008" width="288" height="48"/>
+  <object id="30" x="960" y="1056" width="336" height="48"/>
+  <object id="31" x="816" y="1104" width="480" height="48"/>
+  <object id="32" x="864" y="1152" width="432" height="72"/>
+  <object id="34" x="696" y="1200" width="24" height="144"/>
+  <object id="36" x="720" y="336" width="42" height="24"/>
+  <object id="37" x="480" y="348" width="24" height="12"/>
+  <object id="38" x="456" y="384" width="24" height="24"/>
+  <object id="39" x="432" y="408" width="12" height="30"/>
+  <object id="40" x="408" y="432" width="24" height="24"/>
+  <object id="41" x="384" y="456" width="12" height="30"/>
+  <object id="42" x="336" y="492" width="24" height="12"/>
+  <object id="43" x="336" y="504" width="12" height="78"/>
+  <object id="44" x="312" y="576" width="24" height="24"/>
+  <object id="45" x="288" y="600" width="12" height="264"/>
+  <object id="47" x="288" y="888" width="54" height="24"/>
+  <object id="51" x="432" y="1008" width="48" height="48"/>
+  <object id="52" x="756" y="360" width="12" height="30"/>
+  <object id="53" x="816" y="384" width="48" height="24"/>
+  <object id="54" x="852" y="408" width="12" height="30"/>
+  <object id="55" x="864" y="432" width="42" height="24"/>
+  <object id="57" x="900" y="456" width="12" height="78"/>
+  <object id="58" x="948" y="552" width="12" height="30"/>
+  <object id="59" x="960" y="576" width="42" height="24"/>
+  <object id="60" x="996" y="600" width="12" height="282"/>
+  <object id="61" x="954" y="882" width="54" height="30"/>
+  <object id="62" x="906" y="930" width="54" height="30"/>
+  <object id="64" x="810" y="978" width="102" height="30"/>
+  <object id="65" x="762" y="1026" width="54" height="30"/>
+  <object id="66" x="432" y="1104" width="48" height="48"/>
+  <object id="69" x="576" y="720" width="120" height="120"/>
+  <object id="71" x="864" y="384" width="48" height="48"/>
+  <object id="72" x="288" y="960" width="96" height="48"/>
+  <object id="75" x="312" y="1728" width="264" height="144"/>
+  <object id="76" x="312" y="1488" width="264" height="192"/>
+  <object id="77" x="312" y="1680" width="216" height="48"/>
+  <object id="78" x="312" y="1392" width="264" height="48"/>
+  <object id="79" x="312" y="1440" width="216" height="48"/>
+  <object id="80" x="312" y="1344" width="216" height="48"/>
+  <object id="81" x="0" y="1182" width="480" height="162"/>
+  <object id="82" x="480" y="1182" width="54" height="90"/>
+  <object id="83" x="534" y="1224" width="42" height="72"/>
+  <object id="84" x="384" y="288" width="48" height="48"/>
+  <object id="86" x="1104" y="768" width="192" height="144"/>
+  <object id="87" x="720" y="1224" width="576" height="72"/>
+  <object id="88" x="744" y="1176" width="120" height="48"/>
+  <object id="89" x="720" y="1392" width="216" height="240"/>
+  <object id="90" x="768" y="1344" width="168" height="48"/>
+  <object id="91" x="816" y="1296" width="480" height="48"/>
+  <object id="92" x="720" y="1728" width="216" height="144"/>
+  <object id="93" x="768" y="1632" width="168" height="96"/>
+  <object id="94" x="912" y="528" width="42" height="24"/>
+  <object id="95" x="798" y="1008" width="18" height="18"/>
+  <object id="96" x="894" y="960" width="18" height="18"/>
+  <object id="97" x="942" y="912" width="18" height="18"/>
+  <object id="98" x="768" y="384" width="48" height="12"/>
+  <object id="100" x="528" y="336" width="192" height="12"/>
+  <object id="102" x="504" y="336" width="24" height="24"/>
+  <object id="103" x="480" y="360" width="12" height="30"/>
+  <object id="104" x="432" y="396" width="24" height="12"/>
+  <object id="105" x="384" y="444" width="24" height="12"/>
+  <object id="106" x="360" y="480" width="24" height="24"/>
+  <object id="107" x="288" y="588" width="24" height="12"/>
+  <object id="108" x="336" y="936" width="54" height="24"/>
+  <object id="109" x="336" y="912" width="6" height="24"/>
+  <object id="110" x="288" y="864" width="24" height="24"/>
+  <object id="111" x="384" y="984" width="102" height="24"/>
+  <object id="112" x="384" y="960" width="24" height="24"/>
+  <object id="113" x="480" y="1008" width="24" height="24"/>
+  <object id="114" x="480" y="1032" width="54" height="24"/>
+ </objectgroup>
+ <objectgroup color="#5500ff" id="16" name="rest"/>
+ <objectgroup color="#ff007f" id="17" name="enemy"/>
+ <objectgroup color="#55ff7f" id="18" name="npc">
+  <object id="126" name="galen" type="fx" x="312" y="1056" width="48" height="24">
+   <properties>
+    <property name="condition" value="_recruited_!galen, _time_before_10:00"/>
+    <property name="conversation" value="help_galen"/>
+    <property name="direction" value="east"/>
+    <property name="hasRecruitMarker" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="127" name="orc_sergeant" type="fx" x="384" y="1056" width="48" height="24">
+   <properties>
+    <property name="condition" value="_recruited_!galen, _time_before_10:00"/>
+    <property name="conversation" value="help_galen"/>
+    <property name="direction" value="west"/>
+    <property name="isEnemy" type="bool" value="true"/>
+   </properties>
+  </object>
+  <object id="136" name="galen" type="inv" x="120" y="1074" width="6" height="6">
+   <properties>
+    <property name="conversation" value="galen_dies"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup color="#55aaff" id="19" name="spawn">
+  <object id="73" name="forest_trail_middle" x="624" y="1848" width="48" height="24"/>
+ </objectgroup>
+ <objectgroup color="#ffff7f" id="20" name="portal">
+  <object id="74" name="forest_trail_middle" x="552" y="1872" width="192" height="24"/>
+ </objectgroup>
+ <objectgroup id="24" name="lower_texture">
+  <object id="130" gid="2982" x="336" y="1080" width="24" height="24">
+   <properties>
+    <property name="condition" value="_recruited_!galen, _time_after_10:00"/>
+   </properties>
+  </object>
+  <object id="131" gid="2981" x="312" y="1080" width="24" height="24">
+   <properties>
+    <property name="condition" value="_recruited_!galen, _time_after_10:00"/>
+   </properties>
+  </object>
+  <object id="132" gid="2958" x="336" y="1056" width="24" height="24">
+   <properties>
+    <property name="condition" value="_recruited_!galen, _time_after_10:00"/>
+   </properties>
+  </object>
+  <object id="133" gid="2957" x="312" y="1056" width="24" height="24">
+   <properties>
+    <property name="condition" value="_recruited_!galen, _time_after_10:00"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup color="#ffff00" id="21" name="quest">
+  <object id="135" type="blocker" x="312" y="1038" width="48" height="42">
+   <properties>
+    <property name="condition" value="_recruited_!galen, _time_after_10:00"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup color="#ff55ff" id="22" name="event">
+  <object id="128" name="event_help_galen" type="discover" x="240" y="1008" width="240" height="120"/>
+  <object id="134" name="event_galen_dies" type="discover" x="168" y="264" width="960" height="1608" visible="0"/>
+  <object id="137" name="event_galen_body" type="check" x="312" y="1032" width="48" height="48"/>
+  <object id="138" name="event_galen_introduction" type="discover" x="234" y="1002" width="252" height="132"/>
+ </objectgroup>
+ <objectgroup color="#000000" id="23" name="direction_north"/>
+</map>

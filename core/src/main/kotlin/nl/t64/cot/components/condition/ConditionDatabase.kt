@@ -41,6 +41,7 @@ object ConditionDatabase {
         "!been_in_fairy_town"           to { !hasEventPlayed("enter_great_tree") },
         "been_in_fairy_town"            to { hasEventPlayed("enter_great_tree") },
         "defeated_orc_guards"           to { isBattleWon("quest_orc_guards") },
+        "helped_galen"                  to { isBattleWon("help_galen") },
         "shield_spell"                  to { hasSpell("magic_shield", "mozes") },
         "!black_asked_four"             to { !blackAskedFour },
         "black_asked_four"              to { blackAskedFour },
