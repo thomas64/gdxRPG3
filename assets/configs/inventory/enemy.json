@@ -1,95 +1,91 @@
 {
-  "attack_spear_str_65_13": {
+  "attack_spear_str_65_10": {
     "group"       : "WEAPON",
     "skill"       : "SPEAR",
     "min_strength": 1,
     "base_hit"    : 65,
-    "damage"      : 13
+    "damage"      : 10
   },
-  "attack_spear_str_65_15": {
+  "attack_spear_str_65_12": {
     "group"       : "WEAPON",
     "skill"       : "SPEAR",
     "min_strength": 1,
     "base_hit"    : 65,
-    "damage"      : 15
+    "damage"      : 12
   },
-  "attack_spear_str_65_17": {
+  "attack_spear_str_65_14": {
     "group"       : "WEAPON",
     "skill"       : "SPEAR",
     "min_strength": 1,
     "base_hit"    : 65,
-    "damage"      : 17
+    "damage"      : 14
   },
-  "attack_axe_dex_80_8"   : {
+  "attack_axe_dex_80_5"   : {
     "group"        : "WEAPON",
     "skill"        : "AXE",
     "min_dexterity": 1,
     "base_hit"     : 80,
-    "damage"       : 8
+    "damage"       : 5
   },
-  "attack_axe_dex_80_10"  : {
+  "attack_axe_dex_80_7"   : {
     "group"        : "WEAPON",
     "skill"        : "AXE",
     "min_dexterity": 1,
     "base_hit"     : 80,
-    "damage"       : 10
+    "damage"       : 7
   },
-  "attack_axe_dex_80_12"  : {
+  "attack_axe_dex_80_9"   : {
     "group"        : "WEAPON",
     "skill"        : "AXE",
     "min_dexterity": 1,
     "base_hit"     : 80,
-    "damage"       : 12
+    "damage"       : 9
   },
-  "attack_dagger_dex_90_6": {
+  "attack_dagger_dex_90_4": {
     "group"        : "WEAPON",
     "skill"        : "DAGGER",
     "min_dexterity": 1,
     "base_hit"     : 90,
-    "damage"       : 6
+    "damage"       : 4
   },
-  "armor_2"               : {
+  "armor_12"              : {
     "group": "CHEST",
-    "armor": 2
+    "armor": 12
   },
-  "armor_4"               : {
+  "armor_14"              : {
     "group": "CHEST",
-    "armor": 4
-  },
-  "armor_7"               : {
-    "group": "CHEST",
-    "armor": 7
-  },
-  "armor_8"               : {
-    "group": "CHEST",
-    "armor": 8
+    "armor": 14
   },
   "armor_25"              : {
     "group": "CHEST",
     "armor": 25
   },
-  "armor_28"              : {
+  "armor_49"              : {
     "group": "CHEST",
-    "armor": 28
+    "armor": 49
   },
-  "armor_50"              : {
+  "armor_72"              : {
     "group": "CHEST",
-    "armor": 50
+    "armor": 72
   },
-  "armor_65"              : {
+  "armor_74"              : {
     "group": "CHEST",
-    "armor": 65
+    "armor": 74
   },
-  "armor_95"              : {
+  "armor_86"              : {
     "group": "CHEST",
-    "armor": 95
+    "armor": 86
   },
-  "armor_200"             : {
+  "armor_100"             : {
     "group": "CHEST",
-    "armor": 200
+    "armor": 100
   },
-  "armor_400"             : {
+  "armor_130"             : {
     "group": "CHEST",
-    "armor": 400
+    "armor": 130
+  },
+  "armor_172"             : {
+    "group": "CHEST",
+    "armor": 172
   }
 }

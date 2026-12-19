@@ -22,7 +22,7 @@
     "inventory": {
       "weapon": "fine_spear",
       "shield": "fine_medium_shield",
-      "chest" : "armor_50"
+      "chest" : "armor_86"
     }
   },
   "brown_bandit_sword": {
@@ -62,7 +62,7 @@
     "inventory": {
       "weapon": "specialist_sword",
       "shield": "specialist_medium_shield",
-      "chest" : "armor_65"
+      "chest" : "armor_100"
     }
   },
   "brown_bandit_axe"  : {
@@ -102,7 +102,7 @@
     "inventory": {
       "weapon": "specialist_axe",
       "shield": "specialist_medium_shield",
-      "chest" : "armor_65"
+      "chest" : "armor_100"
     }
   }
 }

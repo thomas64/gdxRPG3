@@ -20,7 +20,7 @@
       "bite_3", "bite_4"
     ],
     "inventory": {
-      "weapon": "attack_axe_dex_80_8"
+      "weapon": "attack_axe_dex_80_5"
     }
   },
   "purple_bat": {
@@ -44,7 +44,7 @@
       "bite_3", "bite_4"
     ],
     "inventory": {
-      "weapon": "attack_axe_dex_80_10"
+      "weapon": "attack_axe_dex_80_7"
     }
   },
   "green_bat" : {
@@ -68,7 +68,7 @@
       "bite_3", "bite_4"
     ],
     "inventory": {
-      "weapon": "attack_axe_dex_80_12"
+      "weapon": "attack_axe_dex_80_9"
     }
   }
 }

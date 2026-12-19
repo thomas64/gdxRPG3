@@ -16,6 +16,7 @@ import kotlin.random.Random
 
 
 const val AP_CAP: Int = 10
+private const val WILLPOWER_FOR_MAX_BASE_MAGIC_PROTECTION: Float = 40f
 
 abstract class Character(
     val id: String = "",
@@ -172,9 +173,8 @@ abstract class Character(
     }
 
     fun getCalculatedTotalMagicProtection(): Int {
-        val willpowerForMaxProtection = 50f  // 40 max attr + 10 van spell of potion of equipment.
         val willpower: Int = getCalculatedTotalStatOf(StatItemId.WILLPOWER)
-        return ((willpower * MAX_PROTECTION_PERCENT) / willpowerForMaxProtection)
+        return ((willpower * MAX_BASE_PROTECTION_PERCENT) / WILLPOWER_FOR_MAX_BASE_MAGIC_PROTECTION)
             .roundToInt().coerceAtMost(MAX_PROTECTION_PERCENT)
     }
 

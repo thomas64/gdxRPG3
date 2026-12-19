@@ -8,7 +8,7 @@ import kotlin.math.roundToInt
  * This is the global xp tap: raise the value to hand out more xp everywhere, lower it for less.
  * It does not have to change along with the weights in [CombatPowerCalculator].
  */
-private const val XP_PER_1000_COMBAT_POWER: Float = 42f
+private const val XP_PER_1000_COMBAT_POWER: Float = 48f
 
 class XpCalculator {
 

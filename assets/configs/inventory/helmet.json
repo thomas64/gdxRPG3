@@ -5,7 +5,7 @@
     "sort"       : 60100,
     "price"      : 8,
     "min_stamina": 4,
-    "armor"      : 1,
+    "armor"      : 2,
     "speed"      : 0,
     "stealth"    : 0
   },
@@ -15,7 +15,7 @@
     "sort"       : 60200,
     "price"      : 12,
     "min_stamina": 6,
-    "armor"      : 2,
+    "armor"      : 4,
     "speed"      : 0,
     "stealth"    : 0
   },
@@ -25,7 +25,7 @@
     "sort"       : 60300,
     "price"      : 16,
     "min_stamina": 8,
-    "armor"      : 3,
+    "armor"      : 6,
     "speed"      : 0,
     "stealth"    : 0
   },
@@ -35,7 +35,7 @@
     "sort"       : 60400,
     "price"      : 20,
     "min_stamina": 10,
-    "armor"      : 4,
+    "armor"      : 8,
     "speed"      : 0,
     "stealth"    : 0
   },
@@ -45,7 +45,7 @@
     "sort"       : 60120,
     "price"      : 18,
     "min_stamina": 14,
-    "armor"      : 7,
+    "armor"      : 10,
     "speed"      : -1,
     "stealth"    : -1
   },
@@ -55,7 +55,7 @@
     "sort"       : 60220,
     "price"      : 22,
     "min_stamina": 16,
-    "armor"      : 8,
+    "armor"      : 12,
     "speed"      : -1,
     "stealth"    : -1
   },
@@ -65,7 +65,7 @@
     "sort"       : 60320,
     "price"      : 26,
     "min_stamina": 18,
-    "armor"      : 9,
+    "armor"      : 14,
     "speed"      : -1,
     "stealth"    : -1
   },
@@ -75,7 +75,7 @@
     "sort"       : 60420,
     "price"      : 30,
     "min_stamina": 20,
-    "armor"      : 10,
+    "armor"      : 16,
     "speed"      : -1,
     "stealth"    : -1
   },
@@ -85,7 +85,7 @@
     "sort"       : 60140,
     "price"      : 28,
     "min_stamina": 24,
-    "armor"      : 13,
+    "armor"      : 18,
     "speed"      : -2,
     "stealth"    : -2
   },
@@ -95,7 +95,7 @@
     "sort"       : 60240,
     "price"      : 32,
     "min_stamina": 26,
-    "armor"      : 14,
+    "armor"      : 20,
     "speed"      : -2,
     "stealth"    : -2
   },
@@ -105,7 +105,7 @@
     "sort"       : 60340,
     "price"      : 36,
     "min_stamina": 28,
-    "armor"      : 15,
+    "armor"      : 22,
     "speed"      : -2,
     "stealth"    : -2
   },
@@ -115,7 +115,7 @@
     "sort"       : 60440,
     "price"      : 40,
     "min_stamina": 30,
-    "armor"      : 16,
+    "armor"      : 24,
     "speed"      : -2,
     "stealth"    : -2
   },

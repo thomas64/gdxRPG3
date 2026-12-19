@@ -228,10 +228,14 @@ class DescriptionCreator(
         ) {
             return false
         }
-        if (descriptionLine.key in listOf(CalcAttributeId.ARMOR,
-                                          StatItemId.SPEED,
+        if (descriptionLine.key == CalcAttributeId.ARMOR
+            && inventoryItem.group.isPartArmorOfSet()
+        ) {
+            return true
+        }
+        if (descriptionLine.key in listOf(StatItemId.SPEED,
                                           SkillItemId.STEALTH)
-            && inventoryItem.group.hasImpactOnArmorSpeedStealth()
+            && inventoryItem.group.hasImpactOnSpeedStealth()
         ) {
             return true
         }

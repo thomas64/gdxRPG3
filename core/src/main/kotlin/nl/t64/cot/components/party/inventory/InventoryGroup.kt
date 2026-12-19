@@ -37,7 +37,7 @@ enum class InventoryGroup(override val title: String) : SuperEnum {
         }
     }
 
-    fun hasImpactOnArmorSpeedStealth(): Boolean {
+    fun hasImpactOnSpeedStealth(): Boolean {
         return this in listOf(SHIELD, HELMET, SHOULDERS, CHEST, CLOAK, BRACERS, GLOVES, BELT, PANTS, BOOTS)
     }
 

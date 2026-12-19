@@ -34,7 +34,7 @@
     },
     "inventory": {
       "weapon": "basic_axe",
-      "chest" : "armor_8"
+      "chest" : "armor_14"
     }
   },
   "orc_scout_spear"   : {
@@ -72,7 +72,7 @@
     },
     "inventory": {
       "weapon": "basic_spear",
-      "chest" : "armor_8"
+      "chest" : "armor_14"
     }
   },
   "orc_scout_sword"   : {
@@ -110,7 +110,7 @@
     },
     "inventory": {
       "weapon": "basic_sword",
-      "chest" : "armor_8"
+      "chest" : "armor_14"
     }
   },
   "orc_scout_bow"     : {
@@ -150,7 +150,7 @@
     },
     "inventory"  : {
       "weapon": "basic_bow",
-      "chest" : "armor_8"
+      "chest" : "armor_14"
     },
     "meleeWeapon": "basic_dagger"
   },
@@ -191,7 +191,7 @@
     "inventory": {
       "weapon": "basic_axe",
       "shield": "basic_heavy_shield",
-      "chest" : "armor_95"
+      "chest" : "armor_130"
     }
   },
   "orc_fire"          : {
@@ -230,7 +230,7 @@
     },
     "inventory"  : {
       "weapon": "basic_staff_fire",
-      "chest" : "armor_8"
+      "chest" : "armor_14"
     },
     "meleeWeapon": "basic_dagger"
   },
@@ -270,7 +270,7 @@
     },
     "inventory"  : {
       "weapon": "basic_staff_thunder",
-      "chest" : "armor_8"
+      "chest" : "armor_14"
     },
     "meleeWeapon": "basic_dagger"
   },
@@ -310,7 +310,7 @@
     },
     "inventory"  : {
       "weapon": "basic_staff_wind",
-      "chest" : "armor_8"
+      "chest" : "armor_14"
     },
     "meleeWeapon": "basic_dagger"
   },
@@ -352,7 +352,7 @@
     "inventory": {
       "weapon": "fine_axe",
       "shield": "fine_medium_shield",
-      "chest" : "armor_25"
+      "chest" : "armor_72"
     }
   },
   "orc_sergeant_spear": {
@@ -393,7 +393,7 @@
     "inventory": {
       "weapon": "fine_spear",
       "shield": "fine_medium_shield",
-      "chest" : "armor_25"
+      "chest" : "armor_72"
     }
   },
   "orc_general_axe"   : {
@@ -422,7 +422,7 @@
     "inventory": {
       "weapon": "masterwork_axe",
       "shield": "masterwork_heavy_shield",
-      "chest" : "armor_200"
+      "chest" : "armor_172"
     }
   },
   "orc_general_spear" : {
@@ -451,7 +451,7 @@
     "inventory": {
       "weapon": "masterwork_spear",
       "shield": "masterwork_heavy_shield",
-      "chest" : "armor_200"
+      "chest" : "armor_172"
     }
   }
 }

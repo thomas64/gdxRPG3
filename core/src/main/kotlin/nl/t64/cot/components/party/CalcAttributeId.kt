@@ -55,8 +55,7 @@ enum class CalcAttributeId(override val title: String) : SuperEnum {
                 - '$title' is the sum of the armor points
                   of all the equipment you are wearing.
 
-                - '$title' is converted to 'Protection' in %.
-                  The first points count the most.""".trimIndent()
+                - '$title' is converted to 'Protection' in %.""".trimIndent()
         }
     },
 

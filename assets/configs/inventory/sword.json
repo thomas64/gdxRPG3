@@ -8,7 +8,7 @@
     "durability"  : 25,
     "min_strength": 10,
     "base_hit"    : 90,
-    "damage"      : 6
+    "damage"      : 5
   },
   "basic_fairy_sword": {
     "name"         : "Fairy Sword",
@@ -19,7 +19,7 @@
     "durability"   : 20,
     "min_dexterity": 11,
     "base_hit"     : 85,
-    "damage"       : 7
+    "damage"       : 6
   },
   "basic_orc_sword"  : {
     "name"        : "Orc Sword",
@@ -30,7 +30,7 @@
     "durability"  : 20,
     "min_strength": 11,
     "base_hit"    : 80,
-    "damage"      : 8
+    "damage"      : 7
   },
   "basic_sword"      : {
     "name"        : "Basic Sword",
@@ -41,7 +41,7 @@
     "durability"  : 30,
     "min_strength": 10,
     "base_hit"    : 80,
-    "damage"      : 10,
+    "damage"      : 8,
     "min_mechanic": 1,
     "leather"     : 1,
     "wood"        : 1,
@@ -56,7 +56,7 @@
     "durability"  : 25,
     "min_strength": 15,
     "base_hit"    : 70,
-    "damage"      : 15,
+    "damage"      : 13,
     "min_mechanic": 3,
     "leather"     : 3,
     "wood"        : 3,
@@ -71,7 +71,7 @@
     "durability"  : 20,
     "min_strength": 20,
     "base_hit"    : 60,
-    "damage"      : 20,
+    "damage"      : 18,
     "min_mechanic": 5,
     "leather"     : 5,
     "wood"        : 5,
@@ -86,7 +86,7 @@
     "durability"  : 15,
     "min_strength": 25,
     "base_hit"    : 50,
-    "damage"      : 25,
+    "damage"      : 23,
     "min_mechanic": 7,
     "leather"     : 7,
     "wood"        : 7,

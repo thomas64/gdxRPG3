@@ -20,8 +20,8 @@
       "body_slam_2"
     ],
     "inventory": {
-      "weapon": "attack_spear_str_65_13",
-      "chest" : "armor_2"
+      "weapon": "attack_spear_str_65_10",
+      "chest" : "armor_25"
     }
   },
   "blue_slime_medicine": {
@@ -45,8 +45,8 @@
       "body_slam_2"
     ],
     "inventory": {
-      "weapon": "attack_spear_str_65_15",
-      "chest" : "armor_7"
+      "weapon": "attack_spear_str_65_12",
+      "chest" : "armor_49"
     }
   },
   "blue_slime"         : {
@@ -70,8 +70,8 @@
       "body_slam_2"
     ],
     "inventory": {
-      "weapon": "attack_spear_str_65_15",
-      "chest" : "armor_7"
+      "weapon": "attack_spear_str_65_12",
+      "chest" : "armor_49"
     }
   },
   "yellow_slime"       : {
@@ -95,8 +95,8 @@
       "body_slam_2"
     ],
     "inventory": {
-      "weapon": "attack_spear_str_65_17",
-      "chest" : "armor_28"
+      "weapon": "attack_spear_str_65_14",
+      "chest" : "armor_74"
     }
   }
 }

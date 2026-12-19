@@ -10,7 +10,7 @@
     "min_dexterity": 10,
     "range"        : [6, 7, 8, 9],
     "base_hit"     : 80,
-    "damage"       : 4
+    "damage"       : 3
   },
   "basic_elven_bow": {
     "name"         : "Elven Bow",
@@ -23,7 +23,7 @@
     "min_dexterity": 11,
     "range"        : [6, 7, 8, 9],
     "base_hit"     : 75,
-    "damage"       : 6
+    "damage"       : 5
   },
   "basic_bow"      : {
     "name"         : "Basic Bow",
@@ -36,7 +36,7 @@
     "min_dexterity": 12,
     "range"        : [6, 7, 8, 9],
     "base_hit"     : 70,
-    "damage"       : 8,
+    "damage"       : 6,
     "min_mechanic" : 1,
     "leather"      : 3,
     "wood"         : 4,
@@ -53,7 +53,7 @@
     "min_dexterity": 18,
     "range"        : [6, 7, 8, 9],
     "base_hit"     : 60,
-    "damage"       : 13,
+    "damage"       : 11,
     "min_mechanic" : 3,
     "leather"      : 9,
     "wood"         : 12,
@@ -70,7 +70,7 @@
     "min_dexterity": 24,
     "range"        : [6, 7, 8, 9],
     "base_hit"     : 50,
-    "damage"       : 18,
+    "damage"       : 16,
     "min_mechanic" : 5,
     "leather"      : 15,
     "wood"         : 20,
@@ -87,7 +87,7 @@
     "min_dexterity": 30,
     "range"        : [6, 7, 8, 9],
     "base_hit"     : 40,
-    "damage"       : 23,
+    "damage"       : 21,
     "min_mechanic" : 7,
     "leather"      : 21,
     "wood"         : 28,
