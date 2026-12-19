@@ -39,6 +39,10 @@ class KillLogScreen : ParchmentScreen() {
     private val progressFillTexture: Texture = createProgressFillTexture()
     private val progressFill: Drawable = TextureRegionDrawable(progressFillTexture)
     private val cards: List<KillCardTable> = createCards()
+    private val cardGrid: Table = Table().apply {
+        top()
+        defaults().space(CARD_SPACING)
+    }
     private val cardScrollPane: ScrollPane = createCardScrollPane()
     private val buttonLabel: Label = Label("", LabelStyle(FontProvider.default, Color.BLACK))
 
@@ -62,7 +66,9 @@ class KillLogScreen : ParchmentScreen() {
     }
 
     private fun populateCards() {
-        cards.forEach { it.populate() }
+        val unlockedCards: List<KillCardTable> = cards.filter { it.isUnlocked() }
+        rebuildCardGrid(unlockedCards)
+        unlockedCards.forEach { it.populate() }
     }
 
     private fun createProgressFillTexture(): Texture {
@@ -79,7 +85,7 @@ class KillLogScreen : ParchmentScreen() {
     }
 
     private fun createCardScrollPane(): ScrollPane {
-        return ScrollPane(createCardGrid()).apply {
+        return ScrollPane(cardGrid).apply {
             setOverscroll(false, false)
             fadeScrollBars = false
             setScrollingDisabled(true, false)
@@ -87,16 +93,12 @@ class KillLogScreen : ParchmentScreen() {
         }
     }
 
-    private fun createCardGrid(): Table {
-        val windows: List<Window> = cards.map { it.window }
-        return Table().apply {
-            top()
-            defaults().space(CARD_SPACING)
-            windows.chunked(CARD_COLUMNS).forEach { windowsOnOneRow ->
-                windowsOnOneRow.forEach { add(it).uniform().growX().fillY() }
-                repeat(CARD_COLUMNS - windowsOnOneRow.size) { add().uniform().growX() }
-                row()
-            }
+    private fun rebuildCardGrid(unlockedCards: List<KillCardTable>) {
+        cardGrid.clearChildren()
+        unlockedCards.map { it.window }.chunked(CARD_COLUMNS).forEach { windowsOnOneRow ->
+            windowsOnOneRow.forEach { cardGrid.add(it).uniform().growX().fillY() }
+            repeat(CARD_COLUMNS - windowsOnOneRow.size) { cardGrid.add().uniform().growX() }
+            cardGrid.row()
         }
     }
 

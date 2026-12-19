@@ -35,6 +35,7 @@ internal class KillCardTable private constructor(
     killTitles: List<KillTitle>,
     familyWithCritBonus: EnemyFamily?,
     private val countKills: () -> Int,
+    private val isAlwaysVisible: Boolean,
     progressFill: Drawable
 ) {
 
@@ -43,7 +44,7 @@ internal class KillCardTable private constructor(
         top()
         defaults().spaceRight(TYPE_COLUMN_SPACING)
     }
-    private val titleProgressTable: TitleProgressTable = TitleProgressTable(killTitles, familyWithCritBonus, progressFill)
+    private val titleProgressTable = TitleProgressTable(killTitles, familyWithCritBonus, progressFill)
     val window: Window = createWindow(title)
 
     companion object {
@@ -53,6 +54,7 @@ internal class KillCardTable private constructor(
                                  KillTitle.getAllWithoutFamily(),
                                  null,
                                  { gameData.kills.getTotalKills() },
+                                 true,
                                  progressFill)
         }
 
@@ -62,6 +64,7 @@ internal class KillCardTable private constructor(
                                  KillTitle.getAllOf(family),
                                  family,
                                  { gameData.kills.getKillsOf(family) },
+                                 false,
                                  progressFill)
         }
     }
@@ -71,6 +74,10 @@ internal class KillCardTable private constructor(
         typeList.clearChildren()
         typeList.addTypesColumnByColumn(EnemyDatabase.getAllTypesOf(familyOfTypeList))
         titleProgressTable.populate()
+    }
+
+    fun isUnlocked(): Boolean {
+        return isAlwaysVisible || countKills.invoke() > 0
     }
 
     private fun Table.addTypesColumnByColumn(enemyTypes: List<EnemyType>) {
