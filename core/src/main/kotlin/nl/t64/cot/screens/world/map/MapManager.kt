@@ -33,6 +33,8 @@ import nl.t64.cot.sfx.TransitionPurpose
 import nl.t64.cot.subjects.ProfileObserver
 
 
+private const val RAIN_FADE_DURATION = 0.5f
+
 class MapManager : ProfileObserver {
 
     lateinit var currentMap: GameMap
@@ -138,6 +140,10 @@ class MapManager : ProfileObserver {
     /** Voor cutscenes: daar loopt de klok niet, dus één keer zetten na het starten van de bgs is genoeg. */
     fun updateRainVolume() {
         audioManager.adjustBgsVolumes(currentMap.getRainVolumeAdjustments())
+    }
+
+    fun fadeRainVolume() {
+        audioManager.fadeBgsVolumesInThread(currentMap.getRainVolumeAdjustments(), RAIN_FADE_DURATION)
     }
 
     fun setNextMapTitleNull() {

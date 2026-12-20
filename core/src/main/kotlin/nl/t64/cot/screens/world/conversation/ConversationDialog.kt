@@ -20,6 +20,7 @@ import ktx.collections.GdxArray
 import ktx.collections.toGdxArray
 import nl.t64.cot.Utils
 import nl.t64.cot.Utils.gameData
+import nl.t64.cot.Utils.mapManager
 import nl.t64.cot.Utils.profileManager
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
@@ -337,6 +338,7 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
 
         Utils.runWithDelay(Constant.FADE_DURATION) {
             takeTime.invoke()
+            mapManager.fadeRainVolume()
             gameData.party.fullRecover()
         }
         conversationObserver.notifyFade(duration = 1f, actionAfterFade = { continueConversation(nextId) })
@@ -419,6 +421,7 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
             endConversation(nextId)
             playSe(AudioEvent.SE_CLOCK_TICKING)
             takeTime.invoke()
+            mapManager.fadeRainVolume()
         }
         conversationObserver.notifyFade(duration = 4f)
     }

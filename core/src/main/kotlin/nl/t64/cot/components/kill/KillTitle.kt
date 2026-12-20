@@ -16,8 +16,8 @@ enum class KillTitle(
     CHAMPION("Champion", goal = 1000),
     HERO_OF_TIME("Hero of Time", goal = 2500),
 
-    SLIME_SQUASHER("Slime Squasher", goal = 20, EnemyFamily.SLIMES),
-    OOZE_POPPER("Ooze Popper", goal = 50, EnemyFamily.SLIMES),
+    SLIME_SLAYER("Slime Slayer", goal = 20, EnemyFamily.SLIMES),
+    JELLY_BUSTER("Jelly Buster", goal = 50, EnemyFamily.SLIMES),
     GOO_REAPER("Goo Reaper", goal = 100, EnemyFamily.SLIMES),
     SCOURGE_OF_SLIME("Scourge of Slime", goal = 200, EnemyFamily.SLIMES),
     OOZE_ANNIHILATOR("Ooze Annihilator", goal = 500, EnemyFamily.SLIMES),

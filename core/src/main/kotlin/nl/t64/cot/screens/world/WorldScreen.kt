@@ -370,7 +370,10 @@ class WorldScreen : Screen, ConversationObserver, BattleObserver {
         thread { profileManager.autoSaveAfterBattle(player.position) }
         player.resetInput()
         render(0f)
-        if (gameState == GameState.RUNNING) mapManager.continueAudio()
+        if (gameState == GameState.RUNNING) {
+            mapManager.continueAudio()
+            mapManager.updateBgsVolumes(player.position)
+        }
     }
 
     override fun onNotifyBattleLost(battleId: String) {

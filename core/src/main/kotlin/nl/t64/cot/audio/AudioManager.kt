@@ -3,6 +3,8 @@ package nl.t64.cot.audio
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.audio.Music
 import com.badlogic.gdx.audio.Sound
+import com.badlogic.gdx.math.MathUtils
+import com.badlogic.gdx.utils.TimeUtils
 import nl.t64.cot.Utils.mapManager
 import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.Utils.resourceManager
@@ -12,6 +14,8 @@ import kotlin.concurrent.thread
 import kotlin.math.max
 import kotlin.math.min
 
+
+private const val BGS_FADE_IN_DURATION = 3f
 
 class AudioManager {
 
@@ -146,6 +150,13 @@ class AudioManager {
             .forEach { it.adjustVolume(volumeAdjustments) }
     }
 
+    fun fadeBgsVolumesInThread(volumeAdjustments: Map<AudioEvent, Float>, duration: Float) {
+        if (!preferenceManager.isSoundOn) return
+        queuedBgs
+            .filter { it.key in volumeAdjustments.keys }
+            .forEach { it.value.fadeVolumeInThread(it.key.getAdjustedVolume(volumeAdjustments), duration) }
+    }
+
     fun handle(command: AudioCommand, event: AudioEvent) {
         when (command) {
             AudioCommand.BGM_PLAY_ONCE -> playBgm(event, false)
@@ -231,8 +242,8 @@ class AudioManager {
                 volume -= defaultVolume / Constant.FADE_DURATION * Gdx.graphics.deltaTime
                 bgmBgs.volume = max(volume, 0f)
             } else {
-                bgmBgs.volume = defaultVolume
                 bgmBgs.pause()
+                bgmBgs.volume = defaultVolume
             }
         }
     }
@@ -287,15 +298,7 @@ class AudioManager {
             bgs.isLooping = true
             bgs.volume = 0f
             bgs.play()
-            thread {
-                val duration = 3f
-                var volume = 0f
-                while (volume < event.volume) {
-                    volume += event.volume / duration * Gdx.graphics.deltaTime
-                    bgs.volume = min(volume, event.volume)
-                    Thread.sleep(5L)
-                }
-            }
+            bgs.fadeVolumeInThread(event.volume, BGS_FADE_IN_DURATION)
         } else {
             bgs.stop()
         }
@@ -335,13 +338,29 @@ class AudioManager {
 
     private fun Map.Entry<AudioEvent, Music>.adjustVolume(volumeAdjustments: Map<AudioEvent, Float>) {
         if (preferenceManager.isSoundOn) {
-            val adjustment: Float = volumeAdjustments[this.key] ?: 0f
-            val targetVolume: Float = this.key.volume + adjustment
-            val finalVolume: Float = max(0f, min(targetVolume, this.key.volume))
-
-            this.value.volume = finalVolume
+            this.value.volume = this.key.getAdjustedVolume(volumeAdjustments)
             this.value.play()
         }
+    }
+
+    private fun Music.fadeVolumeInThread(targetVolume: Float, duration: Float) {
+        val startVolume: Float = this.volume
+        val durationInMillis: Float = duration * 1000f
+        val startTime: Long = TimeUtils.millis()
+        thread {
+            var progress = 0f
+            while (progress < 1f) {
+                progress = min(TimeUtils.timeSinceMillis(startTime) / durationInMillis, 1f)
+                this.volume = MathUtils.lerp(startVolume, targetVolume, progress)
+                Thread.sleep(5L)
+            }
+        }
+    }
+
+    private fun AudioEvent.getAdjustedVolume(volumeAdjustments: Map<AudioEvent, Float>): Float {
+        val adjustment: Float = volumeAdjustments[this] ?: 0f
+        val targetVolume: Float = this.volume + adjustment
+        return max(0f, min(targetVolume, this.volume))
     }
 
 }
