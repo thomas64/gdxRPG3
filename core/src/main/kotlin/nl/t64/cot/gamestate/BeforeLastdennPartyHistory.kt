@@ -1,6 +1,5 @@
 package nl.t64.cot.gamestate
 
-import nl.t64.cot.Utils.gameData
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.skills.SkillItemId
 import nl.t64.cot.components.party.stats.StatItemId
@@ -9,15 +8,12 @@ import nl.t64.cot.constants.Constant
 
 object BeforeLastdennPartyHistory : PartyHistory() {
 
-    override fun replay() {
-        AfterHoneywoodPartyHistory.playThroughHoneywood()
+    override fun playUntilCheckpoint() {
+        AfterHoneywoodPartyHistory.playUntilCheckpoint()
         playAlvaRoad()
         helpHoneywoodInn()
         learnFromSwordmasterDeryk()
         trainLuana()
-        equipParty()
-        wearDownUsedGear()
-        gameData.party.fullRecover()
     }
 
     private fun playAlvaRoad() {
@@ -41,7 +37,7 @@ object BeforeLastdennPartyHistory : PartyHistory() {
         trainSkillAtAcademy("luana", SkillItemId.DIPLOMAT, 1)
     }
 
-    private fun equipParty() {
+    override fun equipParty() {
         equip(Constant.PLAYER_ID,
               "basic_sword", "basic_light_shield", "fine_fairy_ring", "fine_light_belt",
               "fine_light_helmet", "basic_light_shoulders", "basic_light_chest", "basic_light_cloak",
@@ -52,7 +48,7 @@ object BeforeLastdennPartyHistory : PartyHistory() {
               "basic_light_bracers", "basic_light_gloves", "basic_light_pants", "basic_light_boots")
     }
 
-    private fun wearDownUsedGear() {
+    override fun wearDownUsedGear() {
         wearDown(Constant.PLAYER_ID, InventoryGroup.WEAPON, 20)
         wearDown(Constant.PLAYER_ID, InventoryGroup.SHIELD, 7)
         wearDown("luana", InventoryGroup.WEAPON, 3)

@@ -1,6 +1,5 @@
 package nl.t64.cot.gamestate
 
-import nl.t64.cot.Utils.gameData
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.stats.StatItemId
 import nl.t64.cot.constants.Constant
@@ -8,14 +7,7 @@ import nl.t64.cot.constants.Constant
 
 object AfterHoneywoodPartyHistory : PartyHistory() {
 
-    override fun replay() {
-        playThroughHoneywood()
-        equipParty()
-        wearDownUsedGear()
-        gameData.party.fullRecover()
-    }
-
-    fun playThroughHoneywood() {
+    override fun playUntilCheckpoint() {
         playWithMozesAlone()
         playWithLuanaInParty()
         trainMozes()
@@ -40,7 +32,7 @@ object AfterHoneywoodPartyHistory : PartyHistory() {
         trainStat(Constant.PLAYER_ID, StatItemId.STRENGTH, 2)
     }
 
-    private fun equipParty() {
+    override fun equipParty() {
         equip(Constant.PLAYER_ID,
               "basic_sword", "basic_light_shield", "fine_fairy_ring", "fine_light_belt",
               "basic_light_helmet", "basic_light_shoulders", "basic_light_chest", "basic_light_cloak",
@@ -51,7 +43,7 @@ object AfterHoneywoodPartyHistory : PartyHistory() {
               "basic_light_bracers", "basic_light_gloves", "basic_light_pants", "basic_light_boots")
     }
 
-    private fun wearDownUsedGear() {
+    override fun wearDownUsedGear() {
         wearDown(Constant.PLAYER_ID, InventoryGroup.WEAPON, 7)
         wearDown(Constant.PLAYER_ID, InventoryGroup.SHIELD, 3)
         wearDown("luana", InventoryGroup.WEAPON, 11)

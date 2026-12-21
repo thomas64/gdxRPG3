@@ -18,7 +18,18 @@ import nl.t64.cot.resources.ConfigDataLoader
 
 abstract class PartyHistory {
 
-    abstract fun replay()
+    fun replay() {
+        playUntilCheckpoint()
+        equipParty()
+        wearDownUsedGear()
+        gameData.party.fullRecover()
+    }
+
+    abstract fun playUntilCheckpoint()
+
+    protected abstract fun equipParty()
+
+    protected abstract fun wearDownUsedGear()
 
     protected fun winBattles(vararg battleIds: String) {
         battleIds.forEach { winBattle(it) }
@@ -53,6 +64,11 @@ abstract class PartyHistory {
         val hero: HeroItem = gameData.heroes.getCertainHero(heroId)
         gameData.heroes.removeHero(heroId)
         gameData.party.addHero(hero)
+    }
+
+    protected fun moveHeroLeft(heroId: String, numberOfPlaces: Int) {
+        val hero: HeroItem = gameData.party.getCertainHero(heroId)
+        repeat(numberOfPlaces) { gameData.party.moveHeroLeft(hero) }
     }
 
     protected fun trainStat(heroId: String, statItemId: StatItemId, numberOfRanks: Int) {

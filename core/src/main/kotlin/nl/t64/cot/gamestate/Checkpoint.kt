@@ -9,7 +9,8 @@ enum class Checkpoint(
 ) {
 
     AFTER_HONEYWOOD("aftrhwd", AfterHoneywoodPartyHistory),
-    BEFORE_LASTDENN("b4lastdn", BeforeLastdennPartyHistory);
+    BEFORE_LASTDENN("b4lastdn", BeforeLastdennPartyHistory),
+    AFTER_LASTDENN("aftrltdn", AfterLastdennPartyHistory);
 
     companion object {
         fun findByProfileName(profileName: String): Checkpoint? {
