@@ -1,7 +1,7 @@
 {
   "quest_lastdenn_ryiah"  : {
     "name"   : "Ryiah",
-    "comment": "WARNING: phraseId 20 is used in a conv condition.",
+    "comment": "WARNING: phraseIds 20 and 25 are used in a conv condition.",
     "phrases": {
       "1" : {"text": ["Psst. You there, with the face that says \"bad ideas welcome\"."]},
       "2" : {"text": ["They threw me in this cell because they think I'm a witch."]},
@@ -10,13 +10,18 @@
       "5" : {"text": ["If you'll help me achieve that, perhaps I can use those witchy things to help you out in return."], "choices": [{"command": "KNOW_QUEST", "nextId": "6"}]},
       "6" : {
         "choices": [
-          {"condition": ["i_hero_reignald"], "text": "*Ask what she needs.*", "command": "ACCEPT_QUEST", "nextId": "7"},
-          {"condition": ["i_hero_!reignald"], "text": "*Ask what she needs.*", "command": "ACCEPT_QUEST", "nextId": "10"},
+          {"condition": ["i_n_0_==_item_key_lastdenn_jail", "i_hero_reignald"], "text": "*Ask what she needs.*", "command": "ACCEPT_QUEST", "nextId": "7"},
+          {"condition": ["i_n_0_==_item_key_lastdenn_jail", "i_hero_!reignald"], "text": "*Ask what she needs.*", "command": "ACCEPT_QUEST", "nextId": "10"},
+          {"condition": ["i_n_1_>=_item_key_lastdenn_jail"], "text": "*Tell her you already have the key to her cell.*", "command": "ACCEPT_QUEST", "nextId": "22"},
           {"text": "*No illegal prison break for you. Take your leave.*", "command": "AUTO_SAVE"}
         ]
       },
       "7" : {"face": "reignald", "name": "Reignald", "text": ["I signed the order for your arrest. Three men swore you were a witch. I did not question it."]},
-      "8" : {"face": "ryiah", "name": "Ryiah", "text": ["At least you say it to my face, Commander."]},
+      "8" : {
+        "face": "ryiah", "name": "Ryiah", "text": ["At least you say it to my face, Commander."], "choices": [
+          {"condition": ["_n_1_>=_item_key_lastdenn_jail"], "nextId": "24", "orElseId": "9"}
+        ]
+      },
       "9" : {"face": "reignald", "name": "Reignald", "text": ["I could order this cell opened. But the mayor's word is law here, and I swore to uphold it. If Mozes finds another way, I will not stand in it."]},
       "10": {"face": "ryiah", "name": "Ryiah", "text": ["A guard is off duty somewhere in the bar."]},
       "11": {"text": ["How do I know that? Because I'm a witch! I know things."]},
@@ -29,7 +34,15 @@
           {"condition": ["i_n_1_>=_item_key_lastdenn_jail"], "text": "->", "nextId": "21"}
         ]
       },
-      "21": {"text": ["Do you have the jail key? Are you serious? What are you waiting for?"], "choices": [{"command": "AUTO_SAVE", "nextId": "20"}]}
+      "21": {"text": ["Do you have the jail key? Are you serious? What are you waiting for?"], "choices": [{"command": "AUTO_SAVE", "nextId": "25"}]},
+      "22": {
+        "text": ["You already have it? I haven't even asked yet! Knowing things in advance is supposed to be my trick."], "choices": [
+          {"condition": ["_hero_reignald"], "nextId": "7", "orElseId": "23"}
+        ]
+      },
+      "23": {"face": "ryiah", "name": "Ryiah", "text": ["Then why are we still talking? You have a key, I have a lock. Let me out!"], "choices": [{"command": "AUTO_SAVE", "nextId": "25"}]},
+      "24": {"face": "reignald", "name": "Reignald", "text": ["The mayor's word is law here, and I swore to uphold it. I should take that key from Mozes. I will not."], "choices": [{"nextId": "23"}]},
+      "25": {"text": ["You're back, and I'm still in here. The key goes in the lock. No magic required."], "choices": [{"command": "AUTO_SAVE", "nextId": "25"}]}
     }
   },
   "drunken_lastdenn_guard": {
@@ -155,7 +168,7 @@
   },
   "ryiah_join"            : {
     "name"   : "Ryiah",
-    "startAt": [{"condition": ["_conv_quest_lastdenn_ryiah_==_20"], "startId": "10"}],
+    "startAt": [{"condition": ["_conv_quest_lastdenn_ryiah_==_20 | _conv_quest_lastdenn_ryiah_==_25"], "startId": "10"}],
     "phrases": {
       "1"   : {"text": ["Wait. Who are you? My new guard, or my new favorite person?"]},
       "2"   : {"text": ["Actually, do not answer. I am deciding you are my new favorite person."]},
