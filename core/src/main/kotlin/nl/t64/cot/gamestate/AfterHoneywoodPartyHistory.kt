@@ -9,12 +9,16 @@ import nl.t64.cot.constants.Constant
 object AfterHoneywoodPartyHistory : PartyHistory() {
 
     override fun replay() {
-        playWithMozesAlone()
-        playWithLuanaInParty()
-        trainMozes()
+        playThroughHoneywood()
         equipParty()
         wearDownUsedGear()
         gameData.party.fullRecover()
+    }
+
+    fun playThroughHoneywood() {
+        playWithMozesAlone()
+        playWithLuanaInParty()
+        trainMozes()
     }
 
     private fun playWithMozesAlone() {

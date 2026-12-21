@@ -4,6 +4,7 @@ import nl.t64.cot.Utils.gameData
 import nl.t64.cot.components.battle.EnemyContainer
 import nl.t64.cot.components.loot.Loot
 import nl.t64.cot.components.party.HeroItem
+import nl.t64.cot.components.party.REWARD_FOR_ALL
 import nl.t64.cot.components.party.abilities.AbilityItemId
 import nl.t64.cot.components.party.inventory.InventoryDatabase
 import nl.t64.cot.components.party.inventory.InventoryGroup
@@ -38,8 +39,14 @@ abstract class PartyHistory {
     }
 
     protected fun receiveSpellRewardOf(lootId: String) {
-        val player: HeroItem = gameData.party.getPlayer()
-        getLootFromConfig(lootId).content.keys.forEach { player.learn(AbilityItemId.valueOf(it.uppercase()), 0) }
+        getLootFromConfig(lootId).content.forEach { (spellId, amount) ->
+            val spell: AbilityItemId = AbilityItemId.valueOf(spellId.uppercase())
+            if (amount == REWARD_FOR_ALL) {
+                gameData.party.getAllHeroesAlive().forEach { it.learn(spell, 0) }
+            } else {
+                gameData.party.getPlayer().learn(spell, 0)
+            }
+        }
     }
 
     protected fun recruit(heroId: String) {
@@ -58,6 +65,14 @@ abstract class PartyHistory {
             }
             hero.doUpgrade(stat, xpCost)
         }
+    }
+
+    protected fun trainSkillAtAcademy(heroId: String, skillItemId: SkillItemId, numberOfRanks: Int) {
+        trainSkill(heroId, skillItemId, numberOfRanks) { it.getXpCostForNextRank() }
+    }
+
+    protected fun trainSkillWithoutTeacher(heroId: String, skillItemId: SkillItemId, numberOfRanks: Int) {
+        trainSkill(heroId, skillItemId, numberOfRanks) { it.getSelfXpCostForNextRank() }
     }
 
     protected fun equip(heroId: String, vararg itemIds: String) {
@@ -85,6 +100,20 @@ abstract class PartyHistory {
         gameData.party.gainXp(enemies.getTotalXp())
         enemies.getAll().forEach { it.takeDamage(it.currentHp) }
         gameData.kills.registerDefeated(enemies.getAll())
+    }
+
+    private fun trainSkill(
+        heroId: String, skillItemId: SkillItemId, numberOfRanks: Int, getXpCostOf: (SkillItem) -> Int
+    ) {
+        val hero: HeroItem = gameData.party.getCertainHero(heroId)
+        val skill: SkillItem = hero.getSkillById(skillItemId)
+        repeat(numberOfRanks) {
+            val xpCost: Int = getXpCostOf.invoke(skill)
+            check(hero.hasEnoughXpFor(xpCost)) {
+                "${hero.name} has ${hero.xpPoints} XP, too little to train ${skill.name} for $xpCost XP."
+            }
+            hero.doUpgrade(skill, xpCost)
+        }
     }
 
     private fun getLootFromConfig(lootId: String): Loot {

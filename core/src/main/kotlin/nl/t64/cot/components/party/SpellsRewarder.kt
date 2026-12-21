@@ -10,7 +10,7 @@ import nl.t64.cot.components.party.abilities.AbilityDatabase
 import nl.t64.cot.components.party.abilities.AbilityItemId
 
 
-private const val REWARD_FOR_ALL = 99
+const val REWARD_FOR_ALL = 99
 
 object SpellsRewarder {
 

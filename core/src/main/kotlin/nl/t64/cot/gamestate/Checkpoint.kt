@@ -8,7 +8,8 @@ enum class Checkpoint(
     private val partyHistory: PartyHistory
 ) {
 
-    AFTER_HONEYWOOD("aftrhwd", AfterHoneywoodPartyHistory);
+    AFTER_HONEYWOOD("aftrhwd", AfterHoneywoodPartyHistory),
+    BEFORE_LASTDENN("b4lastdn", BeforeLastdennPartyHistory);
 
     companion object {
         fun findByProfileName(profileName: String): Checkpoint? {

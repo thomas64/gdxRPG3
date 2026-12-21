@@ -920,6 +920,10 @@ battles: {
 		class: nl.t64.cot.components.battle.BattleProgress
 		wantsToFight: false
 	}
+	alva_battle_02: {
+		class: nl.t64.cot.components.battle.BattleProgress
+		wantsToFight: false
+	}
 	alva_battle_03: {
 		class: nl.t64.cot.components.battle.BattleProgress
 		wantsToFight: false
