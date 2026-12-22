@@ -104,6 +104,7 @@
       "weapon"   : "basic_sword",
       "shield"   : "basic_medium_shield",
       "chest"    : "basic_medium_chest",
+      "belt"     : "basic_medium_belt",
       "pants"    : "basic_medium_pants",
       "boots"    : "basic_medium_boots",
       "accessory": "gold_pouch_40"

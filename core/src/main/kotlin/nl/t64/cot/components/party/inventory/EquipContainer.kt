@@ -24,11 +24,12 @@ class EquipContainer() {
         Pair(InventoryGroup.BOOTS.name, null),
         Pair(InventoryGroup.ACCESSORY.name, null))
 
-    @ConstructorProperties("weapon", "shield", "chest", "cloak", "pants", "boots", "accessory")
+    @ConstructorProperties("weapon", "shield", "chest", "cloak", "belt", "pants", "boots", "accessory")
     constructor(weaponId: String?,
                 shieldId: String?,
                 chestId: String?,
                 cloakId: String?,
+                beltId: String?,
                 pantsId: String?,
                 bootsId: String?,
                 accessoryId: String?) : this() {
@@ -36,6 +37,7 @@ class EquipContainer() {
         shieldId?.let { this.equipment[InventoryGroup.SHIELD.name] = InventoryDatabase.createInventoryItem(it) }
         chestId?.let { this.equipment[InventoryGroup.CHEST.name] = InventoryDatabase.createInventoryItem(it) }
         cloakId?.let { this.equipment[InventoryGroup.CLOAK.name] = InventoryDatabase.createInventoryItem(it) }
+        beltId?.let { this.equipment[InventoryGroup.BELT.name] = InventoryDatabase.createInventoryItem(it) }
         pantsId?.let { this.equipment[InventoryGroup.PANTS.name] = InventoryDatabase.createInventoryItem(it) }
         bootsId?.let { this.equipment[InventoryGroup.BOOTS.name] = InventoryDatabase.createInventoryItem(it) }
         accessoryId?.let { this.equipment[InventoryGroup.ACCESSORY.name] = InventoryDatabase.createInventoryItem(it) }
