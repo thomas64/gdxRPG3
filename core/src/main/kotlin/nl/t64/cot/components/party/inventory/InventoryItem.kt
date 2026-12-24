@@ -311,18 +311,34 @@ data class InventoryItem(
 
     fun createMessageFailToDequip(dependantItem: InventoryItem): String {
         return """
-            Cannot unequip the $name.
-            The ${dependantItem.name} depends on it.""".trimIndent()
+            Cannot unequip $name.
+            ${dependantItem.name} depends on it.""".trimIndent()
     }
 
     fun createMessageFailToReplace(): String {
-        return "First unequip the $name."
+        return "First unequip $name."
     }
 
     fun createMessageFailToEquipTwoHanded(otherItem: InventoryItem): String {
         return """
-            Cannot equip the $name.
-            First unequip the ${otherItem.name}.""".trimIndent()
+            Cannot equip $name.
+            First unequip ${otherItem.name}.""".trimIndent()
+    }
+
+    fun createQuestionToReplace(incompatibleItem: InventoryItem): String {
+        val twoHandedWeapon: InventoryItem = if (isTwoHanded) this else incompatibleItem
+        return """
+            ${twoHandedWeapon.name} requires two hands.
+
+            Replace ${incompatibleItem.name}
+            with $name?""".trimIndent()
+    }
+
+    fun createQuestionToAlsoUnequip(shield: InventoryItem): String {
+        return """
+            $name requires two hands.
+
+            Also unequip ${shield.name}?""".trimIndent()
     }
 
     fun getRangeText(): String {

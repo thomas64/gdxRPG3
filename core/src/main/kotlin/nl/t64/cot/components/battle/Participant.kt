@@ -218,6 +218,8 @@ class Participant(
         return (maximumAP + carryOverAp - apDebt).coerceIn(0, AP_CAP)
     }
 
+    // todo, this crashes when the inventory is full: autoSetItem() finds no empty slot for the weapon.
+    //  possible solutions: keep the weapon equipped, or drop it on the map as a sparkle after the battle.
     private fun dequipDisallowedWeapon() {
         val hero = character as HeroItem
         hero.getInventoryItem(InventoryGroup.WEAPON)?.let { weapon ->

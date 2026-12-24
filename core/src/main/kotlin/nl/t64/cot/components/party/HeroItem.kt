@@ -221,6 +221,21 @@ class HeroItem(
             .firstOrNull()
     }
 
+    fun getReplaceableItemIncompatibleWith(inventoryItem: InventoryItem): InventoryItem? {
+        return getEquippedItemIncompatibleWith(inventoryItem)
+            ?.takeIf { createMessageIfHeroIsDead() == null }
+            ?.takeIf { createMessageIfHeroHasNotEnoughFor(inventoryItem) == null }
+    }
+
+    fun createQuestionToUnequip(incompatibleItem: InventoryItem, newItem: InventoryItem): String {
+        val isReplacingCurrentItemToo: Boolean = getInventoryItem(newItem.group) != null
+        return if (isReplacingCurrentItemToo) {
+            newItem.createQuestionToAlsoUnequip(incompatibleItem)
+        } else {
+            newItem.createQuestionToReplace(incompatibleItem)
+        }
+    }
+
     private fun createMessageIfNotAbleToDequip(enhancerItem: InventoryItem, statItemId: StatItemId): List<String> {
         return inventory.getItemsWithMinimalOf(statItemId)
             .filter { isMinimalToHigh(statItemId, it, enhancerItem) }
@@ -234,23 +249,17 @@ class HeroItem(
     }
 
     private fun createMessageIfWeaponAndShieldAreNotCompatible(inventoryItem: InventoryItem): String? {
+        return getEquippedItemIncompatibleWith(inventoryItem)
+            ?.let { equippedItem -> inventoryItem.createMessageFailToEquipTwoHanded(equippedItem) }
+    }
+
+    private fun getEquippedItemIncompatibleWith(inventoryItem: InventoryItem): InventoryItem? {
         return when {
             inventoryItem.name.contains("Unequip") -> null
-            inventoryItem.isTwoHanded -> createMessageIfShieldIsEquipped(inventoryItem)
-            inventoryItem.isShield -> createMessageIfEquippedWeaponIsTwoHanded(inventoryItem)
+            inventoryItem.isTwoHanded -> getInventoryItem(InventoryGroup.SHIELD)
+            inventoryItem.isShield -> getInventoryItem(InventoryGroup.WEAPON)?.takeIf { it.isTwoHanded }
             else -> null
         }
-    }
-
-    private fun createMessageIfShieldIsEquipped(twoHandedWeapon: InventoryItem): String? {
-        return inventory.getInventoryItem(InventoryGroup.SHIELD)
-            ?.let { shieldItem -> twoHandedWeapon.createMessageFailToEquipTwoHanded(shieldItem) }
-    }
-
-    private fun createMessageIfEquippedWeaponIsTwoHanded(shieldItem: InventoryItem): String? {
-        return inventory.getInventoryItem(InventoryGroup.WEAPON)
-            ?.takeIf { it.isTwoHanded }
-            ?.let { twoHandedWeapon -> shieldItem.createMessageFailToEquipTwoHanded(twoHandedWeapon) }
     }
 
     fun createMessageIfHeroHasNotEnoughFor(inventoryItem: InventoryItem): String? {

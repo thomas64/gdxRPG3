@@ -1,6 +1,12 @@
 package nl.t64.cot.screens.inventory.inventoryslot
 
 import nl.t64.cot.Utils.gameData
+import nl.t64.cot.audio.AudioEvent
+import nl.t64.cot.audio.stopSe
+import nl.t64.cot.components.party.inventory.InventoryGroup
+import nl.t64.cot.components.party.inventory.InventoryItem
+import nl.t64.cot.screens.dialog.MessageDialog
+import nl.t64.cot.screens.dialog.QuestionDialog
 import nl.t64.cot.screens.inventory.InventoryUtils
 import nl.t64.cot.screens.inventory.itemslot.InventoryImage
 import nl.t64.cot.screens.inventory.itemslot.ItemSlot
@@ -29,20 +35,81 @@ internal class InventorySlotTaker(private val selector: ItemSlotSelector) {
 
     private fun tryPutInventorySlotToEquipSlot(candidateItem: InventoryImage) {
         this.candidateItem = candidateItem
-        InventoryUtils.getScreenUI()
-            .getEquipSlotsTables()
-            .getCurrentEquipSlots()
-            .getPossibleSlotOfGroup(candidateItem.inventoryGroup)
-            ?.let { exchangeWithEquipSlotOfSameInventoryGroup(it) }
+        getPossibleEquipSlotOfGroup(candidateItem.inventoryGroup)
+            ?.let { exchangeOrAskToReplaceIncompatibleItem(it) }
+    }
+
+    private fun exchangeOrAskToReplaceIncompatibleItem(targetSlot: ItemSlot) {
+        getPossibleEquipSlotOfIncompatibleItem()
+            ?.let { tryAskToReplaceIncompatibleItem(it, targetSlot) }
+            ?: exchangeWithEquipSlotOfSameInventoryGroup(targetSlot)
+    }
+
+    private fun getPossibleEquipSlotOfIncompatibleItem(): ItemSlot? {
+        return InventoryUtils.getSelectedHero()
+            .getReplaceableItemIncompatibleWith(candidateItem.inventoryItem)
+            ?.let { getPossibleEquipSlotOfGroup(it.group) }
+    }
+
+    private fun tryAskToReplaceIncompatibleItem(incompatibleSlot: ItemSlot, targetSlot: ItemSlot) {
+        getPossibleInventorySlotForIncompatibleItem(targetSlot)
+            ?.let { askToReplaceIncompatibleItem(incompatibleSlot, it, targetSlot) }
+            ?: MessageDialog("Inventory is full.").show(sourceSlot.stage, AudioEvent.SE_MENU_ERROR)
+    }
+
+    private fun getPossibleInventorySlotForIncompatibleItem(targetSlot: ItemSlot): ItemSlot? {
+        val isSourceSlotNeededForCurrentItem: Boolean = targetSlot.hasItem()
+        return if (isSourceSlotNeededForCurrentItem) {
+            InventoryUtils.getScreenUI().getInventorySlotsTable().getPossibleEmptySlot()
+        } else {
+            sourceSlot
+        }
+    }
+
+    private fun askToReplaceIncompatibleItem(incompatibleSlot: ItemSlot,
+                                             inventorySlot: ItemSlot,
+                                             targetSlot: ItemSlot
+    ) {
+        val incompatibleItem: InventoryItem = incompatibleSlot.getCertainInventoryImage().inventoryItem
+        val question: String = InventoryUtils.getSelectedHero()
+            .createQuestionToUnequip(incompatibleItem, candidateItem.inventoryItem)
+        QuestionDialog(question) {
+            stopSe(AudioEvent.SE_MENU_CONFIRM)
+            replaceIncompatibleItem(incompatibleSlot, inventorySlot, targetSlot)
+        }.show(sourceSlot.stage, AudioEvent.SE_CONVERSATION_NEXT, 0, 0.5f)
+    }
+
+    private fun replaceIncompatibleItem(incompatibleSlot: ItemSlot,
+                                        inventorySlot: ItemSlot,
+                                        targetSlot: ItemSlot) {
+        takeFromSourceSlot {
+            val incompatibleItem: InventoryImage = incompatibleSlot.getCertainInventoryImage()
+            incompatibleSlot.clearStack()
+            inventorySlot.putInSlot(incompatibleItem)
+            ItemSlotsExchanger(candidateItem, sourceSlot, targetSlot).exchange()
+        }
     }
 
     private fun exchangeWithEquipSlotOfSameInventoryGroup(targetSlot: ItemSlot) {
+        takeFromSourceSlot {
+            ItemSlotsExchanger(candidateItem, sourceSlot, targetSlot).exchange()
+        }
+    }
+
+    private fun takeFromSourceSlot(addToTarget: () -> Unit) {
         sourceSlot.deselect()
         gameData.inventory.updateQuestsOnceAfter {
             sourceSlot.clearStack()
-            ItemSlotsExchanger(candidateItem, sourceSlot, targetSlot).exchange()
+            addToTarget.invoke()
         }
         selector.setNewSelectedByIndex(sourceSlot.index)
+    }
+
+    private fun getPossibleEquipSlotOfGroup(inventoryGroup: InventoryGroup): ItemSlot? {
+        return InventoryUtils.getScreenUI()
+            .getEquipSlotsTables()
+            .getCurrentEquipSlots()
+            .getPossibleSlotOfGroup(inventoryGroup)
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

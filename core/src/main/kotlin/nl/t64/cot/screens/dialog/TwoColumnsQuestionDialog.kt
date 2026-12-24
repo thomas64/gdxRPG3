@@ -44,12 +44,17 @@ private fun Triple<String, String, String>.toDialogTable(): Table {
     val label3: TypingLabel = createLabelWithTextEffects(this.third, Align.center)
 
     label1.name = "label1"
+    val hasSecondColumn: Boolean = this.second.isNotBlank()
 
     return Table().apply {
         padTop(20f)
         padLeft(15f)
-        add(label1).top()
-        add(label2).top().row()
+        if (hasSecondColumn) {
+            add(label1).top()
+            add(label2).top().row()
+        } else {
+            add(label1).colspan(2).row()
+        }
         add(label3).colspan(2).padTop(-10f)
     }
 }

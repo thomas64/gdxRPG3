@@ -23,9 +23,13 @@ class WeaponAction(
 ) {
     private val character: Character = currentParticipant.character
     private val hero: HeroItem = character as HeroItem
+    private val isSwitchingFree: Boolean = switchWeaponAp == 0
+    private val incompatibleItemToUnequip: InventoryItem? =
+        if (isSwitchingFree) hero.getReplaceableItemIncompatibleWith(selectedEquipment.inventoryItem) else null
 
     fun isUnableToEquip(): String? {
-        return hero.createMessageIfNotAbleToEquip(selectedEquipment.inventoryItem)
+        return createMessageIfNotAbleToEquip()
+            ?: createMessageIfNoRoomToUnequip()
             ?: createMessageIfCostingTooMuchAp()
     }
 
@@ -38,11 +42,12 @@ class WeaponAction(
     }
 
     fun handle() {
-        return when (selectedEquipment.group) {
+        when (selectedEquipment.group) {
             InventoryGroup.WEAPON -> handleWeapon()
             InventoryGroup.SHIELD -> handleShield()
             else -> throw IllegalArgumentException("Invalid inventory group: ${selectedEquipment.group}")
         }
+        incompatibleItemToUnequip?.let { unequip(it.group, it) }
     }
 
     private fun createConfirmationMessageWeapon(): Triple<String, String, String> {
@@ -106,6 +111,25 @@ class WeaponAction(
         currentItem?.let { gameData.inventory.autoSetItem(it) }
     }
 
+    private fun createMessageIfNotAbleToEquip(): String? {
+        return when (incompatibleItemToUnequip) {
+            null -> hero.createMessageIfNotAbleToEquip(selectedEquipment.inventoryItem)
+            else -> null
+        }
+    }
+
+    private fun createMessageIfNoRoomToUnequip(): String? {
+        val isInventoryFull: Boolean = gameData.inventory.findFirstEmptySlotIndex() == null
+        return if (isEmptySlotNeeded() && isInventoryFull) "Inventory is full." else null
+    }
+
+    private fun isEmptySlotNeeded(): Boolean {
+        val isOnlyUnequipping: Boolean = selectedEquipment.name.contains("Unequip")
+        val isReplacingTwoItems: Boolean = incompatibleItemToUnequip != null
+            && hero.getInventoryItem(selectedEquipment.group) != null
+        return isOnlyUnequipping || isReplacingTwoItems
+    }
+
     private fun createMessageIfCostingTooMuchAp(): String? {
         return when {
             currentParticipant.currentAP < switchWeaponAp -> "Not enough AP!"
@@ -163,9 +187,9 @@ class WeaponAction(
                 |__${newUnderscores.dropLast(2)}
             """.trimIndent().trimMargin(marginPrefix = ">"),
                       """
-
-                Equip?${getApCostText()}
-            """.trimIndent())
+                |
+                |${createEquipQuestion()}
+            """.trimMargin())
     }
 
     private fun InventoryItem.equipWeapon(): Triple<String, String, String> {
@@ -184,11 +208,11 @@ class WeaponAction(
             """.trimIndent().trimMargin(marginPrefix = ">"),
                       "",
                       """
-
-                $underscores
-
-                Equip?${getApCostText()}
-            """.trimIndent())
+                |
+                |$underscores
+                |
+                |${createEquipQuestion()}
+            """.trimMargin())
     }
 
     private fun InventoryItem.listWeaponSpecs(prefix: String = ""): String {
@@ -261,9 +285,9 @@ class WeaponAction(
                 |__${newUnderscores.dropLast(2)}
             """.trimIndent().trimMargin(marginPrefix = ";"),
                       """
-
-                Equip?${getApCostText()}
-            """.trimIndent())
+                |
+                |${createEquipQuestion()}
+            """.trimMargin())
     }
 
     private fun InventoryItem.equipShield(): Triple<String, String, String> {
@@ -275,11 +299,11 @@ class WeaponAction(
             """.trimIndent().trimMargin(),
                       "",
                       """
-
-                $underscores
-
-                Equip?${getApCostText()}
-            """.trimIndent())
+                |
+                |$underscores
+                |
+                |${createEquipQuestion()}
+            """.trimMargin())
     }
 
     private fun InventoryItem.listShieldSpecs(prefix: String = ""): String {
@@ -292,8 +316,14 @@ class WeaponAction(
             """.trim()
     }
 
+    private fun createEquipQuestion(): String {
+        return incompatibleItemToUnequip
+            ?.let { hero.createQuestionToUnequip(it, selectedEquipment.inventoryItem) }
+            ?: "Equip?${getApCostText()}"
+    }
+
     private fun getApCostText(): String {
-        return if (switchWeaponAp == 0) "" else " ($SWITCH_WEAPON_AP AP)"
+        return if (isSwitchingFree) "" else " ($SWITCH_WEAPON_AP AP)"
     }
 
     private fun InventoryItem.hasWeaponTriangleAdvantage(enemyWeapon: InventoryItem): Boolean {

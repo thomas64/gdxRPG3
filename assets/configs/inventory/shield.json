@@ -5,7 +5,7 @@
     "sort"       : 50099,
     "skill"      : "SHIELD",
     "price"      : 21,
-    "durability" : 8,
+    "durability" : 5,
     "min_stamina": 4,
     "protection" : 1,
     "defense"    : 10,
