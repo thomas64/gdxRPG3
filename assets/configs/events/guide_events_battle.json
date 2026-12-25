@@ -37,8 +37,8 @@
       "",
       "The Stealth skill reduces the AP cost to escape battle lock.",
       "",
-      "Swapping while in battle lock or swapping with",
-      "someone who is in battle lock is not possible."
+      "Swapping places while in battle lock or swapping places",
+      "with someone who is in battle lock is not possible."
     ]
   },
   "guide_event_battle_ap"                   : {

@@ -68,7 +68,6 @@ class BattleMenuManager(
     private val actionSpecialTargetListener = SelectTargetListener(targetSelection, ::aTargetIsSelectedForSpecial, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val actionMoveListener = SelectMoveListener(battleField::moveHeroLeft, battleField::moveHeroRight, menuHandlers.confirmMovement, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val stealthMovementListener = SelectMoveListener(battleField::moveHeroLeftWithStealth, battleField::moveHeroRightWithStealth, menuHandlers.confirmStealthMovement, battleField::cancelMovement, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
-    private val actionSwapListener = SelectHeroListener(menuHandlers.trySwapWith, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val actionDelayListener = SelectDelayListener(menuHandlers.delayTurnConfirmed, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val preBattlePotionListener = SelectPotionListener(::aPotionIsSelectedInPreBattle, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
     private val actionPotionListener = SelectPotionListener(menuHandlers.showConfirmPotionDialog, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
@@ -215,11 +214,6 @@ class BattleMenuManager(
     private fun showHeroTable(selectHeroListener: SelectHeroListener) {
         val heroTable: Table = menuBuilder.createButtonTableHero(turnManager.getOnlyHeroes(), heroMenuIndex)
         showTable(heroTable, selectHeroListener)
-    }
-
-    private fun showSwapTable() {
-        val allies: List<Participant> = battleField.getSwappableAlliesOfActingHero()
-        showTable(menuBuilder.createButtonTableHero(allies, 0), actionSwapListener)
     }
 
     private fun showDelayTable() {
@@ -380,7 +374,6 @@ class BattleMenuManager(
         val specialApLabel: String = participant.getCheapestSpecialAp().toApLabel()
 
         val canMove: Boolean = battleField.getModifiedApForHero() > 0 && currentAp >= MOVE_AP
-        val canSwap: Boolean = currentAp >= SWAP_AP && battleField.getSwappableAlliesOfActingHero().isNotEmpty()
         val canSwitchEquipment: Boolean = currentAp >= SWITCH_WEAPON_AP
         val canDrinkPotion: Boolean = currentAp >= POTION_AP
         val canDelayTurn: Boolean = currentAp >= 1 && getParticipantsToWaitFor().isNotEmpty()
@@ -393,7 +386,6 @@ class BattleMenuManager(
             BattleMenuOption(ATTACK,       attackApLabel,          canAttack,          { openSubMenuFromMainMenu(::showAttackTable) }),
             BattleMenuOption("Special",    specialApLabel,         canUseSpecial,      { openSubMenuFromMainMenu(::showSpecialTable) }),
             BattleMenuOption(MOVE,         "1+ AP",                canMove,            { openSubMenuFromMainMenu(::showMoveTable) }),
-            BattleMenuOption("Swap",       "$SWAP_AP AP",          canSwap,            { openSubMenuFromMainMenu(::showSwapTable) }),
             BattleMenuOption("Equipment",  "$SWITCH_WEAPON_AP AP", canSwitchEquipment, { openSubMenuFromMainMenu(::showActionWeaponTable) }),
             BattleMenuOption("Potion",     "$POTION_AP AP",        canDrinkPotion,     { openSubMenuFromMainMenu { showPotionTable(actionPotionListener) } }),
             BattleMenuOption("Delay turn", "",                     canDelayTurn,       { openSubMenuFromMainMenu(::showDelayTable) }),

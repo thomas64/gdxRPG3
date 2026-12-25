@@ -179,20 +179,6 @@ class BattleDialogManager(
         }
     }
 
-    fun swapOrShowError(
-        swapAction: SwapAction,
-        onConfirmed: (SwapAction) -> Unit
-    ) {
-        val unableToSwapMessage: String? = swapAction.isUnable()
-        if (unableToSwapMessage != null) {
-            val dialog = MessageDialog(unableToSwapMessage)
-            dialog.show(stage, AudioEvent.SE_MENU_ERROR)
-        } else {
-            playSe(AudioEvent.SE_MENU_CONFIRM)
-            onConfirmed.invoke(swapAction)
-        }
-    }
-
     fun pushOnOrShowError(
         onConfirmed: (PushOnAction) -> Unit
     ) {

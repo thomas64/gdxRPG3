@@ -1,6 +1,7 @@
 package nl.t64.cot.components.battle
 
 import nl.t64.cot.components.party.skills.SkillItemId
+import kotlin.math.sign
 
 
 const val BATTLE_FIELD_SIZE = 20
@@ -11,6 +12,7 @@ class BattleGrid(participants: List<Participant>) {
     val heroSpaces: MutableList<Participant?> = MutableList(BATTLE_FIELD_SIZE) { null }
     val enemySpaces: MutableList<Participant?> = MutableList(BATTLE_FIELD_SIZE) { null }
     var startingSpace: Int = -1; private set
+    private var heroSpacesAtStart: List<Participant?> = emptyList()
 
     init {
         val heroParticipants: List<Participant> = participants.filter { it.isHero }
@@ -34,6 +36,15 @@ class BattleGrid(participants: List<Participant>) {
 
     fun setStartingSpace(index: Int) {
         startingSpace = index
+        heroSpacesAtStart = heroSpaces.toList()
+    }
+
+    fun restoreHeroSpacesAtStart() {
+        heroSpacesAtStart.forEachIndexed { index, participant -> heroSpaces[index] = participant }
+    }
+
+    fun getHeroesMovedSinceStart(): List<Participant> {
+        return heroSpaces.filterIndexed { index, hero -> hero != heroSpacesAtStart[index] }.filterNotNull()
     }
 
     fun getEffectiveStartingSpace(currentIndex: Int): Int {
@@ -65,15 +76,9 @@ class BattleGrid(participants: List<Participant>) {
     }
 
     fun moveHeroToSpace(hero: Participant, newSpace: Int) {
-        heroSpaces[heroSpaces.indexOf(hero)] = null
-        heroSpaces[newSpace] = hero
-    }
-
-    fun swapHeroes(hero: Participant, ally: Participant) {
-        val heroSpace: Int = heroSpaces.indexOf(hero)
-        val allySpace: Int = heroSpaces.indexOf(ally)
-        heroSpaces[heroSpace] = ally
-        heroSpaces[allySpace] = hero
+        val oldSpace: Int = heroSpaces.indexOf(hero)
+        heroSpaces[oldSpace] = null
+        placeHeroAndShiftAllies(hero, newSpace, shiftDirection = (oldSpace - newSpace).sign)
     }
 
     fun moveEnemyToSpace(enemy: Participant, newSpace: Int) {
@@ -88,6 +93,14 @@ class BattleGrid(participants: List<Participant>) {
     fun removeDeadParticipants() {
         heroSpaces.removeDeadParticipants()
         enemySpaces.removeDeadParticipants()
+    }
+
+    private fun placeHeroAndShiftAllies(hero: Participant, space: Int, shiftDirection: Int) {
+        val ally: Participant? = heroSpaces[space]
+        heroSpaces[space] = hero
+        if (ally != null) {
+            placeHeroAndShiftAllies(ally, space + shiftDirection, shiftDirection)
+        }
     }
 
     private fun Participant.getRandomizedStealth(): Double {

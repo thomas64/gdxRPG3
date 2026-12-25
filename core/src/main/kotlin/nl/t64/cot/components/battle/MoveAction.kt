@@ -5,6 +5,8 @@ import nl.t64.cot.audio.playSe
 import kotlin.math.abs
 
 
+const val SWAP_AP: Int = 1
+
 class MoveAction(
     private val battleField: BattleField,
     private val currentParticipant: Participant,
@@ -13,6 +15,7 @@ class MoveAction(
     private val startingSpace: Int = battleField.startingSpace
     private val penaltyAP: Int = battleField.getPenaltyApForHero()
     private val difference: Int = abs(currentSpace - startingSpace) + penaltyAP
+    private val shiftedAllies: List<Participant> = battleField.getShiftedAllies()
 
     fun didCharacterRemainOnTheSameSpace(): Boolean {
         if (difference - penaltyAP == 0) {
@@ -26,6 +29,7 @@ class MoveAction(
     fun handle() {
         playSe(AudioEvent.SE_MENU_CONFIRM)
         currentParticipant.currentAP -= difference
+        shiftedAllies.forEach { it.payApLater(SWAP_AP) }
         battleField.setStartingSpace()
     }
 

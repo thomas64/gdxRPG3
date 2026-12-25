@@ -3,6 +3,7 @@ package nl.t64.cot.components.battle
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
 import kotlin.math.abs
+import kotlin.math.sign
 
 
 class BattleField(
@@ -16,6 +17,7 @@ class BattleField(
     val heroSpaces: MutableList<Participant?> get() = grid.heroSpaces
     val enemySpaces: MutableList<Participant?> get() = grid.enemySpaces
     val startingSpace: Int get() = grid.startingSpace
+    var swappableSpaces: List<Int> = emptyList(); private set
 
     fun resetStartingSpace() {
         grid.resetStartingSpace()
@@ -23,21 +25,16 @@ class BattleField(
 
     fun setStartingSpace() {
         grid.setStartingSpace(getSpaceIndexOfCurrentParticipant())
+        swappableSpaces = heroSpaces.indices.filter { !isFreeToMoveTo(it) && canSwapAt(it) }
     }
 
     fun cancelMovement() {
         if (grid.startingSpace == -1) return
-        grid.moveHeroToSpace(currentParticipant.invoke(), grid.startingSpace)
+        grid.restoreHeroSpacesAtStart()
     }
 
-    // Heroes that are locked in battle can't swap, neither the acting hero nor the ally.
-    fun getSwappableAlliesOfActingHero(): List<Participant> {
-        if (currentParticipant.invoke().isLockedInBattle()) return emptyList()
-        return getTargetableAlliesNextToActingHero().filterNot { it.isLockedInBattle() }
-    }
-
-    fun swapActingHeroWith(ally: Participant) {
-        grid.swapHeroes(currentParticipant.invoke(), ally)
+    fun getShiftedAllies(): List<Participant> {
+        return grid.getHeroesMovedSinceStart().filter { it != currentParticipant.invoke() }
     }
 
     fun removeFledHero(hero: Participant) {
@@ -64,19 +61,19 @@ class BattleField(
     }
 
     fun moveHeroRight() {
-        moveHeroRightWithin(getModifiedApForHero())
+        moveHeroRightWithin(getModifiedApForHero(), ::isFreeOrSwappable)
     }
 
     fun moveHeroLeft() {
-        moveHeroLeftWithin(getModifiedApForHero())
+        moveHeroLeftWithin(getModifiedApForHero(), ::isFreeOrSwappable)
     }
 
     fun moveHeroRightWithStealth() {
-        moveHeroRightWithin(getFreeStealthStepsForHero())
+        moveHeroRightWithin(getFreeStealthStepsForHero(), ::isFreeToMoveTo)
     }
 
     fun moveHeroLeftWithStealth() {
-        moveHeroLeftWithin(getFreeStealthStepsForHero())
+        moveHeroLeftWithin(getFreeStealthStepsForHero(), ::isFreeToMoveTo)
     }
 
     fun getModifiedApForHero(): Int {
@@ -140,28 +137,46 @@ class BattleField(
         return enemyAi.possibleGetHeroTargetAndMove()
     }
 
-    private fun moveHeroRightWithin(range: Int) {
+    private fun moveHeroRightWithin(range: Int, canStopAt: (Int) -> Boolean) {
         val currentIndex: Int = getSpaceIndexOfCurrentParticipant()
         val upperBound: Int = minOf(startingSpace + 1 + range, BATTLE_FIELD_SIZE)
         val allSpacesFromHere: IntProgression = currentIndex + 1 until upperBound
-        moveHero(allSpacesFromHere)
+        moveHero(allSpacesFromHere, canStopAt)
     }
 
-    private fun moveHeroLeftWithin(range: Int) {
+    private fun moveHeroLeftWithin(range: Int, canStopAt: (Int) -> Boolean) {
         val currentIndex: Int = getSpaceIndexOfCurrentParticipant()
         val lowerBound: Int = maxOf(startingSpace - range, 0)
         val allSpacesFromHere: IntProgression = currentIndex - 1 downTo lowerBound
-        moveHero(allSpacesFromHere)
+        moveHero(allSpacesFromHere, canStopAt)
     }
 
-    private fun moveHero(allSpacesInTheChosenDirection: IntProgression) {
-        val freeSpace: Int? = allSpacesInTheChosenDirection.firstOrNull { heroSpaces[it] == null }
-        if (freeSpace != null) {
-            grid.moveHeroToSpace(currentParticipant.invoke(), freeSpace)
-            playSe(AudioEvent.SE_MENU_CURSOR)
-        } else {
-            playSe(AudioEvent.SE_MENU_ERROR)
-        }
+    private fun moveHero(allSpacesInTheChosenDirection: IntProgression, canStopAt: (Int) -> Boolean) {
+        val currentSpace: Int = getSpaceIndexOfCurrentParticipant()
+        cancelMovement()
+        val newSpace: Int? = allSpacesInTheChosenDirection.firstOrNull { canStopAt.invoke(it) }
+        grid.moveHeroToSpace(currentParticipant.invoke(), newSpace ?: currentSpace)
+        playSe(if (newSpace != null) AudioEvent.SE_MENU_CURSOR else AudioEvent.SE_MENU_ERROR)
+    }
+
+    private fun isFreeOrSwappable(space: Int): Boolean {
+        return isFreeToMoveTo(space) || space in swappableSpaces
+    }
+
+    private fun canSwapAt(space: Int): Boolean {
+        val directionToStart: Int = (startingSpace - space).sign
+        val spacesTowardsStart: Sequence<Int> = generateSequence(space) { it + directionToStart }
+        val alliesToShift: List<Participant> = spacesTowardsStart
+            .takeWhile { !isFreeToMoveTo(it) }
+            .map { heroSpaces[it]!! }
+            .toList()
+        val spaceBeforeAllies: Int = spacesTowardsStart.first { isFreeToMoveTo(it) }
+        return !grid.isHeroSpaceNextToEnemy(spaceBeforeAllies)
+            && alliesToShift.all { !it.isLockedInBattle() && it.projectedAP >= SWAP_AP }
+    }
+
+    private fun isFreeToMoveTo(space: Int): Boolean {
+        return heroSpaces[space] == null || space == startingSpace
     }
 
     private fun isHeroStartingSpaceNextToEnemy(): Boolean {

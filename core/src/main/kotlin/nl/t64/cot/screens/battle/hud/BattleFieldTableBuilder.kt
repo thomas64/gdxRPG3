@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.Scaling
 import nl.t64.cot.Utils
 import nl.t64.cot.components.battle.BattleField
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.SWAP_AP
 import nl.t64.cot.components.party.abilities.AbilityItemId
 import nl.t64.cot.constants.Constant
 import nl.t64.cot.screens.FontProvider
@@ -24,6 +25,7 @@ class BattleFieldTableBuilder(
     private val transparent: Drawable = Utils.createTransparency()
     private val border: Drawable = Utils.createFullBorderWhite()
     private val combined: Drawable = Utils.createCombinedDrawable(transparent, border)
+    private val actingBackground: Drawable = Constant.GRAY.toDrawable()
     private val enemyTargetBackground: Drawable = Constant.TARGET_RED.toDrawable()
     private val heroTargetBackground: Drawable = Constant.TARGET_GREEN.toDrawable()
     private lateinit var battleField: BattleField
@@ -124,6 +126,7 @@ class BattleFieldTableBuilder(
                              range = currentParticipant.currentAP - penaltyAp,
                              budget = currentParticipant.currentAP,
                              extraCost = penaltyAp,
+                             swappableSpaces = battleField.swappableSpaces,
                              costSuffix = " AP",
                              cellColor = Color.CHARTREUSE)
     }
@@ -135,6 +138,7 @@ class BattleFieldTableBuilder(
                              range = stealthSteps,
                              budget = stealthSteps,
                              extraCost = 0,
+                             swappableSpaces = emptyList(),
                              costSuffix = "",
                              cellColor = Color.PURPLE)
     }
@@ -159,10 +163,12 @@ class BattleFieldTableBuilder(
             startingSpace == -1 && heroAtSpace != null -> addWhiteParticipantCell(heroAtSpace)
             startingSpace == -1 && heroAtSpace == null -> addWhiteCell()
 
+            heroAtSpace in battleField.getShiftedAllies() -> addShiftedAllyCell(heroAtSpace!!, isStartingSpace)
             isStartingSpace && !isCurrentSpace -> addGoldCell()
             isInRange && heroAtSpace == null -> addReachableCell(costLabel, walkingFields.cellColor)
             isStartingSpace && isCurrentSpace -> addGoldParticipantCell(heroAtSpace!!)
-            !isStartingSpace && isCurrentSpace -> addReachableParticipantCell(heroAtSpace!!, costLabel, walkingFields.cellColor)
+            !isStartingSpace && isCurrentSpace -> addReachableParticipantCell(heroAtSpace!!, costLabel, walkingFields.cellColor, isActing = true)
+            isInRange && index in walkingFields.swappableSpaces -> addReachableParticipantCell(heroAtSpace!!, costLabel, walkingFields.cellColor)
             heroAtSpace != null -> addWhiteParticipantCell(heroAtSpace)
             else -> addWhiteCell()
         }
@@ -182,6 +188,7 @@ class BattleFieldTableBuilder(
 
     private fun Table.addGoldParticipantCell(participant: Participant) {
         add(Stack().apply {
+            addActingBackground()
             addPossibleTargetBackground(participant)
             addBorder(Color.ORANGE)
             add(Container(createImageOf(participant)))
@@ -192,10 +199,22 @@ class BattleFieldTableBuilder(
         }).padRight(1f)
     }
 
-    private fun Table.addReachableParticipantCell(participant: Participant, costLabel: String?, cellColor: Color) {
+    private fun Table.addShiftedAllyCell(ally: Participant, isStartingSpace: Boolean) {
+        val borderColor: Color = if (isStartingSpace) Color.ORANGE else Color.WHITE
+        addReachableParticipantCell(ally, "$SWAP_AP AP", borderColor, costColor = Color.ORANGE)
+    }
+
+    private fun Table.addReachableParticipantCell(
+        participant: Participant,
+        costLabel: String?,
+        cellColor: Color,
+        costColor: Color = Color.WHITE,
+        isActing: Boolean = false
+    ) {
         add(Stack().apply {
+            if (isActing) addActingBackground()
             addBorder(cellColor)
-            possibleAddCostLabel(costLabel)
+            possibleAddCostLabel(costLabel, costColor)
             add(Container(createImageOf(participant)))
             addPossibleBattleLock(participant)
             addPossiblePerformance(participant)
@@ -242,6 +261,10 @@ class BattleFieldTableBuilder(
             }
     }
 
+    private fun Stack.addActingBackground() {
+        add(Image(actingBackground))
+    }
+
     private fun Stack.addPossibleTargetBackground(participant: Participant) {
         if (targetSelection.isSelected(participant.character)) {
             val background: Drawable = if (participant.isHero) heroTargetBackground else enemyTargetBackground
@@ -286,9 +309,9 @@ class BattleFieldTableBuilder(
         }
     }
 
-    private fun Stack.possibleAddCostLabel(costLabel: String?) {
+    private fun Stack.possibleAddCostLabel(costLabel: String?, costColor: Color = Color.WHITE) {
         costLabel?.let {
-            val style = LabelStyle(FontProvider.default, Color.WHITE)
+            val style = LabelStyle(FontProvider.default, costColor)
             add(Container(Label(it, style)).bottom().padBottom(-20f))
         }
     }
@@ -299,6 +322,7 @@ class BattleFieldTableBuilder(
         private val range: Int,
         private val budget: Int,
         private val extraCost: Int,
+        val swappableSpaces: List<Int>,
         private val costSuffix: String,
         val cellColor: Color
     ) {
