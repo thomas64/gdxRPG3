@@ -107,7 +107,7 @@ class BattleField(
     }
 
     fun getTargetableEnemiesInRangeOfActingHero(maxRange: Int): List<Participant> {
-        val range: List<Int> = grid.getRange(getSpaceIndexOfCurrentParticipant(), 0, -1, (1..maxRange).toList())
+        val range: List<Int> = getRangeOfActingHero(maxRange)
         return enemySpaces.filterNotNull()
             .filter { enemySpaces.indexOf(it) in range }
     }
@@ -122,6 +122,10 @@ class BattleField(
     fun getWeaponRangeOfActingHero(): List<Int> {
         val ranges: List<Int> = currentParticipant.invoke().getWeaponRanges()
         return grid.getRange(getSpaceIndexOfCurrentParticipant(), 0, -1, ranges)
+    }
+
+    fun getRangeOfActingHero(maxRange: Int): List<Int> {
+        return grid.getRange(getSpaceIndexOfCurrentParticipant(), 0, -1, (1..maxRange).toList())
     }
 
     fun getWeaponRangeOfActingEnemy(): List<Int> {

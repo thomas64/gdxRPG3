@@ -58,6 +58,7 @@ class BattleHudBuilder {
     fun createHeroTable(heroes: List<HeroItem>,
                         getDisplayedAp: (Character) -> Int,
                         hasFled: (Character) -> Boolean,
+                        isTarget: (Character) -> Boolean,
                         currentParticipantName: String
     ): Table {
         return Table(tableSkin).apply {
@@ -65,13 +66,14 @@ class BattleHudBuilder {
             columnDefaults(0).width(Constant.FACE_SIZE)
             top().left()
             setPosition(20f, Gdx.graphics.height - 20f)
-            heroes.forEach { addHero(it, getDisplayedAp, hasFled, currentParticipantName) }
+            heroes.forEach { addHero(it, getDisplayedAp, hasFled, isTarget, currentParticipantName) }
         }
     }
 
     private fun Table.addHero(hero: HeroItem,
                               getDisplayedAp: (Character) -> Int,
                               hasFled: (Character) -> Boolean,
+                              isTarget: (Character) -> Boolean,
                               currentParticipantName: String
     ) {
         val statsStack = Stack()
@@ -83,7 +85,7 @@ class BattleHudBuilder {
         if (hasFled.invoke(hero)) {
             add(createFledFaceImage(hero))
         } else {
-            add(createFaceImage(hero, currentParticipantName, isFlipped = true))
+            add(createHeroFace(hero, isTarget.invoke(hero), isActing = hero.name == currentParticipantName))
         }
         add(statsStack).row()
     }
@@ -145,6 +147,8 @@ class BattleHudBuilder {
 
     fun createEnemyTable(enemies: List<EnemyItem>,
                          getDisplayedAp: (Character) -> Int,
+                         isTarget: (Character) -> Boolean,
+                         isInTargetRange: (Character) -> Boolean,
                          currentParticipantName: String
     ): Table {
         return Table(tableSkin).apply {
@@ -152,12 +156,14 @@ class BattleHudBuilder {
             columnDefaults(1).width(Constant.FACE_SIZE)
             top().left()
             setPosition(Gdx.graphics.width - Constant.FACE_SIZE - 185f - 40f, Gdx.graphics.height - 20f)
-            enemies.forEach { addEnemy(it, getDisplayedAp, currentParticipantName) }
+            enemies.forEach { addEnemy(it, getDisplayedAp, isTarget, isInTargetRange, currentParticipantName) }
         }
     }
 
     private fun Table.addEnemy(enemy: EnemyItem,
                                getDisplayedAp: (Character) -> Int,
+                               isTarget: (Character) -> Boolean,
+                               isInTargetRange: (Character) -> Boolean,
                                currentParticipantName: String
     ) {
         val isEnemyKnown: Boolean = gameData.inventory.containsBook(enemy.id)
@@ -169,7 +175,7 @@ class BattleHudBuilder {
         statsStack.add(Image(Utils.createFullBorderWhite()))
 
         add(statsStack)
-        add(createFaceImage(enemy, currentParticipantName, isFlipped = false)).row()
+        add(createEnemyFace(enemy, isTarget.invoke(enemy), isInTargetRange.invoke(enemy), isActing = enemy.name == currentParticipantName)).row()
     }
 
     private fun createStatsTableFor(enemy: EnemyItem,
@@ -315,21 +321,34 @@ class BattleHudBuilder {
             .apply { color.a = FLED_FACE_ALPHA }
     }
 
-    private fun createFaceImage(character: Character,
-                                currentParticipantName: String,
-                                isFlipped: Boolean
-    ): Actor {
-        val faceImage = Utils.getFaceImage(character.id, isFlipped)
-            .apply { if (character.isDead) color = Color.DARK_GRAY }
+    private fun createHeroFace(hero: HeroItem, isTarget: Boolean, isActing: Boolean): Actor {
+        val faceImage: Image = createFaceImage(hero, isFlipped = true)
+        return when {
+            isTarget -> createMarkedFace(faceImage, Constant.TARGET_GREEN, if (isActing) Color.GOLD else Color.WHITE)
+            isActing -> createMarkedFace(faceImage, Constant.GRAY, Color.GOLD)
+            else -> faceImage
+        }
+    }
 
-        if (character.name == currentParticipantName) {
-            val stack = Stack()
-            stack.add(Constant.GRAY.toImage())
-            stack.add(faceImage)
-            stack.add(Image(Utils.createFullBorderWhite()).apply { color = Color.GOLD })
-            return stack
-        } else {
-            return faceImage
+    private fun createEnemyFace(enemy: EnemyItem, isTarget: Boolean, isInTargetRange: Boolean, isActing: Boolean): Actor {
+        val faceImage: Image = createFaceImage(enemy, isFlipped = false)
+        return when {
+            isTarget -> createMarkedFace(faceImage, Constant.TARGET_RED, if (isInTargetRange) Color.RED else Color.WHITE)
+            isActing -> createMarkedFace(faceImage, Constant.GRAY, Color.GOLD)
+            else -> faceImage
+        }
+    }
+
+    private fun createFaceImage(character: Character, isFlipped: Boolean): Image {
+        return Utils.getFaceImage(character.id, isFlipped)
+            .apply { if (character.isDead) color = Color.DARK_GRAY }
+    }
+
+    private fun createMarkedFace(faceImage: Image, backgroundColor: Color, borderColor: Color): Stack {
+        return Stack().apply {
+            add(backgroundColor.toImage())
+            add(faceImage)
+            add(Image(Utils.createFullBorderWhite()).apply { color = borderColor })
         }
     }
 

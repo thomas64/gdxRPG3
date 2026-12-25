@@ -38,6 +38,8 @@ object Constant {
     val TRANSPARENT = Color(0f, 0f, 0f, 0.5f)
     val DARK_RED = Color(0.5f, 0f, 0f, 1f)
     val LIGHT_RED = Color(0.75f, 0.25f, 0.25f, 1f)
+    val TARGET_RED = Color(0.7f, 0.42f, 0.42f, 1f)
+    val TARGET_GREEN = Color(0.45f, 0.65f, 0.45f, 1f)
     val GRAY = Color(0.63f, 0.63f, 0.63f, 1f) // -0x5f5f5f01, 0xa0a0a0ff
 
     const val BASIC = "basic"

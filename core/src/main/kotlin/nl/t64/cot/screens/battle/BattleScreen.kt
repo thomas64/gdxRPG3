@@ -132,8 +132,9 @@ class BattleScreen : Screen {
         if (preferenceManager.isDebugModeOn) printCombatPowers()
 
         battleField = BattleField(turnManager.participants, ::currentParticipant)
-        battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState)
-        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::currentParticipant, ::getVisionSlots, createMenuHandlers())
+        val targetSelection = TargetSelection()
+        battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState, targetSelection)
+        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::currentParticipant, ::getVisionSlots, targetSelection, createMenuHandlers())
         dialogManager = BattleDialogManager(stage, turnManager, ::currentParticipant, battleState)
         confirmManager = BattleConfirmManager(stage, turnManager, battleHud::heroTable, ::currentParticipant, battleState)
         attackOutcomeManager = AttackOutcomeManager(stage, turnManager, battleState)
@@ -223,7 +224,7 @@ class BattleScreen : Screen {
 
     private fun updateAllTables() {
         battleHud.updateHeroTable(gameData.party.getAllHeroes(), turnManager::getDisplayedApOf, turnManager::hasFled)
-        battleHud.updateEnemyTable(enemies.getAll(), turnManager::getDisplayedApOf)
+        battleHud.updateEnemyTable(enemies.getAll(), battleField, turnManager::getDisplayedApOf)
         battleHud.updateTurnTable(turnManager, getVisionSlots())
         battleHud.updateBattleField(battleField)
     }
@@ -337,29 +338,27 @@ class BattleScreen : Screen {
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    private fun showPreviewDialog(selectedAttack: BattleAbilityItem, selectedTarget: String) {
-        val target: Participant = turnManager.getParticipant(selectedTarget)
+    private fun showPreviewDialog(selectedAttack: BattleAbilityItem, selectedTarget: Participant, onClosed: () -> Unit) {
+        updateAllTables()
         dialogManager.showPreviewDialog(selectedAttack = selectedAttack,
-                                        selectedTarget = target)
+                                        selectedTarget = selectedTarget,
+                                        onClosed = onClosed)
     }
 
-    private fun showConfirmAttackDialog(selectedAttack: BattleAbilityItem, selectedTarget: String) {
-        val target: Participant = turnManager.getParticipant(selectedTarget)
+    private fun showConfirmAttackDialog(selectedAttack: BattleAbilityItem, selectedTarget: Participant, onCancelled: () -> Unit) {
+        updateAllTables()
         dialogManager.showConfirmAttackDialog(selectedAttack = selectedAttack,
-                                              selectedTarget = target,
-                                              onConfirmed = { attackConfirmed(it) })
+                                              selectedTarget = selectedTarget,
+                                              onConfirmed = { attackConfirmed(it) },
+                                              onCancelled = onCancelled)
     }
 
-    private fun showConfirmSpecialDialog(selectedSpecial: BattleAbilityItem, selectedTarget: String) {
-        val target: Participant =
-            if (selectedTarget in listOf("All enemies", "All allies")) {
-                currentParticipant // dummy, target is not used in this case
-            } else {
-                turnManager.getParticipant(selectedTarget)
-            }
+    private fun showConfirmSpecialDialog(selectedSpecial: BattleAbilityItem, selectedTarget: Participant, onCancelled: () -> Unit) {
+        updateAllTables()
         dialogManager.showConfirmSpecialDialog(selectedSpecial = selectedSpecial,
-                                               selectedTarget = target,
-                                               onConfirmed = { specialConfirmed(it) })
+                                               selectedTarget = selectedTarget,
+                                               onConfirmed = { specialConfirmed(it) },
+                                               onCancelled = onCancelled)
     }
 
     private fun showConfirmPotionDialogPreBattle(selectedPotion: BattlePotionItem) {

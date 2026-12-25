@@ -1,5 +1,6 @@
 package nl.t64.cot.screens.battle.menu
 
+import nl.t64.cot.components.battle.Participant
 import nl.t64.cot.components.party.abilities.BattleAbilityItem
 import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.inventory.BattleWeaponItem
@@ -25,11 +26,11 @@ class BattleMenuHandlers(
     val tryPushOn: () -> Unit,
     val showConfirmRestDialog: () -> Unit,
     val endTurn: () -> Unit,
-    val showConfirmAttackDialog: (BattleAbilityItem, String) -> Unit,
-    val showConfirmSpecialDialog: (BattleAbilityItem, String) -> Unit,
+    val showConfirmAttackDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
+    val showConfirmSpecialDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
     val showConfirmWeaponDialog: (BattleWeaponItem) -> Unit,
     val showConfirmPotionDialog: (BattlePotionItem) -> Unit,
-    val showPreviewDialog: (BattleAbilityItem, String) -> Unit,
+    val showPreviewDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
 
     val confirmMovement: () -> Unit,
     val confirmStealthMovement: () -> Unit

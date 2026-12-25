@@ -14,6 +14,7 @@ import nl.t64.cot.components.party.abilities.Target
 import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
+import nl.t64.cot.screens.battle.TargetSelection
 import nl.t64.cot.screens.battle.menu.listeners.*
 import com.badlogic.gdx.scenes.scene2d.ui.List as GdxList
 
@@ -34,6 +35,7 @@ class BattleMenuManager(
     private val battleField: BattleField,
     private val currentParticipant: () -> Participant,
     private val visionSlots: () -> Int,
+    private val targetSelection: TargetSelection,
     private val menuHandlers: BattleMenuHandlers
 ) {
 
@@ -46,7 +48,8 @@ class BattleMenuManager(
     private var heroMenuIndex: Int = 0
     private var attackMenuIndex: Int = 0
     private var lastActionMenuTurn: Int = -1
-    private val lastTargetPerHero: MutableMap<String, String> = mutableMapOf()
+    private val lastTargetPerHero: MutableMap<String, Participant> = mutableMapOf()
+    private val keepTargetSelection: () -> Unit = {}
 
     private lateinit var selectedPotion: BattlePotionItem
 
@@ -60,9 +63,9 @@ class BattleMenuManager(
     private val previewAttacksListener = SelectAttackListener(::anAttackIsSelectedInPreview, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
     private val actionAttackListener = SelectAttackListener(::anAttackIsSelectedInAttackList, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val actionSpecialListener = SelectAttackListener(::aSpecialIsSelectedInSpecialList, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
-    private val previewTargetListener = SelectTargetListener(menuHandlers.showPreviewDialog, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
-    private val actionAttackTargetListener = SelectTargetListener(::aTargetIsSelectedForAttack, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
-    private val actionSpecialTargetListener = SelectTargetListener(::aTargetIsSelectedForSpecial, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val previewTargetListener = SelectTargetListener(targetSelection, ::aTargetIsSelectedForPreview, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionAttackTargetListener = SelectTargetListener(targetSelection, ::aTargetIsSelectedForAttack, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionSpecialTargetListener = SelectTargetListener(targetSelection, ::aTargetIsSelectedForSpecial, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val actionMoveListener = SelectMoveListener(battleField::moveHeroLeft, battleField::moveHeroRight, menuHandlers.confirmMovement, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val stealthMovementListener = SelectMoveListener(battleField::moveHeroLeftWithStealth, battleField::moveHeroRightWithStealth, menuHandlers.confirmStealthMovement, battleField::cancelMovement, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
     private val actionSwapListener = SelectHeroListener(menuHandlers.trySwapWith, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
@@ -110,6 +113,7 @@ class BattleMenuManager(
 
     fun closeMenu() {
         currentTable.remove()
+        targetSelection.clear()
         stage.keyboardFocus = null
     }
 
@@ -131,33 +135,66 @@ class BattleMenuManager(
     }
 
     private fun anAttackIsSelectedInPreview(attack: BattleAbilityItem) {
-        openSubMenuFromAttackMenu { showPreviewTargetTable(attack) }
+        if (getEnemiesFromLeftToRight().size == 1) {
+            choosePreviewTargetOf(attack)
+            showDialogWithoutTargetSelection(attack, menuHandlers.showPreviewDialog)
+        } else {
+            openSubMenuFromAttackMenu { showPreviewTargetSelection(attack) }
+        }
     }
 
     private fun anAttackIsSelectedInAttackList(attack: BattleAbilityItem) {
-        openSubMenuFromAttackMenu { showTargetTable(attack, actionAttackTargetListener) }
+        selectTargetOrConfirm(attack, actionAttackTargetListener, menuHandlers.showConfirmAttackDialog)
     }
 
     private fun aSpecialIsSelectedInSpecialList(special: BattleAbilityItem) {
-        if (special.abilityItem.target == Target.SELF) {
-            return confirmSpecialOnSelf(special)
+        selectTargetOrConfirm(special, actionSpecialTargetListener, menuHandlers.showConfirmSpecialDialog)
+    }
+
+    private fun selectTargetOrConfirm(
+        ability: BattleAbilityItem,
+        targetListener: SelectTargetListener,
+        showConfirmDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit
+    ) {
+        val amountOfTargets: Int = getAvailableTargetsFor(ability).size
+        when {
+            amountOfTargets == 0 -> playSe(AudioEvent.SE_MENU_ERROR)
+            amountOfTargets == 1 || ability.isTargetingAll() -> confirmWithoutTargetSelection(ability, showConfirmDialog)
+            else -> openSubMenuFromAttackMenu { showTargetSelection(ability, targetListener) }
         }
-        openSubMenuFromAttackMenu { showTargetTable(special, actionSpecialTargetListener) }
     }
 
-    private fun confirmSpecialOnSelf(special: BattleAbilityItem) {
+    private fun confirmWithoutTargetSelection(
+        ability: BattleAbilityItem,
+        showConfirmDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit
+    ) {
+        chooseTargetOf(ability)
+        if (ability.abilityItem.target != Target.SELF && !ability.isTargetingAll()) {
+            lastTargetPerHero[currentHero.name] = targetSelection.selectedTarget
+        }
+        showDialogWithoutTargetSelection(ability, showConfirmDialog)
+    }
+
+    private fun showDialogWithoutTargetSelection(
+        ability: BattleAbilityItem,
+        showDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit
+    ) {
         attackMenuIndex = currentSelectedIndex
-        menuHandlers.showConfirmSpecialDialog.invoke(special, currentHero.name)
+        showDialog.invoke(ability, targetSelection.selectedTarget, targetSelection::clear)
     }
 
-    private fun aTargetIsSelectedForAttack(attack: BattleAbilityItem, target: String) {
-        lastTargetPerHero[currentHero.name] = target
-        menuHandlers.showConfirmAttackDialog.invoke(attack, target)
+    private fun aTargetIsSelectedForPreview(attack: BattleAbilityItem, target: Participant) {
+        menuHandlers.showPreviewDialog.invoke(attack, target, keepTargetSelection)
     }
 
-    private fun aTargetIsSelectedForSpecial(special: BattleAbilityItem, target: String) {
+    private fun aTargetIsSelectedForAttack(attack: BattleAbilityItem, target: Participant) {
         lastTargetPerHero[currentHero.name] = target
-        menuHandlers.showConfirmSpecialDialog.invoke(special, target)
+        menuHandlers.showConfirmAttackDialog.invoke(attack, target, keepTargetSelection)
+    }
+
+    private fun aTargetIsSelectedForSpecial(special: BattleAbilityItem, target: Participant) {
+        lastTargetPerHero[currentHero.name] = target
+        menuHandlers.showConfirmSpecialDialog.invoke(special, target, keepTargetSelection)
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -222,30 +259,63 @@ class BattleMenuManager(
         showTable(menuBuilder.createButtonTableSpecial(abilities, attackMenuIndex), actionSpecialListener)
     }
 
-    private fun showPreviewTargetTable(selectedAttack: BattleAbilityItem) {
-        val allTargetNames: List<String> = turnManager.getOnlyEnemies().map { it.character.name }
+    private fun showPreviewTargetSelection(selectedAttack: BattleAbilityItem) {
+        choosePreviewTargetOf(selectedAttack)
         previewTargetListener.setSelectedAttack(selectedAttack)
-        showTable(menuBuilder.createButtonTableTarget(allTargetNames, 0), previewTargetListener)
+        showTable(menuBuilder.createButtonTableTarget(), previewTargetListener)
     }
 
-    private fun showTargetTable(selectedAttack: BattleAbilityItem, targetListener: SelectTargetListener) {
-        val availableTargets: List<String> =
-            when (selectedAttack.abilityItem.target) {
-                Target.SELF -> listOf(currentHero.name)
-                Target.SELF_OR_ALLY -> turnManager.getOnlyHeroes().map { it.character.name }
-                Target.ALLY_ANYWHERE -> turnManager.getOnlyAllies().map { it.character.name }
-                Target.ALLY_RANGE_3 -> battleField.getTargetableAlliesInRangeOfActingHero(3).map { it.character.name }
-                Target.ALLY_NEAR -> battleField.getTargetableAlliesNextToActingHero().map { it.character.name }
-                Target.ALL_ALLIES -> listOf("All allies")
-                Target.ENEMY_ANYWHERE -> turnManager.getOnlyEnemies().map { it.character.name }
-                Target.ENEMY_RANGE_4 -> battleField.getTargetableEnemiesInRangeOfActingHero(4).map { it.character.name }
-                Target.ENEMY -> battleField.getTargetableEnemiesForActingHero().map { it.character.name }
-                Target.ALL_ENEMIES -> listOf("All enemies")
-                Target.AREA -> TODO()
-            }
-        val targetIndex: Int = availableTargets.indexOfFirst { it == lastTargetPerHero[currentHero.name] }.coerceAtLeast(0)
-        targetListener.setSelectedAttack(selectedAttack)
-        showTable(menuBuilder.createButtonTableTarget(availableTargets, targetIndex), targetListener)
+    private fun showTargetSelection(ability: BattleAbilityItem, targetListener: SelectTargetListener) {
+        chooseTargetOf(ability)
+        targetListener.setSelectedAttack(ability)
+        showTable(menuBuilder.createButtonTableTarget(), targetListener)
+    }
+
+    private fun choosePreviewTargetOf(attack: BattleAbilityItem) {
+        targetSelection.chooseOneOf(getEnemiesFromLeftToRight(), previousTarget = null, getEnemySpacesInRangeOf(attack))
+    }
+
+    private fun chooseTargetOf(ability: BattleAbilityItem) {
+        val availableTargets: List<Participant> = getAvailableTargetsFor(ability)
+        if (ability.isTargetingAll()) {
+            targetSelection.chooseAllOf(availableTargets)
+        } else {
+            targetSelection.chooseOneOf(availableTargets, lastTargetPerHero[currentHero.name], getEnemySpacesInRangeOf(ability))
+        }
+    }
+
+    private fun BattleAbilityItem.isTargetingAll(): Boolean {
+        return this.abilityItem.target == Target.ALL_ALLIES || this.abilityItem.target == Target.ALL_ENEMIES
+    }
+
+    private fun getAvailableTargetsFor(ability: BattleAbilityItem): List<Participant> {
+        return when (ability.abilityItem.target) {
+            Target.SELF -> listOf(currentParticipant.invoke())
+            Target.SELF_OR_ALLY -> getHeroesFromLeftToRight()
+            Target.ALLY_ANYWHERE, Target.ALL_ALLIES -> getHeroesFromLeftToRight().filterNot { it == currentParticipant.invoke() }
+            Target.ALLY_RANGE_3 -> battleField.getTargetableAlliesInRangeOfActingHero(3)
+            Target.ALLY_NEAR -> battleField.getTargetableAlliesNextToActingHero()
+            Target.ENEMY_ANYWHERE, Target.ALL_ENEMIES -> getEnemiesFromLeftToRight()
+            Target.ENEMY_RANGE_4 -> battleField.getTargetableEnemiesInRangeOfActingHero(4)
+            Target.ENEMY -> battleField.getTargetableEnemiesForActingHero()
+            Target.AREA -> TODO()
+        }
+    }
+
+    private fun getEnemySpacesInRangeOf(ability: BattleAbilityItem): List<Int> {
+        return when (ability.abilityItem.target) {
+            Target.ENEMY -> battleField.getWeaponRangeOfActingHero()
+            Target.ENEMY_RANGE_4 -> battleField.getRangeOfActingHero(4)
+            else -> emptyList()
+        }
+    }
+
+    private fun getHeroesFromLeftToRight(): List<Participant> {
+        return battleField.heroSpaces.filterNotNull()
+    }
+
+    private fun getEnemiesFromLeftToRight(): List<Participant> {
+        return battleField.enemySpaces.filterNotNull()
     }
 
     private fun showPotionTable(potionListener: SelectPotionListener) {
@@ -459,6 +529,7 @@ class BattleMenuManager(
 
     private fun openMenu(menu: () -> Unit) {
         currentTable.remove()
+        targetSelection.clear()
         currentMenu = menu
         menu.invoke()
     }

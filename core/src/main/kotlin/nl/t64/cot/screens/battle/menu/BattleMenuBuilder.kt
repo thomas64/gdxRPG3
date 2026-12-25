@@ -76,8 +76,11 @@ class BattleMenuBuilder {
         }
     }
 
-    fun createButtonTableTarget(enemies: List<String>, selectedIndex: Int): Table {
-        return createStyledEmptyList<String>().fillWithTargets(enemies, selectedIndex).toTargetTable()
+    fun createButtonTableTarget(): Table {
+        return createSelectionTable().apply {
+            add("Select target left or right and confirm.")
+            placeAboveBattleField()
+        }
     }
 
     fun createButtonTableDelay(participants: List<String>): Table {
@@ -118,13 +121,6 @@ class BattleMenuBuilder {
 
     private fun <T> GdxList<T>.fillWith(items: Array<T>, selectedIndex: Int): GdxList<T> {
         this.setItems(*items)
-        this.selectedIndex = selectedIndex
-        return this
-    }
-
-    private fun GdxList<String>.fillWithTargets(enemies: List<String>, selectedIndex: Int): GdxList<String> {
-        enemies.forEach { items.add(it) }
-        items.add("Back")
         this.selectedIndex = selectedIndex
         return this
     }
@@ -203,14 +199,6 @@ class BattleMenuBuilder {
         return createSelectionTable().apply {
             add("Select Ability / Spell:").padBottom(10f).row()
             finish(listWithSpecials)
-        }
-    }
-
-    private fun GdxList<String>.toTargetTable(): Table {
-        val listWithTargets = this
-        return createSelectionTable().apply {
-            add("Select Target:").padBottom(10f).row()
-            finish(listWithTargets)
         }
     }
 

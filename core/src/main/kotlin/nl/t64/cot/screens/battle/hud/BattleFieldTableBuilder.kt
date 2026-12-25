@@ -9,16 +9,23 @@ import nl.t64.cot.Utils
 import nl.t64.cot.components.battle.BattleField
 import nl.t64.cot.components.battle.Participant
 import nl.t64.cot.components.party.abilities.AbilityItemId
+import nl.t64.cot.constants.Constant
 import nl.t64.cot.screens.FontProvider
 import nl.t64.cot.screens.battle.BattlePhase
+import nl.t64.cot.screens.battle.TargetSelection
+import nl.t64.cot.toDrawable
 import kotlin.math.abs
 
 
-class BattleFieldTableBuilder {
+class BattleFieldTableBuilder(
+    private val targetSelection: TargetSelection
+) {
 
     private val transparent: Drawable = Utils.createTransparency()
     private val border: Drawable = Utils.createFullBorderWhite()
     private val combined: Drawable = Utils.createCombinedDrawable(transparent, border)
+    private val enemyTargetBackground: Drawable = Constant.TARGET_RED.toDrawable()
+    private val heroTargetBackground: Drawable = Constant.TARGET_GREEN.toDrawable()
     private lateinit var battleField: BattleField
 
     fun createBattleFieldTable(battleField: BattleField, currentParticipant: Participant, phase: BattlePhase): Table {
@@ -63,7 +70,7 @@ class BattleFieldTableBuilder {
     }
 
     private fun createEnemyRowWithHeroRangeFields(): Table {
-        val ranges: List<Int> = battleField.getWeaponRangeOfActingHero()
+        val ranges: List<Int> = targetSelection.enemySpacesInRange ?: battleField.getWeaponRangeOfActingHero()
 
         return Table().apply {
             defaults().width(60f).height(60f).center()
@@ -163,7 +170,8 @@ class BattleFieldTableBuilder {
 
     private fun Table.addWhiteParticipantCell(participant: Participant) {
         add(Stack().apply {
-            add(Image(Utils.createFullBorderWhite()))
+            addPossibleTargetBackground(participant)
+            addBorder(Color.WHITE)
             add(Container(createImageOf(participant)))
             addPossibleCount(participant)
             addPossibleBattleLock(participant)
@@ -174,7 +182,8 @@ class BattleFieldTableBuilder {
 
     private fun Table.addGoldParticipantCell(participant: Participant) {
         add(Stack().apply {
-            add(Image(Utils.createFullBorderWhite()).apply { color = Color.ORANGE })
+            addPossibleTargetBackground(participant)
+            addBorder(Color.ORANGE)
             add(Container(createImageOf(participant)))
             addPossibleCount(participant)
             addPossibleBattleLock(participant)
@@ -185,7 +194,7 @@ class BattleFieldTableBuilder {
 
     private fun Table.addReachableParticipantCell(participant: Participant, costLabel: String?, cellColor: Color) {
         add(Stack().apply {
-            add(Image(Utils.createFullBorderWhite()).apply { color = cellColor })
+            addBorder(cellColor)
             possibleAddCostLabel(costLabel)
             add(Container(createImageOf(participant)))
             addPossibleBattleLock(participant)
@@ -196,7 +205,8 @@ class BattleFieldTableBuilder {
 
     private fun Table.addRedParticipantCell(participant: Participant) {
         add(Stack().apply {
-            add(Image(Utils.createFullBorderWhite()).apply { color = Color.RED })
+            addPossibleTargetBackground(participant)
+            addBorder(Color.RED)
             add(Container(createImageOf(participant)))
             addPossibleCount(participant)
             addPossibleBattleLock(participant)
@@ -215,7 +225,7 @@ class BattleFieldTableBuilder {
 
     private fun Table.addReachableCell(costLabel: String?, cellColor: Color) {
         add(Stack().apply {
-            add(Image(Utils.createFullBorderWhite()).apply { color = cellColor })
+            addBorder(cellColor)
             possibleAddCostLabel(costLabel)
         }).padRight(1f)
     }
@@ -230,6 +240,17 @@ class BattleFieldTableBuilder {
                 setScaling(Scaling.none)
                 name = participant.character.name
             }
+    }
+
+    private fun Stack.addPossibleTargetBackground(participant: Participant) {
+        if (targetSelection.isSelected(participant.character)) {
+            val background: Drawable = if (participant.isHero) heroTargetBackground else enemyTargetBackground
+            add(Image(background))
+        }
+    }
+
+    private fun Stack.addBorder(borderColor: Color) {
+        add(Image(Utils.createFullBorderWhite()).apply { color = borderColor })
     }
 
     private fun Stack.addPossibleCount(participant: Participant) {

@@ -5,14 +5,16 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table
 import nl.t64.cot.components.battle.*
 import nl.t64.cot.components.party.HeroItem
 import nl.t64.cot.screens.battle.BattleState
+import nl.t64.cot.screens.battle.TargetSelection
 
 class BattleHud(
     private val stage: Stage,
     private val hudBuilder: BattleHudBuilder,
     private val currentParticipant: () -> Participant,
-    private val battleState: BattleState
+    private val battleState: BattleState,
+    private val targetSelection: TargetSelection
 ) {
-    private val battleFieldBuilder = BattleFieldTableBuilder()
+    private val battleFieldBuilder = BattleFieldTableBuilder(targetSelection)
 
     var heroTable: Table = Table(); private set
     private var enemyTable: Table = Table()
@@ -22,13 +24,21 @@ class BattleHud(
 
     fun updateHeroTable(heroes: List<HeroItem>, getDisplayedAp: (Character) -> Int, hasFled: (Character) -> Boolean) {
         heroTable.remove()
-        heroTable = hudBuilder.createHeroTable(heroes, getDisplayedAp, hasFled, currentParticipant.invoke().character.name)
+        heroTable = hudBuilder.createHeroTable(heroes,
+                                               getDisplayedAp,
+                                               hasFled,
+                                               targetSelection::isSelected,
+                                               currentParticipant.invoke().character.name)
         stage.addActor(heroTable)
     }
 
-    fun updateEnemyTable(enemies: List<EnemyItem>, getDisplayedAp: (Character) -> Int) {
+    fun updateEnemyTable(enemies: List<EnemyItem>, battleField: BattleField, getDisplayedAp: (Character) -> Int) {
         enemyTable.remove()
-        enemyTable = hudBuilder.createEnemyTable(enemies, getDisplayedAp, currentParticipant.invoke().character.name)
+        enemyTable = hudBuilder.createEnemyTable(enemies,
+                                                 getDisplayedAp,
+                                                 targetSelection::isSelected,
+                                                 { battleField.isInTargetRange(it) },
+                                                 currentParticipant.invoke().character.name)
         stage.addActor(enemyTable)
     }
 
@@ -47,6 +57,11 @@ class BattleHud(
         battleField.removeDeadParticipants()
         battleFieldTable = battleFieldBuilder.createBattleFieldTable(battleField, currentParticipant.invoke(), battleState.phase)
         stage.addActor(battleFieldTable)
+    }
+
+    private fun BattleField.isInTargetRange(enemy: Character): Boolean {
+        val enemySpace: Int = this.enemySpaces.indexOfFirst { it?.character == enemy }
+        return enemySpace in targetSelection.enemySpacesInRange.orEmpty()
     }
 
 }
