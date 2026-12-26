@@ -64,6 +64,7 @@ class BattleHudBuilder {
                         getDisplayedAp: (Character) -> Int,
                         hasFled: (Character) -> Boolean,
                         isTarget: (Character) -> Boolean,
+                        isInTargetRange: (Character) -> Boolean,
                         currentParticipantName: String
     ): Table {
         return Table(tableSkin).apply {
@@ -71,7 +72,7 @@ class BattleHudBuilder {
             columnDefaults(0).width(Constant.FACE_SIZE)
             top().left()
             setPosition(20f, Gdx.graphics.height - 20f)
-            heroes.forEach { addHero(it, getDisplayedAp, hasFled, isTarget, currentParticipantName) }
+            heroes.forEach { addHero(it, getDisplayedAp, hasFled, isTarget, isInTargetRange, currentParticipantName) }
         }
     }
 
@@ -79,6 +80,7 @@ class BattleHudBuilder {
                               getDisplayedAp: (Character) -> Int,
                               hasFled: (Character) -> Boolean,
                               isTarget: (Character) -> Boolean,
+                              isInTargetRange: (Character) -> Boolean,
                               currentParticipantName: String
     ) {
         val statsStack = Stack()
@@ -90,7 +92,7 @@ class BattleHudBuilder {
         if (hasFled.invoke(hero)) {
             add(createFledFaceImage(hero))
         } else {
-            add(createHeroFace(hero, isTarget.invoke(hero), isActing = hero.name == currentParticipantName))
+            add(createHeroFace(hero, isTarget.invoke(hero), isInTargetRange.invoke(hero), isActing = hero.name == currentParticipantName))
         }
         add(statsStack).row()
     }
@@ -340,9 +342,10 @@ class BattleHudBuilder {
             .apply { color.a = FLED_FACE_ALPHA }
     }
 
-    private fun createHeroFace(hero: HeroItem, isTarget: Boolean, isActing: Boolean): Actor {
+    private fun createHeroFace(hero: HeroItem, isTarget: Boolean, isInTargetRange: Boolean, isActing: Boolean): Actor {
         val faceImage: Image = createFaceImage(hero, isFlipped = true)
         return when {
+            isTarget && isInTargetRange -> createMarkedFace(faceImage, Constant.TARGET_GREEN, Color.CHARTREUSE)
             isTarget -> createMarkedFace(faceImage, Constant.TARGET_GREEN, if (isActing) Color.GOLD else Color.WHITE)
             isActing -> createMarkedFace(faceImage, Constant.GRAY, Color.GOLD)
             else -> faceImage

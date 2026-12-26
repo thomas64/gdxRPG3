@@ -26,12 +26,18 @@ class BattleHud(
     var battleFieldTable: Table = Table()
 
 
-    fun updateHeroTable(heroes: List<HeroItem>, getDisplayedAp: (Character) -> Int, hasFled: (Character) -> Boolean) {
+    fun updateHeroTable(
+        heroes: List<HeroItem>,
+        battleField: BattleField,
+        getDisplayedAp: (Character) -> Int,
+        hasFled: (Character) -> Boolean
+    ) {
         heroTable.remove()
         heroTable = hudBuilder.createHeroTable(heroes,
                                                getDisplayedAp,
                                                hasFled,
                                                targetSelection::isSelected,
+                                               { battleField.isHeroInTargetRange(it) },
                                                currentParticipant.invoke().character.name)
         stage.addActor(heroTable)
     }
@@ -41,7 +47,7 @@ class BattleHud(
         enemyTable = hudBuilder.createEnemyTable(enemies,
                                                  getDisplayedAp,
                                                  targetSelection::isSelected,
-                                                 { battleField.isInTargetRange(it) },
+                                                 { battleField.isEnemyInTargetRange(it) },
                                                  currentParticipant.invoke().character.name)
         stage.addActor(enemyTable)
     }
@@ -77,7 +83,12 @@ class BattleHud(
         return this.count { it == currentParticipant.invoke() } > 1
     }
 
-    private fun BattleField.isInTargetRange(enemy: Character): Boolean {
+    private fun BattleField.isHeroInTargetRange(hero: Character): Boolean {
+        val heroSpace: Int = this.heroSpaces.indexOfFirst { it?.character == hero }
+        return heroSpace in targetSelection.heroSpacesInRange
+    }
+
+    private fun BattleField.isEnemyInTargetRange(enemy: Character): Boolean {
         val enemySpace: Int = this.enemySpaces.indexOfFirst { it?.character == enemy }
         return enemySpace in targetSelection.enemySpacesInRange.orEmpty()
     }

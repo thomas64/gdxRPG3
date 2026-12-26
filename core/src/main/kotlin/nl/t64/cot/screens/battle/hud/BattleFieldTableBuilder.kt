@@ -18,6 +18,8 @@ import nl.t64.cot.toDrawable
 import kotlin.math.abs
 
 
+private const val ACTING_BACKGROUND_ALPHA: Float = 0.2f
+
 class BattleFieldTableBuilder(
     private val targetSelection: TargetSelection
 ) {
@@ -160,6 +162,7 @@ class BattleFieldTableBuilder(
 
         when {
             startingSpace == -1 && heroAtSpace == currentParticipant -> addGoldParticipantCell(heroAtSpace)
+            startingSpace == -1 && index in targetSelection.heroSpacesInRange -> addGreenCell(heroAtSpace)
             startingSpace == -1 && heroAtSpace != null -> addWhiteParticipantCell(heroAtSpace)
             startingSpace == -1 && heroAtSpace == null -> addWhiteCell()
 
@@ -174,23 +177,31 @@ class BattleFieldTableBuilder(
         }
     }
 
+    private fun Table.addGreenCell(ally: Participant?) {
+        if (ally == null) {
+            addReachableCell(costLabel = null, Color.CHARTREUSE)
+        } else {
+            addParticipantCell(ally, Color.CHARTREUSE)
+        }
+    }
+
     private fun Table.addWhiteParticipantCell(participant: Participant) {
-        add(Stack().apply {
-            addPossibleTargetBackground(participant)
-            addBorder(Color.WHITE)
-            add(Container(createImageOf(participant)))
-            addPossibleCount(participant)
-            addPossibleBattleLock(participant)
-            addPossiblePerformance(participant)
-            addPossibleGuard(participant)
-        }).padRight(1f)
+        addParticipantCell(participant, Color.WHITE)
+    }
+
+    private fun Table.addRedParticipantCell(participant: Participant) {
+        addParticipantCell(participant, Color.RED)
     }
 
     private fun Table.addGoldParticipantCell(participant: Participant) {
+        addParticipantCell(participant, Color.ORANGE, isActing = true)
+    }
+
+    private fun Table.addParticipantCell(participant: Participant, borderColor: Color, isActing: Boolean = false) {
         add(Stack().apply {
-            addActingBackground()
+            if (isActing) addActingBackground()
             addPossibleTargetBackground(participant)
-            addBorder(Color.ORANGE)
+            addBorder(borderColor)
             add(Container(createImageOf(participant)))
             addPossibleCount(participant)
             addPossibleBattleLock(participant)
@@ -216,18 +227,6 @@ class BattleFieldTableBuilder(
             addBorder(cellColor)
             possibleAddCostLabel(costLabel, costColor)
             add(Container(createImageOf(participant)))
-            addPossibleBattleLock(participant)
-            addPossiblePerformance(participant)
-            addPossibleGuard(participant)
-        }).padRight(1f)
-    }
-
-    private fun Table.addRedParticipantCell(participant: Participant) {
-        add(Stack().apply {
-            addPossibleTargetBackground(participant)
-            addBorder(Color.RED)
-            add(Container(createImageOf(participant)))
-            addPossibleCount(participant)
             addPossibleBattleLock(participant)
             addPossiblePerformance(participant)
             addPossibleGuard(participant)
@@ -262,7 +261,7 @@ class BattleFieldTableBuilder(
     }
 
     private fun Stack.addActingBackground() {
-        add(Image(actingBackground))
+        add(Image(actingBackground).apply { color.a = ACTING_BACKGROUND_ALPHA })
     }
 
     private fun Stack.addPossibleTargetBackground(participant: Participant) {

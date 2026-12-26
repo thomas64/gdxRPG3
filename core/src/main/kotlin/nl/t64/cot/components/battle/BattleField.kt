@@ -2,7 +2,6 @@ package nl.t64.cot.components.battle
 
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
-import kotlin.math.abs
 import kotlin.math.sign
 
 
@@ -92,28 +91,15 @@ class BattleField(
         return grid.getSpaceIndexOf(currentParticipant.invoke())
     }
 
-    fun getTargetableAlliesNextToActingHero(): List<Participant> {
-        return heroSpaces.filterNotNull()
-            .filter { it != currentParticipant.invoke() }
-            .filter { isActingHeroNextToAlly(it) }
-    }
-
     fun getTargetableEnemiesForActingHero(): List<Participant> {
         return enemySpaces.filterNotNull()
             .filter { it.isEnemyInRangeOfActingHero() }
     }
 
-    fun getTargetableEnemiesInRangeOfActingHero(maxRange: Int): List<Participant> {
-        val range: List<Int> = getRangeOfActingHero(maxRange)
-        return enemySpaces.filterNotNull()
-            .filter { enemySpaces.indexOf(it) in range }
-    }
-
-    fun getTargetableAlliesInRangeOfActingHero(range: Int): List<Participant> {
-        val casterIndex: Int = getSpaceIndexOfCurrentParticipant()
-        return heroSpaces.filterNotNull()
-            .filter { it != currentParticipant.invoke() }
-            .filter { abs(heroSpaces.indexOf(it) - casterIndex) <= range }
+    fun getAllySpacesInRangeOfActingHero(range: Int): List<Int> {
+        val currentSpace: Int = getSpaceIndexOfCurrentParticipant()
+        return (currentSpace - range..currentSpace + range)
+            .filter { it in heroSpaces.indices && it != currentSpace }
     }
 
     fun getWeaponRangeOfActingHero(): List<Int> {
@@ -183,12 +169,6 @@ class BattleField(
         val actingHeroIndex: Int = getSpaceIndexOfCurrentParticipant()
         val effectiveStartingSpace: Int = grid.getEffectiveStartingSpace(actingHeroIndex)
         return grid.isHeroSpaceNextToEnemy(effectiveStartingSpace)
-    }
-
-    private fun isActingHeroNextToAlly(ally: Participant): Boolean {
-        val actingHeroIndex: Int = getSpaceIndexOfCurrentParticipant()
-        val allyIndex: Int = grid.getSpaceIndexOf(ally)
-        return actingHeroIndex - 1 == allyIndex || actingHeroIndex + 1 == allyIndex
     }
 
     private fun Participant.isLockedInBattle(): Boolean {

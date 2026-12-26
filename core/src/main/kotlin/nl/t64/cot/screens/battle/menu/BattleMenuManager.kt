@@ -1,8 +1,10 @@
 package nl.t64.cot.screens.battle.menu
 
+import com.badlogic.gdx.scenes.scene2d.Actor
 import com.badlogic.gdx.scenes.scene2d.InputListener
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Table
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import nl.t64.cot.Utils.gameData
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
@@ -182,7 +184,7 @@ class BattleMenuManager(
         showDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit
     ) {
         attackMenuIndex = currentSelectedIndex
-        showDialog.invoke(ability, targetSelection.selectedTarget, targetSelection::clear)
+        showDialog.invoke(ability, targetSelection.selectedTarget, ::showRangeOfHighlightedAbility)
     }
 
     private fun aTargetIsSelectedForPreview(attack: BattleAbilityItem, target: Participant) {
@@ -249,19 +251,37 @@ class BattleMenuManager(
     private fun showPreviewAttackTable() {
         val abilities: List<BattleAbilityItem> = createPreviewAbilities()
         moveCursorToUsableAbility(abilities)
-        showTable(menuBuilder.createButtonTableAttack(abilities, attackMenuIndex), previewAttacksListener)
+        showAbilityTable(menuBuilder.createButtonTableAttack(abilities, attackMenuIndex), previewAttacksListener)
     }
 
     private fun showAttackTable() {
         val abilities: List<BattleAbilityItem> = createAttackAbilities()
         moveCursorToUsableAbility(abilities)
-        showTable(menuBuilder.createButtonTableAttack(abilities, attackMenuIndex), actionAttackListener)
+        showAbilityTable(menuBuilder.createButtonTableAttack(abilities, attackMenuIndex), actionAttackListener)
     }
 
     private fun showSpecialTable() {
         val abilities: List<BattleAbilityItem> = createSpecialAbilities()
         moveCursorToUsableAbility(abilities)
-        showTable(menuBuilder.createButtonTableSpecial(abilities, attackMenuIndex), actionSpecialListener)
+        showAbilityTable(menuBuilder.createButtonTableSpecial(abilities, attackMenuIndex), actionSpecialListener)
+    }
+
+    private fun showAbilityTable(table: Table, listener: SelectAttackListener) {
+        showTable(table, listener)
+        showRangeOfHighlightedAbility()
+        currentList.addListener(object : ChangeListener() {
+            override fun changed(event: ChangeEvent, actor: Actor) {
+                showRangeOfHighlightedAbility()
+            }
+        })
+    }
+
+    private fun showRangeOfHighlightedAbility() {
+        val highlightedAbility: BattleAbilityItem = currentList.selected as BattleAbilityItem
+        targetSelection.clear()
+        if (highlightedAbility.name != BACK) {
+            showRangeOf(highlightedAbility)
+        }
     }
 
     private fun showPreviewTargetSelection(selectedAttack: BattleAbilityItem) {
@@ -277,7 +297,8 @@ class BattleMenuManager(
     }
 
     private fun choosePreviewTargetOf(attack: BattleAbilityItem) {
-        targetSelection.chooseOneOf(getEnemiesFromLeftToRight(), previousTarget = null, getEnemySpacesInRangeOf(attack))
+        targetSelection.chooseOneOf(getEnemiesFromLeftToRight(), previousTarget = null)
+        showRangeOf(attack)
     }
 
     private fun chooseTargetOf(ability: BattleAbilityItem) {
@@ -285,8 +306,9 @@ class BattleMenuManager(
         if (ability.isTargetingAll()) {
             targetSelection.chooseAllOf(availableTargets)
         } else {
-            targetSelection.chooseOneOf(availableTargets, lastTargetPerHero[currentHero.name], getEnemySpacesInRangeOf(ability))
+            targetSelection.chooseOneOf(availableTargets, lastTargetPerHero[currentHero.name])
         }
+        showRangeOf(ability)
     }
 
     private fun BattleAbilityItem.isTargetingAll(): Boolean {
@@ -298,19 +320,29 @@ class BattleMenuManager(
             Target.SELF -> listOf(currentParticipant.invoke())
             Target.SELF_OR_ALLY -> getHeroesFromLeftToRight()
             Target.ALLY_ANYWHERE, Target.ALL_ALLIES -> getHeroesFromLeftToRight().filterNot { it == currentParticipant.invoke() }
-            Target.ALLY_RANGE_3 -> battleField.getTargetableAlliesInRangeOfActingHero(3)
-            Target.ALLY_NEAR -> battleField.getTargetableAlliesNextToActingHero()
+            Target.ALLY_RANGE_3, Target.ALLY_NEAR -> getHeroSpacesInRangeOf(ability).mapNotNull { battleField.heroSpaces[it] }
             Target.ENEMY_ANYWHERE, Target.ALL_ENEMIES -> getEnemiesFromLeftToRight()
-            Target.ENEMY_RANGE_4 -> battleField.getTargetableEnemiesInRangeOfActingHero(4)
-            Target.ENEMY -> battleField.getTargetableEnemiesForActingHero()
+            Target.ENEMY_RANGE_4, Target.ENEMY -> getEnemySpacesInRangeOf(ability).sorted().mapNotNull { battleField.enemySpaces[it] }
             Target.AREA -> TODO()
         }
+    }
+
+    private fun showRangeOf(ability: BattleAbilityItem) {
+        targetSelection.showRange(getEnemySpacesInRangeOf(ability), getHeroSpacesInRangeOf(ability))
     }
 
     private fun getEnemySpacesInRangeOf(ability: BattleAbilityItem): List<Int> {
         return when (ability.abilityItem.target) {
             Target.ENEMY -> battleField.getWeaponRangeOfActingHero()
             Target.ENEMY_RANGE_4 -> battleField.getRangeOfActingHero(4)
+            else -> emptyList()
+        }
+    }
+
+    private fun getHeroSpacesInRangeOf(ability: BattleAbilityItem): List<Int> {
+        return when (ability.abilityItem.target) {
+            Target.ALLY_RANGE_3 -> battleField.getAllySpacesInRangeOfActingHero(3)
+            Target.ALLY_NEAR -> battleField.getAllySpacesInRangeOfActingHero(1)
             else -> emptyList()
         }
     }
@@ -545,7 +577,7 @@ class BattleMenuManager(
         stage.keyboardFocus = table.children.last()
     }
 
-    private val currentSelectedIndex: Int
-        get() = (currentTable.children.last() as GdxList<*>).selectedIndex
+    private val currentSelectedIndex: Int get() = currentList.selectedIndex
+    private val currentList: GdxList<*> get() = currentTable.children.last() as GdxList<*>
 
 }

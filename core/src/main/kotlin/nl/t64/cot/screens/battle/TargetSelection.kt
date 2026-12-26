@@ -10,25 +10,25 @@ class TargetSelection {
     private var selectedIndex: Int = 0
     private var areAllSelected: Boolean = false
     var enemySpacesInRange: List<Int>? = null; private set
+    var heroSpacesInRange: List<Int> = emptyList(); private set
 
     val selectedTarget: Participant get() = availableTargetsFromLeftToRight[selectedIndex]
 
-    fun chooseOneOf(
-        availableTargetsFromLeftToRight: List<Participant>,
-        previousTarget: Participant?,
-        enemySpacesInRange: List<Int>
-    ) {
+    fun chooseOneOf(availableTargetsFromLeftToRight: List<Participant>, previousTarget: Participant?) {
         this.availableTargetsFromLeftToRight = availableTargetsFromLeftToRight
         selectedIndex = availableTargetsFromLeftToRight.indexOf(previousTarget).coerceAtLeast(0)
         areAllSelected = false
-        this.enemySpacesInRange = enemySpacesInRange
     }
 
     fun chooseAllOf(availableTargetsFromLeftToRight: List<Participant>) {
         this.availableTargetsFromLeftToRight = availableTargetsFromLeftToRight
         selectedIndex = 0
         areAllSelected = true
-        enemySpacesInRange = emptyList()
+    }
+
+    fun showRange(enemySpacesInRange: List<Int>, heroSpacesInRange: List<Int>) {
+        this.enemySpacesInRange = enemySpacesInRange
+        this.heroSpacesInRange = heroSpacesInRange
     }
 
     fun clear() {
@@ -36,6 +36,7 @@ class TargetSelection {
         selectedIndex = 0
         areAllSelected = false
         enemySpacesInRange = null
+        heroSpacesInRange = emptyList()
     }
 
     fun selectLeft() {

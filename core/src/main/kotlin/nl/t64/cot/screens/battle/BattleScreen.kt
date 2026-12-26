@@ -224,7 +224,7 @@ class BattleScreen : Screen {
     }
 
     private fun updateAllTables() {
-        battleHud.updateHeroTable(gameData.party.getAllHeroes(), turnManager::getDisplayedApOf, turnManager::hasFled)
+        battleHud.updateHeroTable(gameData.party.getAllHeroes(), battleField, turnManager::getDisplayedApOf, turnManager::hasFled)
         battleHud.updateEnemyTable(enemies.getAll(), battleField, turnManager::getDisplayedApOf)
         battleHud.updateTurnTable(turnManager, getVisionSlots())
         battleHud.updateBattleField(battleField)
