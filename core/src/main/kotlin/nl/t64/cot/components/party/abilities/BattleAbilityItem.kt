@@ -189,8 +189,31 @@ abstract class BattleAbilityItem(
         return calculateDamageForVisual() * CRIT_DAMAGE_MULTIPLIER
     }
 
-    fun calculateDamageMinusProtection(): Int {
+    fun isDamageEnoughToKillTarget(): Boolean {
+        return calculateDamageMinusProtection() >= getTargetHpAlsoWithMagicShield()
+    }
+
+    protected fun calculateDamageMinusProtection(): Int {
         return calculateDamage().minusProtection()
+    }
+
+    fun getTargetHpAlsoWithMagicShield(): Int {
+        return target.character.currentHp + getTargetMagicShieldHp()
+    }
+
+    protected fun inflictDamage(damage: Int, attackData: AttackData) {
+        val absorbedDamage: Int = damage.coerceAtMost(getTargetMagicShieldHp())
+        val remainingDamage: Int = damage - absorbedDamage
+
+        target.character.bonus.magicShieldHp -= absorbedDamage
+        target.character.takeDamage(remainingDamage)
+
+        attackData.absorbedDamage = absorbedDamage
+        attackData.damage = remainingDamage
+    }
+
+    protected open fun getTargetMagicShieldHp(): Int {
+        return target.character.bonus.magicShieldHp
     }
 
     private fun getTargetDefenseWithGuard(): Int {

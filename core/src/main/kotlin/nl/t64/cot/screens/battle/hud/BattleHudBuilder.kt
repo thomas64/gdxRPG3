@@ -391,7 +391,9 @@ class BattleHudBuilder {
     }
 
     private fun createHpLabel(character: Character): Label {
-        return Label("${character.currentHp} ", smallFontStyle).apply { setAlignment(Align.right) }
+        val magicShieldHp: Int = character.bonus.magicShieldHp
+        val shieldText: String = if (magicShieldHp > 0) "+$magicShieldHp " else ""
+        return Label("${character.currentHp} $shieldText", smallFontStyle).apply { setAlignment(Align.right) }
     }
 
     private fun createSpBar(hero: HeroItem): Stack {

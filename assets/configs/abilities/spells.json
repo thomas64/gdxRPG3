@@ -10,9 +10,10 @@
     "min_skill"  : 1,
     "description": [
       "Target: Friendly.",
-      "Add 4-20% Protection for the rest of the",
-      "battle, depending on the rank in 'Wizard'.",
-      "May only be cast once on each target."
+      "Create a shield that absorbs physical damage",
+      "until it breaks or the battle ends: 15 HP,",
+      "plus 5 HP for each rank in 'Wizard'.",
+      "May be cast again once the shield is broken."
     ]
   },
   "teleportation": {

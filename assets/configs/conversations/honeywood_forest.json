@@ -210,7 +210,7 @@
       "11": {"text": ["Ready? Here we go!"]},
       "12": {"text": ["{SPEED=0.2} . . . . . . . . ."], "choices": [{"command": "RECEIVE_SPELLS", "nextId": "13"}]},
       "13": {"text": ["The spell {COLOR=BLUE}Magic Shield{COLOR=BLACK} is added to your spellbook."]},
-      "14": {"text": ["Now you can use this spell in battle. It will increase the Protection of whoever you cast it on."]},
+      "14": {"text": ["Now you can use this spell in battle. It will absorb physical damage for whoever you cast it on."]},
       "15": {"text": ["Magic spells require {COLOR=BLUE}resources{COLOR=BLACK} each time you cast them. Magic Shield for example requires Gemstones."]},
       "16": {"text": ["Feel free to come see me again if you'd like to learn more spells."], "choices": [{"command": "EXIT"}]},
       "20": {"text": ["Ah, dear Mozes, we're so happy you've come to visit us."]},

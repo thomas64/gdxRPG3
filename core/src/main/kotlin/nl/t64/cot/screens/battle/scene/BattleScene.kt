@@ -102,7 +102,7 @@ abstract class BattleScene(
     }
 
     private fun createLabel(text: String, color: Color): Label {
-        return Label(text, LabelStyle(FontProvider.barlowOutlined24, color))
+        return Label(text, LabelStyle(FontProvider.barlowOutlined24, color)).apply { setAlignment(Align.center) }
     }
 
     private fun showFloatingNumber(combatant: CombatantActor,

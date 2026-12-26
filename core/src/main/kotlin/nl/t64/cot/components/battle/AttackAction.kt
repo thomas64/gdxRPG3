@@ -23,7 +23,7 @@ open class AttackAction(
             val ability: BattleAbilityItem = currentEnemy.getPreferredAttackAbility().apply { target = targetHero }
 
             if (battleId.contains("farm_battle") && targetHero.character.id == "luana"
-                && ability.calculateDamageMinusProtection() >= targetHero.character.currentHp
+                && ability.isDamageEnoughToKillTarget()
             ) {
                 return AttackAction(currentEnemy, targetHero, ability.toAlwaysIsHitFalse())
             } else {

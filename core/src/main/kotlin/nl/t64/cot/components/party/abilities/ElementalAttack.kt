@@ -99,6 +99,10 @@ class ElementalAttack(
         return target.character.getCalculatedTotalMagicProtection()
     }
 
+    override fun getTargetMagicShieldHp(): Int {
+        return 0
+    }
+
     override fun getCriticalHitSkillId(): SkillItemId {
         return SkillItemId.WIZARD
     }

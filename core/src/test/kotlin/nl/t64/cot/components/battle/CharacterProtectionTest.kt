@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test
 /**
  * 'Armor' is the sum of the armor points of all the equipment.
  * That sum goes linear through [ArmorReductionCalculator] and becomes 'Protection' in %, up to 70%.
- * The protection of some equipment, potions and spells is already in %,
+ * The protection of some equipment and potions is already in %,
  * so it is added after that, up to the max protection.
  */
 internal class CharacterProtectionTest {
@@ -52,16 +52,6 @@ internal class CharacterProtectionTest {
     }
 
     @Test
-    fun `when having bonus of potion and spell, should add both to the protection from armor`() {
-        val character: Character = createCharacter(InventoryGroup.CHEST to 28)
-        character.bonus.protectionFromPotion = 10
-        character.bonus.protectionFromSpell = 8
-
-        assertThat(character.getProtectionFromArmor()).isEqualTo(11)
-        assertThat(character.getCalculatedTotalProtection()).isEqualTo(29)
-    }
-
-    @Test
     fun `when wearing any armor, should gain the same protection from the same bonus`() {
         val noArmor: Character = createCharacter()
         val lightArmor: Character = createCharacter(InventoryGroup.CHEST to 28)
@@ -76,7 +66,7 @@ internal class CharacterProtectionTest {
     @Test
     fun `when protection from armor plus bonus is very high, should not pass max protection`() {
         val character: Character = createCharacter(InventoryGroup.CHEST to 172)
-        character.bonus.protectionFromSpell = 25
+        character.bonus.protectionFromPotion = 25
 
         assertThat(character.getProtectionFromArmor()).isEqualTo(70)
         assertThat(character.getCalculatedTotalProtection()).isEqualTo(MAX_PROTECTION_PERCENT)

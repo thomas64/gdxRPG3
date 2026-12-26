@@ -93,7 +93,7 @@ class Participant(
         val attackerHasAdvantageScore: Int = if (attackSkill.hasAdvantageOver(targetSkill)) -4 else 0
         val attackerHasDisadvantageScore: Int = if (attackSkill.hasDisadvantageFrom(targetSkill)) 4 else 0
         val stealthScore: Float = if (isEnemyNextToHero) stealth * 0.5f else stealth * 1.25f
-        val lowHpScore: Float = character.currentHp / 25f
+        val lowHpScore: Float = enemyAbility.getTargetHpAlsoWithMagicShield() / 25f
         val protectionScore: Float = enemyAbility.getTargetProtection() / 8f
         val defenseScore: Float = enemyAbility.getTargetDefense() / 8f
         val totalScore: Float =
@@ -125,7 +125,7 @@ class Participant(
         val availableAp: Int = apLeftForAttacking ?: return false
         val ability: BattleAbilityItem = currentEnemy.getAffordableAttackAbility(availableAp) ?: return false
         ability.target = this
-        return ability.calculateDamageMinusProtection() >= character.currentHp
+        return ability.isDamageEnoughToKillTarget()
     }
 
     fun getFreeStealthSteps(): Int {

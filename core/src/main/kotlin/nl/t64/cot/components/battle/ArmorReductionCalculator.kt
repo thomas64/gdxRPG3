@@ -10,7 +10,7 @@ private const val ARMOR_FOR_MAX_PROTECTION: Float = 172f     // 7 * 24 + 2 + 2  
 /**
  * Armor points become 'Protection' in %, linear: every armor point counts the same.
  * A full masterwork heavy set gives the max protection from armor.
- * Shields, rings, necklaces, potions and spells add their protection on top of this, up to [MAX_PROTECTION_PERCENT].
+ * Shields, rings, necklaces and potions add their protection on top of this, up to [MAX_PROTECTION_PERCENT].
  */
 class ArmorReductionCalculator(
     private val armor: Int

@@ -14,6 +14,7 @@ class AttackData {
     var hasDisadvantage: Boolean = false
     var isCriticalHit: Boolean = false
     var damage: Int = 0
+    var absorbedDamage: Int = 0
 
     var isStaggered: Boolean? = null
 

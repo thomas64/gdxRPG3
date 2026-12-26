@@ -78,12 +78,11 @@ open class Strike(
         val isCriticalHit: Boolean = calculateCriticalHitPercentage() > Random.nextInt(0, 100)
         val damageDone: Int = if (isCriticalHit) calculateCriticalDamageMinusProtection() else calculateDamageMinusProtection()
 
-        target.character.takeDamage(damageDone)
+        inflictDamage(damageDone, attackData)
 
         attackData.hasAdvantage = hasWeaponTriangleAdvantage()
         attackData.hasDisadvantage = hasWeaponTriangleDisadvantage()
         attackData.isCriticalHit = isCriticalHit
-        attackData.damage = damageDone
     }
 
 }

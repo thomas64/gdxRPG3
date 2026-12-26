@@ -9,7 +9,8 @@ class BonusContainer {
 
     var defenseFromGuard: Int = 0
 
-    var protectionFromSpell: Int = 0
+    var magicShieldHp: Int = 0
+
     var protectionFromPotion: Int = 0
 
     var intelligenceFromSpell: Int = 0
@@ -34,7 +35,7 @@ class BonusContainer {
 
     fun reset() {
         defenseFromGuard = 0
-        protectionFromSpell = 0
+        magicShieldHp = 0
         protectionFromPotion = 0
         intelligenceFromSpell = 0
         intelligenceFromPotion = 0
@@ -83,10 +84,6 @@ class BonusContainer {
         if (potion.stealth > stealthFromPotion) {
             stealthFromPotion = potion.stealth
         }
-    }
-
-    fun getProtection(): Int {
-        return protectionFromSpell + protectionFromPotion
     }
 
     fun getHitBonus(): Int {

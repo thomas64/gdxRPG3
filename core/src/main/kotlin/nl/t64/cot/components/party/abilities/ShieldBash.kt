@@ -67,8 +67,7 @@ class ShieldBash(
 
     override fun handleSuccess(attackData: AttackData) {
         val damageDone: Int = currentShield!!.getAttributeOfCalcAttributeId(CalcAttributeId.DEFENSE)
-        target.character.takeDamage(damageDone)
-        attackData.damage = damageDone
+        inflictDamage(damageDone, attackData)
     }
 
     private fun createNoShieldMessage(): String {

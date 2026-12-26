@@ -221,7 +221,10 @@ class AttackScene(
 
     private fun showNumber(singleData: AttackData) {
         val style: NumberStyle = singleData.getNumberStyle()
-        val number: Table = createNumber(singleData.getNumberText(), style.getFont(), style.color, style.label)
+        val number: Table = createNumber(singleData.getNumberText(),
+                                         style.getFont(),
+                                         style.color,
+                                         singleData.getNumberLabel(style))
         if (style == NumberStyle.CRITICAL) {
             number.setScale(CRITICAL_POP_SCALE)
         }
@@ -364,6 +367,13 @@ class AttackScene(
             this.isBlocked -> "Block"
             else -> "${this.damage}"
         }
+    }
+
+    private fun AttackData.getNumberLabel(style: NumberStyle): String? {
+        val absorbedLabel: String? = if (this.absorbedDamage > 0) "${this.absorbedDamage} absorbed" else null
+        return listOfNotNull(absorbedLabel, style.label)
+            .joinToString(System.lineSeparator())
+            .ifEmpty { null }
     }
 
     private fun AttackData.getTargetFlash(): (Color, Float) -> Unit {

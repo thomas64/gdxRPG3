@@ -87,12 +87,11 @@ class Stagger(
         val isStaggered: Boolean = calculateStaggerPercentage() > Random.nextInt(0, 100)
 
         if (isStaggered) BattleUtils.staggerTarget(target)
-        target.character.takeDamage(damageDone)
+        inflictDamage(damageDone, attackData)
 
         attackData.hasAdvantage = hasWeaponTriangleAdvantage()
         attackData.hasDisadvantage = hasWeaponTriangleDisadvantage()
         attackData.isCriticalHit = isCriticalHit
-        attackData.damage = damageDone
         attackData.isStaggered = isStaggered
     }
 
