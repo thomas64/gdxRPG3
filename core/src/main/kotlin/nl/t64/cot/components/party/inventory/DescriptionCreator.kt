@@ -221,10 +221,8 @@ class DescriptionCreator(
         if (descriptionLine.key == CalcAttributeId.TRANSFORMATION) {
             return false
         }
-        if (inventoryItem.group == InventoryGroup.POTION &&
-            (descriptionLine.key is StatItemId
-                || descriptionLine.key is SkillItemId
-                || descriptionLine.key == CalcAttributeId.PROTECTION)
+        if (inventoryItem.group == InventoryGroup.POTION
+            && (descriptionLine.key is StatItemId || descriptionLine.key is SkillItemId)
         ) {
             return false
         }

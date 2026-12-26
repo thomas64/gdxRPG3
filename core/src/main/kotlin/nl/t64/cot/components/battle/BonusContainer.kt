@@ -11,7 +11,7 @@ class BonusContainer {
 
     var magicShieldHp: Int = 0
 
-    var protectionFromPotion: Int = 0
+    var stoneskinHits: Int = 0
 
     var intelligenceFromSpell: Int = 0
     var intelligenceFromPotion: Int = 0
@@ -36,7 +36,7 @@ class BonusContainer {
     fun reset() {
         defenseFromGuard = 0
         magicShieldHp = 0
-        protectionFromPotion = 0
+        stoneskinHits = 0
         intelligenceFromSpell = 0
         intelligenceFromPotion = 0
         dexterityFromSpell = 0
@@ -53,7 +53,7 @@ class BonusContainer {
     }
 
     fun wouldPotionHaveEffect(potion: InventoryItem): Boolean {
-        return potion.protection > protectionFromPotion
+        return potion.stoneskinHits > stoneskinHits
             || potion.intelligence > intelligenceFromPotion
             || potion.dexterity > dexterityFromPotion
             || potion.strength > strengthFromPotion
@@ -63,8 +63,8 @@ class BonusContainer {
     }
 
     fun applyPotion(potion: InventoryItem) {
-        if (potion.protection > protectionFromPotion) {
-            protectionFromPotion = potion.protection
+        if (potion.stoneskinHits > stoneskinHits) {
+            stoneskinHits = potion.stoneskinHits
         }
         if (potion.intelligence > intelligenceFromPotion) {
             intelligenceFromPotion = potion.intelligence

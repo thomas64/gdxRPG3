@@ -371,7 +371,8 @@ class AttackScene(
 
     private fun AttackData.getNumberLabel(style: NumberStyle): String? {
         val absorbedLabel: String? = if (this.absorbedDamage > 0) "${this.absorbedDamage} absorbed" else null
-        return listOfNotNull(absorbedLabel, style.label)
+        val halvedLabel: String? = if (this.isHalvedByStoneskin) "Halved" else null
+        return listOfNotNull(absorbedLabel, halvedLabel, style.label)
             .joinToString(System.lineSeparator())
             .ifEmpty { null }
     }

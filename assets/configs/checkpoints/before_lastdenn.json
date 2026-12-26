@@ -65,7 +65,7 @@ inventory: {
 			amount: 3
 		}
 		{
-			id: protection_potion
+			id: stoneskin_potion
 			slot: 52
 			amount: 1
 		}

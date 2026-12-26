@@ -33,11 +33,11 @@ strength_potion_+
 bounds:62,62,62,62
 willpower_potion_+
 bounds:62,62,62,62
-protection_potion
+stoneskin_potion
 bounds:124,62,62,62
-protection_potion_+
+stoneskin_potion_+
 bounds:186,62,62,62
-protection_potion_++
+stoneskin_potion_++
 bounds:248,62,62,62
 restore_potion
 bounds:310,62,62,62

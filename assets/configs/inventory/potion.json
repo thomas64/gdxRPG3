@@ -116,8 +116,8 @@
     "hp"           : 200,
     "sp"           : 70
   },
-  "protection_potion"     : {
-    "name"         : "Protection Potion",
+  "stoneskin_potion"      : {
+    "name"         : "Stoneskin Potion",
     "group"        : "POTION",
     "sort"         : 80065,
     "price"        : 8,
@@ -126,13 +126,13 @@
     "spice"        : 3,
     "gemstone"     : 1,
     "description"  : [
-      "Increases Protection by 10%",
-      "for the rest of the battle."
+      "The next 3 physical hits in this",
+      "battle do only half the damage."
     ],
-    "protection"   : 10
+    "stoneskin_hits": 3
   },
-  "protection_potion_+"   : {
-    "name"         : "Protection Potion +",
+  "stoneskin_potion_+"    : {
+    "name"         : "Stoneskin Potion +",
     "group"        : "POTION",
     "sort"         : 80070,
     "price"        : 14,
@@ -141,13 +141,13 @@
     "spice"        : 4,
     "gemstone"     : 2,
     "description"  : [
-      "Increases Protection by 15%",
-      "for the rest of the battle."
+      "The next 5 physical hits in this",
+      "battle do only half the damage."
     ],
-    "protection"   : 15
+    "stoneskin_hits": 5
   },
-  "protection_potion_++"  : {
-    "name"         : "Protection Potion ++",
+  "stoneskin_potion_++"   : {
+    "name"         : "Stoneskin Potion ++",
     "group"        : "POTION",
     "sort"         : 80075,
     "price"        : 20,
@@ -156,10 +156,10 @@
     "spice"        : 5,
     "gemstone"     : 3,
     "description"  : [
-      "Increases Protection by 20%",
-      "for the rest of the battle."
+      "The next 7 physical hits in this",
+      "battle do only half the damage."
     ],
-    "protection"   : 20
+    "stoneskin_hits": 7
   },
   "intelligence_potion"   : {
     "name"         : "Intelligence Potion",

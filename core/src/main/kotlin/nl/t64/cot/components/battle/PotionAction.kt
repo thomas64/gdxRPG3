@@ -2,7 +2,6 @@ package nl.t64.cot.components.battle
 
 import com.badlogic.gdx.graphics.Color
 import nl.t64.cot.Utils.gameData
-import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.skills.SkillItemId
 import nl.t64.cot.components.party.stats.StatItemId
@@ -96,13 +95,13 @@ class PotionAction(
 
         return when {
             // @formatter:off
-            effect.protection > 0   -> StatChange("+${effect.protection}%",  CalcAttributeId.PROTECTION.title, Color.YELLOW)
-            effect.intelligence > 0 -> StatChange("+${effect.intelligence}", StatItemId.INTELLIGENCE.title,    Color.MAGENTA)
-            effect.dexterity > 0    -> StatChange("+${effect.dexterity}",    StatItemId.DEXTERITY.title,       Color.MAGENTA)
-            effect.strength > 0     -> StatChange("+${effect.strength}",     StatItemId.STRENGTH.title,        Color.MAGENTA)
-            effect.speed > 0        -> StatChange("+${effect.speed}",        StatItemId.SPEED.title,           Color.MAGENTA)
-            effect.willpower > 0    -> StatChange("+${effect.willpower}",    StatItemId.WILLPOWER.title,       Color.MAGENTA)
-            effect.stealth > 0      -> StatChange("+${effect.stealth}",      SkillItemId.STEALTH.title,        Color.LIGHT_GRAY)
+            effect.stoneskinHits > 0 -> StatChange("Stoneskin",               "${effect.stoneskinHits} hits", Color.YELLOW)
+            effect.intelligence > 0  -> StatChange("+${effect.intelligence}", StatItemId.INTELLIGENCE.title,  Color.MAGENTA)
+            effect.dexterity > 0     -> StatChange("+${effect.dexterity}",    StatItemId.DEXTERITY.title,     Color.MAGENTA)
+            effect.strength > 0      -> StatChange("+${effect.strength}",     StatItemId.STRENGTH.title,      Color.MAGENTA)
+            effect.speed > 0         -> StatChange("+${effect.speed}",        StatItemId.SPEED.title,         Color.MAGENTA)
+            effect.willpower > 0     -> StatChange("+${effect.willpower}",    StatItemId.WILLPOWER.title,     Color.MAGENTA)
+            effect.stealth > 0       -> StatChange("+${effect.stealth}",      SkillItemId.STEALTH.title,      Color.LIGHT_GRAY)
             // @formatter:on
             else -> throw IllegalStateException("Effect of potion ${potion.name} unknown.")
         }

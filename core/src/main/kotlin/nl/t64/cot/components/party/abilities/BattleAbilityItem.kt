@@ -190,7 +190,7 @@ abstract class BattleAbilityItem(
     }
 
     fun isDamageEnoughToKillTarget(): Boolean {
-        return calculateDamageMinusProtection() >= getTargetHpAlsoWithMagicShield()
+        return calculateDamageMinusProtection().possibleHalveByStoneskin() >= getTargetHpAlsoWithMagicShield()
     }
 
     protected fun calculateDamageMinusProtection(): Int {
@@ -202,18 +202,34 @@ abstract class BattleAbilityItem(
     }
 
     protected fun inflictDamage(damage: Int, attackData: AttackData) {
-        val absorbedDamage: Int = damage.coerceAtMost(getTargetMagicShieldHp())
-        val remainingDamage: Int = damage - absorbedDamage
+        val isHalvedByStoneskin: Boolean = isStoneskinProtectingTarget()
+        val damageAfterStoneskin: Int = damage.possibleHalveByStoneskin()
+        val absorbedDamage: Int = damageAfterStoneskin.coerceAtMost(getTargetMagicShieldHp())
+        val remainingDamage: Int = damageAfterStoneskin - absorbedDamage
 
+        if (isHalvedByStoneskin) target.character.bonus.stoneskinHits--
         target.character.bonus.magicShieldHp -= absorbedDamage
         target.character.takeDamage(remainingDamage)
 
+        attackData.isHalvedByStoneskin = isHalvedByStoneskin
         attackData.absorbedDamage = absorbedDamage
         attackData.damage = remainingDamage
     }
 
-    protected open fun getTargetMagicShieldHp(): Int {
-        return target.character.bonus.magicShieldHp
+    private fun Int.possibleHalveByStoneskin(): Int {
+        return if (isStoneskinProtectingTarget()) (this / 2f).roundToInt() else this
+    }
+
+    private fun isStoneskinProtectingTarget(): Boolean {
+        return isPhysical() && target.character.bonus.stoneskinHits > 0
+    }
+
+    private fun getTargetMagicShieldHp(): Int {
+        return if (isPhysical()) target.character.bonus.magicShieldHp else 0
+    }
+
+    protected open fun isPhysical(): Boolean {
+        return true
     }
 
     private fun getTargetDefenseWithGuard(): Int {

@@ -15,6 +15,7 @@ class AttackData {
     var isCriticalHit: Boolean = false
     var damage: Int = 0
     var absorbedDamage: Int = 0
+    var isHalvedByStoneskin: Boolean = false
 
     var isStaggered: Boolean? = null
 

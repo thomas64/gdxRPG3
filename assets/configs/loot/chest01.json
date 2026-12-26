@@ -10,7 +10,7 @@
   "chest0015"      : {"condition": ["_tc_10_q_quest_get_horse"], "content": {"horseshoe": 4}, "doesReset": true},
   "chest_elder_01" : {"content": {"masterwork_axe": 1}, "lockLevel": 8},
   "chest_alva_01"  : {"content": {"basic_silver_necklace": 1, "gold": 23}, "trapLevel": 1},
-  "chest_alva_02"  : {"content": {"healing_potion": 4, "energy_potion": 2, "protection_potion": 1, "gold": 16}},
+  "chest_alva_02"  : {"content": {"healing_potion": 4, "energy_potion": 2, "stoneskin_potion": 1, "gold": 16}},
   "chest_alva_03"  : {"content": {"fine_light_helmet": 1, "gold": 13}, "lockLevel": 2},
   "chest_alva_04"  : {"content": {"fine_light_gloves": 1, "gold": 12}, "trapLevel": 2},
   "chest_alva_cave": {"content": {"gold": 21, "fine_light_bracers": 1, "stealth_potion": 1, "strength_potion": 1}, "trapLevel": 1, "lockLevel": 1},

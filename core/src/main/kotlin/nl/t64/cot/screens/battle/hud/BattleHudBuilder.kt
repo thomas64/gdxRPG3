@@ -377,7 +377,10 @@ class BattleHudBuilder {
     private fun createHpBar(character: Character, showLabel: Boolean): Stack {
         return Stack().apply {
             add(createHpFill(character))
-            if (showLabel) add(createHpLabel(character))
+            if (showLabel) {
+                add(createStoneskinLabel(character))
+                add(createHpLabel(character))
+            }
             add(Image(Utils.createFullBorderWhite()))
         }
     }
@@ -388,6 +391,12 @@ class BattleHudBuilder {
             align = Align.left
             drawable.minWidth = (BAR_WIDTH / character.maximumHp) * character.currentHp
         }
+    }
+
+    private fun createStoneskinLabel(character: Character): Label {
+        val stoneskinHits: Int = character.bonus.stoneskinHits
+        val stoneskinText: String = if (stoneskinHits > 0) " Stone x$stoneskinHits" else ""
+        return Label(stoneskinText, smallFontStyle).apply { setAlignment(Align.left) }
     }
 
     private fun createHpLabel(character: Character): Label {

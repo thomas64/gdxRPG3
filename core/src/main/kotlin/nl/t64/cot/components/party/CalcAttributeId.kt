@@ -68,8 +68,7 @@ enum class CalcAttributeId(override val title: String) : SuperEnum {
                 - '$title' is the counterpart of 'Damage'.
 
                 - '$title' is derived from your 'Armor',
-                  plus the bonus of some equipment,
-                  potions and spells.""".trimIndent()
+                  plus the bonus of some equipment.""".trimIndent()
         }
     },
 

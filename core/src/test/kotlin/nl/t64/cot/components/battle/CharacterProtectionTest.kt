@@ -10,13 +10,13 @@ import org.junit.jupiter.api.Test
 /**
  * 'Armor' is the sum of the armor points of all the equipment.
  * That sum goes linear through [ArmorReductionCalculator] and becomes 'Protection' in %, up to 70%.
- * The protection of some equipment and potions is already in %,
+ * The protection of some equipment is already in %,
  * so it is added after that, up to the max protection.
  */
 internal class CharacterProtectionTest {
 
     @Test
-    fun `when no armor and no bonus, should have no protection`() {
+    fun `when no armor, should have no protection`() {
         val character: Character = createCharacter()
 
         assertThat(character.getArmorOfEquipment()).isEqualTo(0)
@@ -43,33 +43,15 @@ internal class CharacterProtectionTest {
     }
 
     @Test
-    fun `when having bonus without armor, should add the bonus as protection`() {
-        val character: Character = createCharacter()
-        character.bonus.protectionFromPotion = 15
-
-        assertThat(character.getProtectionFromArmor()).isEqualTo(0)
-        assertThat(character.getCalculatedTotalProtection()).isEqualTo(15)
-    }
-
-    @Test
-    fun `when wearing any armor, should gain the same protection from the same bonus`() {
+    fun `when wearing any armor, should gain the same protection from the same equipment`() {
         val noArmor: Character = createCharacter()
         val lightArmor: Character = createCharacter(InventoryGroup.CHEST to 28)
         val mediumArmor: Character = createCharacter(InventoryGroup.CHEST to 72)
-        listOf(noArmor, lightArmor, mediumArmor).forEach { it.bonus.protectionFromPotion = 15 }
+        listOf(noArmor, lightArmor, mediumArmor).forEach { it.wearProtectionItem(InventoryGroup.RING, 15) }
 
         assertThat(noArmor.getCalculatedTotalProtection()).isEqualTo(15)     // 0  -> 15%
         assertThat(lightArmor.getCalculatedTotalProtection()).isEqualTo(26)  // 11 -> 26%
         assertThat(mediumArmor.getCalculatedTotalProtection()).isEqualTo(44) // 29 -> 44%
-    }
-
-    @Test
-    fun `when protection from armor plus bonus is very high, should not pass max protection`() {
-        val character: Character = createCharacter(InventoryGroup.CHEST to 172)
-        character.bonus.protectionFromPotion = 25
-
-        assertThat(character.getProtectionFromArmor()).isEqualTo(70)
-        assertThat(character.getCalculatedTotalProtection()).isEqualTo(MAX_PROTECTION_PERCENT)
     }
 
     @Test
@@ -94,10 +76,10 @@ internal class CharacterProtectionTest {
     }
 
     @Test
-    fun `when armor, equipment with protection and bonus are very high, should not pass max protection`() {
+    fun `when armor plus equipment with protection is very high, should not pass max protection`() {
         val character: Character = createCharacter(InventoryGroup.CHEST to 172)
         character.wearProtectionItem(InventoryGroup.RING, 15)
-        character.bonus.protectionFromPotion = 10
+        character.wearProtectionItem(InventoryGroup.NECKLACE, 10)
 
         assertThat(character.getProtectionFromArmor()).isEqualTo(70)
         assertThat(character.getCalculatedTotalProtection()).isEqualTo(MAX_PROTECTION_PERCENT)

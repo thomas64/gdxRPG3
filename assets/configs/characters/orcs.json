@@ -170,7 +170,7 @@
       "basic_heavy_helmet"   : 2,
       "basic_heavy_pants"    : 2,
       "basic_heavy_shoulders": 2,
-      "protection_potion"    : 15,
+      "stoneskin_potion"     : 15,
       "gold"                 : 60
     },
     "stats"    : {

@@ -2,21 +2,12 @@ package nl.t64.cot.components.battle
 
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.backends.headless.HeadlessFiles
-import nl.t64.cot.components.party.HeroItem
 import nl.t64.cot.components.party.abilities.*
-import nl.t64.cot.components.party.inventory.InventoryGroup
-import nl.t64.cot.components.party.inventory.InventoryItem
-import nl.t64.cot.components.party.skills.SkillContainer
 import nl.t64.cot.components.party.skills.SkillItemId
-import nl.t64.cot.components.party.stats.StatContainer
-import nl.t64.cot.components.party.stats.StatItemId
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
-
-private const val START_HP: Int = 40
-private const val BASH_DAMAGE: Int = 10
 
 internal class MagicShieldTest {
 
@@ -34,9 +25,9 @@ internal class MagicShieldTest {
 
     @Test
     fun `when shield is stronger than the damage, should absorb everything`() {
-        val hero: Participant = createHero(magicShieldHp = 15)
+        val hero: Participant = createTargetHero(magicShieldHp = 15)
 
-        val attackData: AttackData = createEnemy().attackWith(hero, ::ShieldBash)
+        val attackData: AttackData = createAttackingEnemy().attackWith(hero, ::ShieldBash)
 
         assertThat(attackData.absorbedDamage).isEqualTo(BASH_DAMAGE)
         assertThat(attackData.damage).isEqualTo(0)
@@ -46,9 +37,9 @@ internal class MagicShieldTest {
 
     @Test
     fun `when shield breaks, should inflict the remaining damage`() {
-        val hero: Participant = createHero(magicShieldHp = 4)
+        val hero: Participant = createTargetHero(magicShieldHp = 4)
 
-        val attackData: AttackData = createEnemy().attackWith(hero, ::ShieldBash)
+        val attackData: AttackData = createAttackingEnemy().attackWith(hero, ::ShieldBash)
 
         assertThat(attackData.absorbedDamage).isEqualTo(4)
         assertThat(attackData.damage).isEqualTo(6)
@@ -58,20 +49,20 @@ internal class MagicShieldTest {
 
     @Test
     fun `when shield is broken, should be possible to cast again`() {
-        val hero: Participant = createHero(magicShieldHp = BASH_DAMAGE)
+        val hero: Participant = createTargetHero(magicShieldHp = BASH_DAMAGE)
         val magicShield = MagicShield(AbilityItem(), hero).apply { target = hero }
         assertThat(magicShield.isBuffActive()).isTrue()
 
-        createEnemy().attackWith(hero, ::ShieldBash)
+        createAttackingEnemy().attackWith(hero, ::ShieldBash)
 
         assertThat(magicShield.isBuffActive()).isFalse()
     }
 
     @Test
     fun `when attacked by magic, should not absorb anything`() {
-        val hero: Participant = createHero(magicShieldHp = 15)
+        val hero: Participant = createTargetHero(magicShieldHp = 15)
 
-        val attackData: AttackData = createEnemy(SkillItemId.STAFF_FIRE).attackWith(hero, ::ElementalAttack)
+        val attackData: AttackData = createAttackingEnemy(SkillItemId.STAFF_FIRE).attackWith(hero, ::ElementalAttack)
 
         assertThat(attackData.absorbedDamage).isEqualTo(0)
         assertThat(attackData.damage).isGreaterThan(0)
@@ -81,50 +72,18 @@ internal class MagicShieldTest {
 
     @Test
     fun `when checking for a kill, should count the shield for physical attacks only`() {
-        val hero: Participant = createHero(magicShieldHp = 1000).apply { character.currentHp = 1 }
-        val strike = Strike(AbilityItem(), createEnemy()).apply { target = hero }
-        val fire = ElementalAttack(AbilityItem(), createEnemy(SkillItemId.STAFF_FIRE)).apply { target = hero }
+        val hero: Participant = createTargetHero(magicShieldHp = 1000).apply { character.currentHp = 1 }
+        val strike = Strike(AbilityItem(), createAttackingEnemy()).apply { target = hero }
+        val fire = ElementalAttack(AbilityItem(), createAttackingEnemy(SkillItemId.STAFF_FIRE)).apply { target = hero }
 
         assertThat(strike.isDamageEnoughToKillTarget()).isFalse()
         assertThat(fire.isDamageEnoughToKillTarget()).isTrue()
     }
 
     private fun castMagicShieldWithWizardRank(rank: Int): Int {
-        val hero: Participant = createHero(wizardRank = rank)
+        val hero: Participant = createTargetHero(wizardRank = rank)
         MagicShield(AbilityItem(), hero).apply { target = hero }.handle()
         return hero.character.bonus.magicShieldHp
-    }
-
-    private fun Participant.attackWith(
-        hero: Participant,
-        createAttack: (AbilityItem, Participant) -> BattleAbilityItem
-    ): AttackData {
-        val attackData = AttackData()
-        createAttack.invoke(AbilityItem(), this)
-            .apply { target = hero }
-            .handleSuccess(attackData)
-        return attackData
-    }
-
-    private fun createHero(magicShieldHp: Int = 0, wizardRank: Int = 1): Participant {
-        val skills = SkillContainer(mapOf(SkillItemId.WIZARD.name to wizardRank))
-        val hero = HeroItem(id = "a", name = "A", stats = createStats(), skills = skills)
-        hero.currentHp = START_HP
-        hero.bonus.magicShieldHp = magicShieldHp
-        return Participant(hero)
-    }
-
-    private fun createEnemy(weaponSkill: SkillItemId = SkillItemId.SWORD): Participant {
-        val enemy = EnemyItem(id = "x", name = "X", ap = 6, stats = createStats())
-        val weapon = InventoryItem(group = InventoryGroup.WEAPON, skill = weaponSkill, minStrength = 1, damage = 10)
-        val shield = InventoryItem(group = InventoryGroup.SHIELD, defense = BASH_DAMAGE)
-        enemy.forceSetInventoryItemFor(InventoryGroup.WEAPON, weapon)
-        enemy.forceSetInventoryItemFor(InventoryGroup.SHIELD, shield)
-        return Participant(enemy)
-    }
-
-    private fun createStats(): StatContainer {
-        return StatContainer(StatItemId.entries.associate { it.name to 10 })
     }
 
 }

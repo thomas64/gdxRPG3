@@ -156,7 +156,7 @@ abstract class Character(
     }
 
     fun getCalculatedTotalProtection(): Int {
-        val totalProtection: Int = getProtectionFromArmor() + getDirectProtectionOfEquipment() + bonus.protectionFromPotion
+        val totalProtection: Int = getProtectionFromArmor() + getDirectProtectionOfEquipment()
         return totalProtection.coerceAtMost(MAX_PROTECTION_PERCENT)
     }
 

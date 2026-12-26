@@ -54,13 +54,15 @@ data class InventoryItem(
     val critHit: Int = 0,
     private val damage: Int = 0,
     private val armor: Int = 0,
-    val protection: Int = 0,
+    private val protection: Int = 0,
     private val defense: Int = 0,
     @JsonProperty("spell_battery")
     private val spellBattery: Int = 0,
     private val transformation: Int = 0,
     val hp: Int = 0,
     val sp: Int = 0,
+    @JsonProperty("stoneskin_hits")
+    val stoneskinHits: Int = 0,
     val intelligence: Int = 0,
     val dexterity: Int = 0,
     val strength: Int = 0,
