@@ -73,6 +73,19 @@ internal class TurnManagerDelayTest {
     }
 
     @Test
+    fun `when delaying to a place before a waiting participant, should let the waiting one stay behind the same turn`() {
+        val turnManager: TurnManager = createTurnManager()
+        val firstDelayer: String = turnManager.currentName()
+        turnManager.delayTurn(3)
+        val secondDelayer: String = turnManager.currentName()
+        val (first: String, second: String, third: String) = turnManager.namesToWaitFor()
+        assertThat(third).isEqualTo(firstDelayer)
+        turnManager.delayTurn(1)
+
+        assertThat(turnManager.realOrder(4)).containsExactly(first, secondDelayer, second, firstDelayer)
+    }
+
+    @Test
     fun `when delaying to the same place as a waiting participant, should go directly after the chosen turn`() {
         val turnManager: TurnManager = createTurnManager()
         val firstDelayer: String = turnManager.currentName()
@@ -93,6 +106,19 @@ internal class TurnManagerDelayTest {
         val forecast: List<String> = turnManager.simulateForecast(VISIBLE_TURNS).map { it.character.name }
 
         assertThat(turnManager.realOrder(VISIBLE_TURNS)).isEqualTo(forecast)
+    }
+
+    @Test
+    fun `when delaying, should follow the order that was forecasted before the delay`() {
+        for (turnsToWait: Int in 1..createTurnManager().namesToWaitFor().size) {
+            val turnManager: TurnManager = createTurnManager()
+            val delayer: String = turnManager.currentName()
+            val forecast: List<String> = turnManager.simulateForecast(VISIBLE_TURNS, turnsToWait).map { it.character.name }
+            turnManager.delayTurn(turnsToWait)
+
+            assertThat(forecast[turnsToWait]).isEqualTo(delayer)
+            assertThat(turnManager.realOrder(VISIBLE_TURNS)).isEqualTo(forecast)
+        }
     }
 
     private fun createTurnManager(): TurnManager {

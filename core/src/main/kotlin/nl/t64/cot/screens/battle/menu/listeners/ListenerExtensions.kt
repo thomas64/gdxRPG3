@@ -83,10 +83,6 @@ fun <T> InputEvent.getSelected(): T? {
     return this.getButtonTable<T>().selected
 }
 
-fun InputEvent.getSelectedIndex(): Int {
-    return this.getButtonTable<Any>().selectedIndex
-}
-
 private fun <T> InputEvent.getButtonTable(): List<T> {
     return (this.listenerActor as Table).children.last() as List<T>
 }

@@ -33,7 +33,7 @@ internal class TurnOrder(participants: List<Participant>) {
         val delayingParticipant: Participant = current
         val delayTicks: Int = DELAY_TICKS_PER_TURN * turnsToWait
         lowerCounterOf(delayingParticipant, delayingParticipant.turnCounterGain * delayTicks)
-        passTurnOfCurrent()
+        moveUpWaitingParticipantsWithin(turnsToWait)
         waitingParticipants.add(WaitingParticipant(delayingParticipant, turnsToWait))
         startNextTurn()
     }
@@ -91,6 +91,13 @@ internal class TurnOrder(participants: List<Participant>) {
     private fun passTurnOfCurrent() {
         waitingParticipants
             .filterNot { it.isReady }
+            .forEach { it.turnsLeftToWait-- }
+    }
+
+    private fun moveUpWaitingParticipantsWithin(turnsToWait: Int) {
+        waitingParticipants
+            .filterNot { it.isReady }
+            .filter { it.turnsLeftToWait <= turnsToWait }
             .forEach { it.turnsLeftToWait-- }
     }
 

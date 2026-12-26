@@ -133,8 +133,9 @@ class BattleScreen : Screen {
 
         battleField = BattleField(turnManager.participants, ::currentParticipant)
         val targetSelection = TargetSelection()
-        battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState, targetSelection)
-        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::currentParticipant, ::getVisionSlots, targetSelection, createMenuHandlers())
+        val delaySelection = DelaySelection()
+        battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState, targetSelection, delaySelection)
+        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::currentParticipant, ::getVisionSlots, targetSelection, delaySelection, createMenuHandlers())
         dialogManager = BattleDialogManager(stage, turnManager, ::currentParticipant, battleState)
         confirmManager = BattleConfirmManager(stage, turnManager, battleHud::heroTable, ::currentParticipant, battleState)
         attackOutcomeManager = AttackOutcomeManager(stage, turnManager, battleState)

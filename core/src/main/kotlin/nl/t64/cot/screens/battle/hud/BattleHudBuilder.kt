@@ -25,12 +25,17 @@ import nl.t64.cot.disposeAndClear
 import nl.t64.cot.screens.FontProvider
 import nl.t64.cot.toTexture
 import kotlin.math.abs
+import kotlin.math.pow
 
 
 private const val TITLE_TEXT = "Battle...!"
 private const val BAR_WIDTH = 145f
 private const val BAR_HEIGHT = 18f
 private const val FLED_FACE_ALPHA = 0.4f
+private const val OUT_OF_SIGHT_GAP: Float = 20f
+private const val OUT_OF_SIGHT_MAXIMUM_ALPHA: Float = 0.5f
+private const val OUT_OF_SIGHT_MINIMUM_ALPHA: Float = 0.15f
+private const val OUT_OF_SIGHT_ALPHA_FACTOR_PER_STEP: Float = 0.65f
 
 class BattleHudBuilder {
 
@@ -267,12 +272,13 @@ class BattleHudBuilder {
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    fun createTurnTable(participants: List<Participant>, enemyCountMap: Map<String, Int>): Table {
+    fun createTurnTable(participants: List<Participant>, turnsToWait: Int, enemyCountMap: Map<String, Int>): Table {
+        val currentBorderColor: Color = if (turnsToWait == 0) Color.GOLD else Color.CHARTREUSE
         return Table(tableSkin).apply {
             defaults().size(60f).padRight(1f)
             pad(8f)
             participants.forEachIndexed { index, participant ->
-                add(createForecastCell(participant, isCurrent = index == 0, enemyCountMap))
+                add(createForecastCell(participant, isCurrent = index == turnsToWait, currentBorderColor, enemyCountMap))
             }
             background = combined
             pack()
@@ -280,13 +286,26 @@ class BattleHudBuilder {
         }
     }
 
-    private fun createForecastCell(participant: Participant, isCurrent: Boolean, enemyCountMap: Map<String, Int>): Stack {
+    fun createTurnOutOfSightImage(participant: Participant, turnsToWait: Int, turnTable: Table): Image {
+        return Image(Utils.getCharImage(participant.character.id)[0][1]).apply {
+            x = turnTable.x + turnTable.width + OUT_OF_SIGHT_GAP
+            y = turnTable.y + (turnTable.height - height) / 2f
+            color.a = (OUT_OF_SIGHT_MAXIMUM_ALPHA * OUT_OF_SIGHT_ALPHA_FACTOR_PER_STEP.pow(turnsToWait - 1))
+                .coerceAtLeast(OUT_OF_SIGHT_MINIMUM_ALPHA)
+        }
+    }
+
+    private fun createForecastCell(participant: Participant,
+                                   isCurrent: Boolean,
+                                   currentBorderColor: Color,
+                                   enemyCountMap: Map<String, Int>
+    ): Stack {
         return Stack().apply {
             if (isCurrent) {
                 add(Constant.GRAY.toImage())
             }
             add(createImageOf(participant))
-            add(Image(Utils.createFullBorderWhite()).apply { if (isCurrent) color = Color.GOLD })
+            add(Image(Utils.createFullBorderWhite()).apply { if (isCurrent) color = currentBorderColor })
             addPossibleForecastCount(participant, enemyCountMap)
             addSpeedOverlay(participant)
         }

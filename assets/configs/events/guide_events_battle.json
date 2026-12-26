@@ -82,8 +82,8 @@
     "type": "tutorial",
     "text": [
       "With [BLUE]Delay turn[BLACK] you can let others act first.",
-      "Choose from the upcoming turns after whom",
-      "you want to continue. You keep your current AP.",
+      "Move yourself to a later place in the turn order",
+      "at the top of the screen. You keep your current AP.",
       "",
       "The longer you delay, the later your next",
       "turn after your delayed turn will come."

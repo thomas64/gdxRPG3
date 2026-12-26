@@ -14,6 +14,7 @@ import nl.t64.cot.components.party.abilities.Target
 import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
+import nl.t64.cot.screens.battle.DelaySelection
 import nl.t64.cot.screens.battle.TargetSelection
 import nl.t64.cot.screens.battle.menu.listeners.*
 import com.badlogic.gdx.scenes.scene2d.ui.List as GdxList
@@ -36,6 +37,7 @@ class BattleMenuManager(
     private val currentParticipant: () -> Participant,
     private val visionSlots: () -> Int,
     private val targetSelection: TargetSelection,
+    private val delaySelection: DelaySelection,
     private val menuHandlers: BattleMenuHandlers
 ) {
 
@@ -68,7 +70,7 @@ class BattleMenuManager(
     private val actionSpecialTargetListener = SelectTargetListener(targetSelection, ::aTargetIsSelectedForSpecial, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val actionMoveListener = SelectMoveListener(battleField::moveHeroLeft, battleField::moveHeroRight, menuHandlers.confirmMovement, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val stealthMovementListener = SelectMoveListener(battleField::moveHeroLeftWithStealth, battleField::moveHeroRightWithStealth, menuHandlers.confirmStealthMovement, battleField::cancelMovement, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
-    private val actionDelayListener = SelectDelayListener(menuHandlers.delayTurnConfirmed, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionDelayListener = SelectMoveListener(delaySelection::waitOneTurnLess, delaySelection::waitOneTurnMore, ::confirmDelay, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val preBattlePotionListener = SelectPotionListener(::aPotionIsSelectedInPreBattle, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
     private val actionPotionListener = SelectPotionListener(menuHandlers.showConfirmPotionDialog, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
 
@@ -113,6 +115,7 @@ class BattleMenuManager(
     fun closeMenu() {
         currentTable.remove()
         targetSelection.clear()
+        delaySelection.clear()
         stage.keyboardFocus = null
     }
 
@@ -196,6 +199,14 @@ class BattleMenuManager(
         menuHandlers.showConfirmSpecialDialog.invoke(special, target, keepTargetSelection)
     }
 
+    private fun confirmDelay() {
+        if (delaySelection.turnsToWait == 0) {
+            handleEscape(::goBack)
+        } else {
+            handleEnter { menuHandlers.delayTurnConfirmed.invoke(delaySelection.turnsToWait) }
+        }
+    }
+
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private fun showPreBattleTable() {
@@ -217,8 +228,8 @@ class BattleMenuManager(
     }
 
     private fun showDelayTable() {
-        val namesToWaitFor: List<String> = getParticipantsToWaitFor().map { it.character.name }
-        showTable(menuBuilder.createButtonTableDelay(namesToWaitFor), actionDelayListener)
+        delaySelection.startWithin(getParticipantsToWaitFor().size)
+        showTable(menuBuilder.createButtonTableDelay(), actionDelayListener)
     }
 
     private fun showActionTable() {
@@ -522,6 +533,7 @@ class BattleMenuManager(
     private fun openMenu(menu: () -> Unit) {
         currentTable.remove()
         targetSelection.clear()
+        delaySelection.clear()
         currentMenu = menu
         menu.invoke()
     }

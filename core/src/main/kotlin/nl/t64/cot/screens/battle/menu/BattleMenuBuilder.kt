@@ -78,13 +78,16 @@ class BattleMenuBuilder {
 
     fun createButtonTableTarget(): Table {
         return createSelectionTable().apply {
-            add("Select target left or right and confirm.")
+            add("Select your target and confirm.")
             placeAboveBattleField()
         }
     }
 
-    fun createButtonTableDelay(participants: List<String>): Table {
-        return createStyledEmptyList<BattleTurnItem>().fillWithTargets(participants).toDelayTable()
+    fun createButtonTableDelay(): Table {
+        return createSelectionTable().apply {
+            add("Select how long to delay and confirm.")
+            placeAboveBattleField()
+        }
     }
 
     fun createButtonTablePotion(potions: List<InventoryItem>): Table {
@@ -122,16 +125,6 @@ class BattleMenuBuilder {
     private fun <T> GdxList<T>.fillWith(items: Array<T>, selectedIndex: Int): GdxList<T> {
         this.setItems(*items)
         this.selectedIndex = selectedIndex
-        return this
-    }
-
-    private fun GdxList<BattleTurnItem>.fillWithTargets(participants: List<String>): GdxList<BattleTurnItem> {
-        val allItems: List<BattleTurnItem> = buildList {
-            addAll(participants.map { BattleTurnItem(it) })
-            add(BattleTurnItem("Back"))
-        }
-        this.setItems(*allItems.toTypedArray())
-        this.selectedIndex = 0
         return this
     }
 
@@ -199,14 +192,6 @@ class BattleMenuBuilder {
         return createSelectionTable().apply {
             add("Select Ability / Spell:").padBottom(10f).row()
             finish(listWithSpecials)
-        }
-    }
-
-    private fun GdxList<BattleTurnItem>.toDelayTable(): Table {
-        val listWithParticipants = this
-        return createSelectionTable().apply {
-            add("Delay until after:").padBottom(10f).row()
-            finish(listWithParticipants)
         }
     }
 

@@ -33,10 +33,13 @@ class TurnManager(
     }
 
     // Plays the real turn order rules out on a copy, so the forecast always matches the real order.
-    fun simulateForecast(count: Int): List<Participant> {
+    fun simulateForecast(count: Int, turnsToWait: Int = 0): List<Participant> {
         val simulation: TurnOrder = turnOrder.copy()
         if (!isBattleStarted) {
             simulation.determineStartingOrder()
+        }
+        if (turnsToWait > 0) {
+            simulation.letCurrentWaitFor(turnsToWait)
         }
 
         val forecast: MutableList<Participant> = mutableListOf(simulation.current)
