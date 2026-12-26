@@ -31,6 +31,7 @@ class Participant(
     private var carryOverAp: Int = 0
     private var isDelayingTurn: Boolean = false
     private var apDebt: Int = 0
+    val hasApDebt: Boolean get() = apDebt > 0
     val projectedAP: Int get() = if (isDelayingTurn || isPerforming) currentAP else calculateFreshAp()
 
     var performingType: AbilityItemId? = null
@@ -67,7 +68,7 @@ class Participant(
         isDelayingTurn = true
     }
 
-    // AP paid by a hero who is not acting right now (e.g. when swapped by an ally): taken from the AP it will act with.
+    // taken from the AP the hero will act with, e.g. when swapped by an ally or after drinking adrenaline.
     fun payApLater(amount: Int) {
         if (isDelayingTurn) {
             currentAP = (currentAP - amount).coerceAtLeast(0)

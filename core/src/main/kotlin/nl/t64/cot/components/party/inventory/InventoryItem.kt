@@ -63,6 +63,10 @@ data class InventoryItem(
     val sp: Int = 0,
     @JsonProperty("stoneskin_hits")
     val stoneskinHits: Int = 0,
+    @JsonProperty("action_points")
+    val actionPoints: Int = 0,
+    @JsonProperty("ap_debt")
+    val apDebt: Int = 0,
     val intelligence: Int = 0,
     val dexterity: Int = 0,
     val strength: Int = 0,

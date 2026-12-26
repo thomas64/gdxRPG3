@@ -2,6 +2,7 @@ package nl.t64.cot.components.battle
 
 import com.badlogic.gdx.graphics.Color
 import nl.t64.cot.Utils.gameData
+import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.skills.SkillItemId
 import nl.t64.cot.components.party.stats.StatItemId
@@ -15,37 +16,61 @@ class PotionAction(
     private val potionAp: Int = POTION_AP
 ) {
     private val character: Character = currentParticipant.character
+    private val isPreBattle: Boolean = potionAp == 0
+    private val isAdrenaline: Boolean = selectedPotion.inventoryItem.actionPoints > 0
 
     fun isAble(): Pair<Boolean, String> {
-        return if (!character.canUsePotion(selectedPotion.inventoryItem)) {
-            val message =
-                """${selectedPotion.description}
-                    |
-                    |It would have no effect!""".trimIndent().trimMargin()
-            Pair(false, message)
-        } else if (currentParticipant.currentAP < potionAp) {
-            val message =
-                """${selectedPotion.description}
-                    |
-                    |Not enough AP!""".trimIndent().trimMargin()
-            Pair(false, message)
-        } else {
-            val message =
-                """${selectedPotion.description}
-                    |
-                    |Do you want to drink a ${selectedPotion.name}?${getApCostText()}""".trimIndent().trimMargin()
-            Pair(true, message)
-        }
+        val reasonWhyUnable: String? = getReasonWhyUnable()
+        val question: String = "Do you want to drink this" + System.lineSeparator() +
+            "${selectedPotion.name}?${getApCostText()}"
+        val message: String =
+            """${selectedPotion.description}
+                |
+                |${reasonWhyUnable ?: question}""".trimIndent().trimMargin()
+        return Pair(reasonWhyUnable == null, message)
     }
 
     fun handle(): List<StatChange> {
         currentParticipant.currentAP -= potionAp
         gameData.inventory.autoRemoveItem(selectedPotion.id, 1)
-        return character.drink(selectedPotion)
+        return if (isAdrenaline) listOf(drinkAdrenaline()) else character.drink(selectedPotion)
+    }
+
+    private fun getReasonWhyUnable(): String? {
+        return if (isAdrenaline) getReasonWhyUnableToDrinkAdrenaline() else getReasonWhyUnableToDrinkRegularPotion()
+    }
+
+    private fun getReasonWhyUnableToDrinkAdrenaline(): String? {
+        return when {
+            isPreBattle -> "It can only be used during the battle!"
+            currentParticipant.hasApDebt -> "${character.name} already used one this turn!"
+            currentParticipant.currentAP >= AP_CAP -> "${character.name} is already at maximum AP!"
+            else -> getReasonWhyUnableToPay()
+        }
+    }
+
+    private fun getReasonWhyUnableToDrinkRegularPotion(): String? {
+        return if (character.canUsePotion(selectedPotion.inventoryItem)) {
+            getReasonWhyUnableToPay()
+        } else {
+            "It would have no effect!"
+        }
+    }
+
+    private fun getReasonWhyUnableToPay(): String? {
+        return if (currentParticipant.currentAP < potionAp) "Not enough AP!" else null
     }
 
     private fun getApCostText(): String {
-        return if (potionAp == 0) "" else " ($potionAp AP)"
+        return if (isPreBattle) "" else " ($potionAp AP)"
+    }
+
+    private fun drinkAdrenaline(): StatChange {
+        val oldAp: Int = currentParticipant.currentAP
+        currentParticipant.currentAP += selectedPotion.inventoryItem.actionPoints
+        currentParticipant.payApLater(selectedPotion.inventoryItem.apDebt)
+        val gainedApAfterCost: Int = currentParticipant.currentAP - oldAp - potionAp
+        return StatChange("+$gainedApAfterCost", CalcAttributeId.ACTION_POINTS.title, Color.YELLOW)
     }
 
     private fun Character.drink(potion: BattlePotionItem): List<StatChange> {

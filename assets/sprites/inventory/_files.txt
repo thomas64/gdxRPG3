@@ -4,6 +4,7 @@ armor3.atlas
 group.atlas
 item.atlas
 potion.atlas
+potion2.atlas
 resource.atlas
 shield.atlas
 weapon1.atlas

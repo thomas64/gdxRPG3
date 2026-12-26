@@ -161,6 +161,22 @@
     ],
     "stoneskin_hits": 7
   },
+  "adrenaline_potion"     : {
+    "name"         : "Adrenaline Potion",
+    "group"        : "POTION",
+    "sort"         : 80078,
+    "price"        : 12,
+    "min_alchemist": 4,
+    "herb"         : 2,
+    "spice"        : 4,
+    "gemstone"     : 1,
+    "description"  : [
+      "Gives +3 AP right now, but the",
+      "next turn starts with 3 AP less."
+    ],
+    "action_points": 6,
+    "ap_debt"      : 3
+  },
   "intelligence_potion"   : {
     "name"         : "Intelligence Potion",
     "group"        : "POTION",
