@@ -12,7 +12,8 @@ $sheetDir = "$game\sprites\animations"
 # MV sheet name -> our sheet name, named after what it shows.
 # a strike is shown on every physical attack, an impact only when a spell hits.
 $sheetNames = [ordered]@{ Slash = 'physical_strike'; Claw = 'claw_strike'; Hit1 = 'hit_strike';
-                          HitFire = 'fire_impact'; Wind1 = 'wind_impact'; HitThunder = 'thunder_impact' }
+                          HitFire = 'fire_impact'; Wind1 = 'wind_impact'; HitThunder = 'thunder_impact';
+                          StateUp2 = 'light_ball' }
 # buff and debuff share one MV sheet. it is almost white, so each gets its own copy, tinted by red, green and blue.
 $tintedSheets = @{ debuff = @{ mvSheet = 'StateDown1'; name = 'debuff_circle'; tint = 0.75, 0.3, 1 };
                    buff = @{ mvSheet = 'StateDown1'; name = 'buff_circle'; tint = 1, 0.8, 0.3 } }
@@ -155,6 +156,19 @@ function Wind {
     EntryJson 'wind' 'wind_impact' $frames $flashes ($elementDuration / @($frames).Count)
 }
 
+# MV's 'Powerup 3' turns a ball of light into a shield. it is placed at the feet, so it is moved up (-96)
+# to stand around the hero, and it is a bit smaller than in MV. the solid blue shield (cell 23) is left out:
+# only the light is used, in which the shield shines through.
+function MagicShield {
+    $frames = foreach ($f in $all[53].frames) {
+        FrameJson @(foreach ($c in $f) {
+            if ($c[0] -lt 0 -or $c[0] -eq 23) { continue }
+            CellJson $c[0] 0 -96 160 0 'false' $c[6] $c[7]
+        })
+    }
+    EntryJson 'magic_shield' 'light_ball' $frames
+}
+
 $entries = @(
     (TakeOver 'swing'),
     (Thrust),
@@ -164,7 +178,8 @@ $entries = @(
     (Wind),
     (TakeOverElement 'thunder'),
     (TakeOver 'debuff'),
-    (TakeOver 'buff')
+    (TakeOver 'buff'),
+    (MagicShield)
 )
 $json = "{`n" + ($entries -join ",`n") + "`n}`n"
 [System.IO.File]::WriteAllText("$game\configs\animations\battle_scene_animations.json", $json)

@@ -139,7 +139,7 @@ class BattleScreen : Screen {
         dialogManager = BattleDialogManager(stage, turnManager, ::currentParticipant, battleState)
         confirmManager = BattleConfirmManager(stage, turnManager, battleHud::heroTable, ::currentParticipant, battleState)
         attackOutcomeManager = AttackOutcomeManager(stage, turnManager, battleState)
-        specialOutcomeManager = SpecialOutcomeManager(stage, turnManager, battleHud::battleFieldTable, battleState)
+        specialOutcomeManager = SpecialOutcomeManager(stage, turnManager, battleState)
         resultManager = BattleResultManager(stage, battleObserver, battleId, enemies, turnManager, battleState)
 
         val battleTitle: Label = hudBuilder.createBattleTitle()
@@ -542,7 +542,7 @@ class BattleScreen : Screen {
     private fun blinkCurrentParticipant() {
         lastBlinkedTurn = turnManager.amountOfTurns
         isBlinking = true
-        BlinkEffect(battleHud.battleFieldTable, currentParticipant.character.name, Color.BLACK).start()
+        BlinkEffect(battleHud.battleFieldTable, currentParticipant.character.name).start()
         BattleSpeed.runWithDelay(BLINK_DURATION) {
             isBlinking = false
         }

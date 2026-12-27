@@ -11,16 +11,15 @@ private const val BLINK_DURATION = 0.1f
 
 class BlinkEffect(
     private val battleFieldTable: Table,
-    private val currentTargetName: String,
-    private val blinkColor: Color
+    private val currentTargetName: String
 ) {
 
     fun start() {
         val target: Actor = findActorIn(battleFieldTable) ?: return
         target.addAction(Actions.sequence(
-            Actions.color(blinkColor, BLINK_DURATION),
+            Actions.color(Color.BLACK, BLINK_DURATION),
             Actions.color(Color.WHITE, BLINK_DURATION),
-            Actions.color(blinkColor, BLINK_DURATION),
+            Actions.color(Color.BLACK, BLINK_DURATION),
             Actions.color(Color.WHITE, BLINK_DURATION)
         ))
     }

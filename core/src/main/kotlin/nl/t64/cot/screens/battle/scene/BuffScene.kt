@@ -14,10 +14,11 @@ private const val CAST_HOLD_DURATION = 0.5f
 
 class BuffScene(
     heroCharacter: Character,
-    allyCharacter: Character
+    allyCharacter: Character,
+    animationId: BattleSceneAnimationId
 ) : BattleSceneWithAlly(heroCharacter, allyCharacter) {
 
-    private val buffAnimation: BattleSceneAnimation = BattleSceneAnimationDatabase.getAnimation(BattleSceneAnimationId.BUFF)
+    private val buffAnimation: BattleSceneAnimation = BattleSceneAnimationDatabase.getAnimation(animationId)
 
     fun play(stage: Stage, statChange: StatChange, onFinished: () -> Unit) {
         fadeInAndPlay(stage, createBuff(statChange), onFinished)
