@@ -15,10 +15,7 @@ import nl.t64.cot.screens.FontProvider
 import nl.t64.cot.toTexture
 
 
-private const val ENEMY_SCALE = 2.5f
 private const val ATTACK_ANIMATION_SCALE = 1.5f
-
-private const val ENEMY_CENTER_X = 1340f
 
 private const val STEP_DISTANCE = 200f
 private const val STEP_DURATION = 0.25f
@@ -59,17 +56,10 @@ class AttackScene(
     private val enemyCharacter: Character,
     private val isHeroAttacking: Boolean,
     private val isMelee: Boolean
-) : BattleScene(heroCharacter) {
+) : BattleSceneWithEnemy(heroCharacter, enemyCharacter) {
 
-    private val enemyCombatant = EnemyCombatantActor(enemyCharacter.id, ENEMY_SCALE)
     private val targetCombatant: CombatantActor = if (isHeroAttacking) enemyCombatant else heroCombatant
     private var hitStopTimeLeft: Float = 0f
-
-    // the enemy is put behind the hero, so that a hero who steps forward stands in front of it.
-    init {
-        enemyCombatant.setPosition(ENEMY_CENTER_X - (enemyCombatant.width / 2f), heroCombatant.y)
-        addActorBefore(heroCombatant, enemyCombatant)
-    }
 
     fun play(stage: Stage, attackData: List<AttackData>, onFinished: () -> Unit) {
         fadeInAndPlay(stage, Actions.sequence(createStepForward(), createAttacks(attackData)), onFinished)

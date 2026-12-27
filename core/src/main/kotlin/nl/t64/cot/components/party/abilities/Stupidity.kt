@@ -20,7 +20,7 @@ class Stupidity(
     }
 
     override fun getCastMessage(bonusValue: Int): String {
-        return "-$bonusValue Int"
+        return "-$bonusValue"
     }
 
     override fun applyBuff(bonusValue: Int) {

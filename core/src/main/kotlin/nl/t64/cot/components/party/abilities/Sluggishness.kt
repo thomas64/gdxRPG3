@@ -20,7 +20,7 @@ class Sluggishness(
     }
 
     override fun getCastMessage(bonusValue: Int): String {
-        return "-$bonusValue Spd"
+        return "-$bonusValue"
     }
 
     override fun applyBuff(bonusValue: Int) {

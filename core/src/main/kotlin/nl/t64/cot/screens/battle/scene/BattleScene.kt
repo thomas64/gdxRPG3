@@ -64,11 +64,14 @@ abstract class BattleScene(
 
     // the change comes over the hero, so its number sinks onto the hero, unlike damage that springs off.
     protected fun showFloatingStatChange(statChange: StatChange, offsetX: Float) {
-        val number: Table = createNumber(statChange.amount,
-                                         NumberStyle.NORMAL.getFont(),
-                                         statChange.color,
-                                         statChange.affects)
-        showNumberSinkingOnto(heroCombatant, number, offsetX)
+        showNumberSinkingOnto(heroCombatant, createStatChangeNumber(statChange), offsetX)
+    }
+
+    protected fun createStatChangeNumber(statChange: StatChange): Table {
+        return createNumber(statChange.amount,
+                            NumberStyle.NORMAL.getFont(),
+                            statChange.color,
+                            statChange.affects)
     }
 
     protected fun createNumber(text: String, font: BitmapFont, color: Color, label: String?): Table {

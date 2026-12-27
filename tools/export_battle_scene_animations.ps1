@@ -12,10 +12,11 @@ $sheetDir = "$game\sprites\animations"
 # MV sheet name -> our sheet name, named after what it shows.
 # a strike is shown on every physical attack, an impact only when a spell hits.
 $sheetNames = [ordered]@{ Slash = 'physical_strike'; Claw = 'claw_strike'; Hit1 = 'hit_strike';
-                          HitFire = 'fire_impact'; Wind1 = 'wind_impact'; HitThunder = 'thunder_impact' }
+                          HitFire = 'fire_impact'; Wind1 = 'wind_impact'; HitThunder = 'thunder_impact';
+                          StateDown1 = 'debuff_circle' }
 # our animation id -> MV animation id, for the animations that are taken over as they are.
-# claw is for a scratch, hit is for a bite and a body slam.
-$takenOver = @{ swing = 6; claw = 16; hit = 1 }
+# claw is for a scratch, hit is for a bite and a body slam. debuff is placed at the feet of the target, the others at its center.
+$takenOver = @{ swing = 6; claw = 16; hit = 1; debuff = 54 }
 # our animation id -> MV animation id, for the elements. MV puts its element sheet on top of a general Hit2 base,
 # but the element sheet is complete on its own. So only that second sheet is taken over, starting at frame 0.
 $elements = @{ fire = 3; thunder = 5 }
@@ -50,8 +51,20 @@ public static class HueShift {
     src.Dispose(); o.Save(path, System.Drawing.Imaging.ImageFormat.Png); o.Dispose();
   }
 }
+public static class Tint {
+  public static void Apply(string path, double red, double green, double blue) {
+    Bitmap src = new Bitmap(path); Bitmap o = new Bitmap(src.Width, src.Height);
+    for (int y = 0; y < src.Height; y++) for (int x = 0; x < src.Width; x++) {
+      Color c = src.GetPixel(x, y); double v = Math.Max(c.R, Math.Max(c.G, c.B));
+      o.SetPixel(x, y, Color.FromArgb(c.A, (int)Math.Round(v * red), (int)Math.Round(v * green), (int)Math.Round(v * blue)));
+    }
+    src.Dispose(); o.Save(path, System.Drawing.Imaging.ImageFormat.Png); o.Dispose();
+  }
+}
 "@
 [HueShift]::Apply("$sheetDir\wind_impact.png", 200 - 156)
+# the debuff circle is almost white, so shifting its hue is not enough. it is tinted violet instead.
+[Tint]::Apply("$sheetDir\debuff_circle.png", 0.75, 0.3, 1)
 
 function Number($value) { [Math]::Round([double]$value, 4).ToString([Globalization.CultureInfo]::InvariantCulture) }
 # MV gives scale as a percentage and opacity as 0-255. they are written as factors, like libGDX uses them.
@@ -144,7 +157,8 @@ $entries = @(
     (TakeOver 'hit'),
     (TakeOverElement 'fire'),
     (Wind),
-    (TakeOverElement 'thunder')
+    (TakeOverElement 'thunder'),
+    (TakeOver 'debuff')
 )
 $json = "{`n" + ($entries -join ",`n") + "`n}`n"
 [System.IO.File]::WriteAllText("$game\configs\animations\battle_scene_animations.json", $json)

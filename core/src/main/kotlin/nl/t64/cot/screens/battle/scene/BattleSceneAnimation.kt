@@ -11,4 +11,8 @@ class BattleSceneAnimation(
     val frameDurationInSeconds: Float = 4f / 60f,
     val frames: List<List<AnimationCell>> = emptyList(),
     val flashes: List<AnimationFlash> = emptyList()
-)
+) {
+
+    val durationInSeconds: Float get() = frames.size * frameDurationInSeconds
+
+}

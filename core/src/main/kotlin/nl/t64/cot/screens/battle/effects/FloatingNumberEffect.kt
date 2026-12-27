@@ -18,12 +18,6 @@ class FloatingNumberEffect(
     private val color: Color,
 ) {
 
-    fun floatUp() {
-        findActorIn(battleFieldTable)?.let {
-            createFloatingNumber(it, initialYOffset = -15f, moveByY = 40f)
-        }
-    }
-
     fun floatDown() {
         findActorIn(battleFieldTable)?.let {
             createFloatingNumber(it, initialYOffset = 25f, moveByY = -40f)

@@ -20,7 +20,7 @@ class Debilitation(
     }
 
     override fun getCastMessage(bonusValue: Int): String {
-        return "-$bonusValue Str"
+        return "-$bonusValue"
     }
 
     override fun applyBuff(bonusValue: Int) {

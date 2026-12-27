@@ -8,7 +8,8 @@ enum class BattleSceneAnimationId {
     HIT,
     FIRE,
     WIND,
-    THUNDER;
+    THUNDER,
+    DEBUFF;
 
     val key: String = name.lowercase()
 }

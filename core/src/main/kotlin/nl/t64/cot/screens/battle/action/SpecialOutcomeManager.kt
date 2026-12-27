@@ -8,14 +8,17 @@ import nl.t64.cot.audio.playSe
 import nl.t64.cot.components.battle.*
 import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.abilities.AbilityItemId
+import nl.t64.cot.components.party.stats.StatItemId
 import nl.t64.cot.screens.battle.BattleState
 import nl.t64.cot.screens.battle.effects.BlinkEffect
 import nl.t64.cot.screens.battle.effects.FloatingNumberEffect
+import nl.t64.cot.screens.battle.scene.DebuffScene
 import nl.t64.cot.screens.battle.scene.GuardScene
 import nl.t64.cot.screens.battle.scene.PerformScene
 
 
 private const val DEFAULT_FLOATING_NUMBER_DELAY = 1.2f
+private val DEBUFF_COLOR = Color(0.75f, 0.3f, 1f, 1f)
 
 class SpecialOutcomeManager(
     private val stage: Stage,
@@ -31,6 +34,10 @@ class SpecialOutcomeManager(
             AbilityItemId.GUARD -> playGuardScene(specialData)
             AbilityItemId.PERFORM_BEAUTY,
             AbilityItemId.PERFORM_CHAOS -> playPerformScene(turnManager.getParticipant(specialData.attacker))
+            AbilityItemId.STUPIDITY -> playDebuffScene(specialData, StatItemId.INTELLIGENCE)
+            AbilityItemId.CLUMSINESS -> playDebuffScene(specialData, StatItemId.DEXTERITY)
+            AbilityItemId.DEBILITATION -> playDebuffScene(specialData, StatItemId.STRENGTH)
+            AbilityItemId.SLUGGISHNESS -> playDebuffScene(specialData, StatItemId.SPEED)
             else -> showOnBattleField(specialData)
         }
     }
@@ -55,6 +62,18 @@ class SpecialOutcomeManager(
         }
     }
 
+    private fun playDebuffScene(specialData: AttackData, reducedStat: StatItemId) {
+        val hero: Character = turnManager.getParticipant(specialData.attacker).character
+        val enemy: Character = turnManager.getParticipant(specialData.target).character
+        val statReduction = StatChange(specialData.castMessage, reducedStat.title, DEBUFF_COLOR)
+        val scene = DebuffScene(hero, enemy)
+        scene.play(stage, statReduction) {
+            scene.close {
+                battleState.isDelayingTurn = false
+            }
+        }
+    }
+
     private fun showOnBattleField(specialData: AttackData) {
         BattleSpeed.runWithDelay(0.5f) {
             when {
@@ -66,11 +85,6 @@ class SpecialOutcomeManager(
                     FloatingNumberEffect(battleFieldTable.invoke(), specialData.target, specialData.castMessage, Color.YELLOW).floatDown()
                     BlinkEffect(battleFieldTable.invoke(), specialData.target, Color.CYAN).start()
                     playSe(AudioEvent.SE_CAST_BUFF)
-                }
-                specialData.castMessage.startsWith('-') -> {
-                    FloatingNumberEffect(battleFieldTable.invoke(), specialData.target, specialData.castMessage, Color.ORANGE).floatUp()
-                    BlinkEffect(battleFieldTable.invoke(), specialData.target, Color.ORANGE).start()
-                    playSe(AudioEvent.SE_CAST_DEBUFF)
                 }
                 else -> throw IllegalArgumentException("SpecialOutcomeManager does not support this special action.")
             }

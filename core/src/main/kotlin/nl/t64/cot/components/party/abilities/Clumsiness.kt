@@ -20,7 +20,7 @@ class Clumsiness(
     }
 
     override fun getCastMessage(bonusValue: Int): String {
-        return "-$bonusValue Dex"
+        return "-$bonusValue"
     }
 
     override fun applyBuff(bonusValue: Int) {
