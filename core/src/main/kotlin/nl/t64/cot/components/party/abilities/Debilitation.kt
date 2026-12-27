@@ -1,6 +1,8 @@
 package nl.t64.cot.components.party.abilities
 
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.StatChange
+import nl.t64.cot.components.party.stats.StatItemId
 
 
 class Debilitation(
@@ -19,8 +21,8 @@ class Debilitation(
         return "-${calculateBonusValue()} Strength"
     }
 
-    override fun getCastMessage(bonusValue: Int): String {
-        return "-$bonusValue"
+    override fun createStatChange(bonusValue: Int): StatChange {
+        return createStatDecrease(StatItemId.STRENGTH, bonusValue)
     }
 
     override fun applyBuff(bonusValue: Int) {

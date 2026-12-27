@@ -1,6 +1,8 @@
 package nl.t64.cot.components.party.abilities
 
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.StatChange
+import nl.t64.cot.components.party.stats.StatItemId
 
 
 class Haste(
@@ -19,8 +21,8 @@ class Haste(
         return "+${calculateBonusValue()} Speed"
     }
 
-    override fun getCastMessage(bonusValue: Int): String {
-        return "+$bonusValue Spd"
+    override fun createStatChange(bonusValue: Int): StatChange {
+        return createStatIncrease(StatItemId.SPEED, bonusValue)
     }
 
     override fun applyBuff(bonusValue: Int) {

@@ -15,13 +15,15 @@ import nl.t64.cot.components.battle.StatChange
 import nl.t64.cot.screens.FontProvider
 
 
-private const val HERO_SCALE = 3f
+const val HERO_SCALE = 3f
 private const val GROUND_Y = 300f
 private const val HERO_X = 520f
 
 private const val SCENE_FADE_DURATION = 0.2f
 private const val PAUSE_AFTER_FADE_IN = 0.7f
 private const val PAUSE_BEFORE_FADE_OUT = 0.5f
+
+private const val FEET_ANIMATION_SCALE = 1f
 
 private const val NUMBER_FLOAT_DISTANCE = 60f
 private const val NUMBER_SINK_DEPTH_INTO_HEAD = 30f
@@ -94,6 +96,15 @@ abstract class BattleScene(
         showFloatingNumber(combatant, number, offsetX,
                            startHeightAboveHead = NUMBER_FLOAT_DISTANCE,
                            distanceY = -(NUMBER_FLOAT_DISTANCE + NUMBER_SINK_DEPTH_INTO_HEAD))
+    }
+
+    protected fun playAnimationAtFeetOf(combatant: CombatantActor, animation: BattleSceneAnimation) {
+        val animationActor = BattleSceneAnimationActor(animation,
+                                                       FEET_ANIMATION_SCALE,
+                                                       isAttackFromRight = false,
+                                                       combatant::flash)
+        animationActor.setPosition(combatant.centerX, combatant.y)
+        addActor(animationActor)
     }
 
     protected fun createWaitForNumber(numberDelay: Float): Action {

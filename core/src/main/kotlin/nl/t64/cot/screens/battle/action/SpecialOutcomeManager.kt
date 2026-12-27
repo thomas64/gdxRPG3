@@ -6,19 +6,17 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
 import nl.t64.cot.components.battle.*
-import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.abilities.AbilityItemId
-import nl.t64.cot.components.party.stats.StatItemId
 import nl.t64.cot.screens.battle.BattleState
 import nl.t64.cot.screens.battle.effects.BlinkEffect
 import nl.t64.cot.screens.battle.effects.FloatingNumberEffect
+import nl.t64.cot.screens.battle.scene.BuffScene
 import nl.t64.cot.screens.battle.scene.DebuffScene
 import nl.t64.cot.screens.battle.scene.GuardScene
 import nl.t64.cot.screens.battle.scene.PerformScene
 
 
 private const val DEFAULT_FLOATING_NUMBER_DELAY = 1.2f
-private val DEBUFF_COLOR = Color(0.75f, 0.3f, 1f, 1f)
 
 class SpecialOutcomeManager(
     private val stage: Stage,
@@ -34,10 +32,15 @@ class SpecialOutcomeManager(
             AbilityItemId.GUARD -> playGuardScene(specialData)
             AbilityItemId.PERFORM_BEAUTY,
             AbilityItemId.PERFORM_CHAOS -> playPerformScene(turnManager.getParticipant(specialData.attacker))
-            AbilityItemId.STUPIDITY -> playDebuffScene(specialData, StatItemId.INTELLIGENCE)
-            AbilityItemId.CLUMSINESS -> playDebuffScene(specialData, StatItemId.DEXTERITY)
-            AbilityItemId.DEBILITATION -> playDebuffScene(specialData, StatItemId.STRENGTH)
-            AbilityItemId.SLUGGISHNESS -> playDebuffScene(specialData, StatItemId.SPEED)
+            AbilityItemId.BRILLIANCE,
+            AbilityItemId.FINESSE,
+            AbilityItemId.MIGHT,
+            AbilityItemId.HASTE,
+            AbilityItemId.RESISTANCE -> playBuffScene(specialData)
+            AbilityItemId.STUPIDITY,
+            AbilityItemId.CLUMSINESS,
+            AbilityItemId.DEBILITATION,
+            AbilityItemId.SLUGGISHNESS -> playDebuffScene(specialData)
             else -> showOnBattleField(specialData)
         }
     }
@@ -53,21 +56,30 @@ class SpecialOutcomeManager(
 
     private fun playGuardScene(specialData: AttackData) {
         val hero: Character = turnManager.getParticipant(specialData.attacker).character
-        val defenseBonus = StatChange(specialData.castMessage, CalcAttributeId.DEFENSE.title, Color.YELLOW)
         val scene = GuardScene(hero)
-        scene.play(stage, defenseBonus) {
+        scene.play(stage, specialData.statChange!!) {
             scene.close {
                 battleState.isDelayingTurn = false
             }
         }
     }
 
-    private fun playDebuffScene(specialData: AttackData, reducedStat: StatItemId) {
+    private fun playBuffScene(specialData: AttackData) {
+        val hero: Character = turnManager.getParticipant(specialData.attacker).character
+        val ally: Character = turnManager.getParticipant(specialData.target).character
+        val scene = BuffScene(hero, ally)
+        scene.play(stage, specialData.statChange!!) {
+            scene.close {
+                battleState.isDelayingTurn = false
+            }
+        }
+    }
+
+    private fun playDebuffScene(specialData: AttackData) {
         val hero: Character = turnManager.getParticipant(specialData.attacker).character
         val enemy: Character = turnManager.getParticipant(specialData.target).character
-        val statReduction = StatChange(specialData.castMessage, reducedStat.title, DEBUFF_COLOR)
         val scene = DebuffScene(hero, enemy)
-        scene.play(stage, statReduction) {
+        scene.play(stage, specialData.statChange!!) {
             scene.close {
                 battleState.isDelayingTurn = false
             }
@@ -81,8 +93,9 @@ class SpecialOutcomeManager(
                     FloatingNumberEffect(battleFieldTable.invoke(), specialData.target, specialData.castMessage, Color.GREEN).floatDown()
                     playSe(AudioEvent.SE_POTION)
                 }
-                specialData.castMessage.startsWith('+') -> {
-                    FloatingNumberEffect(battleFieldTable.invoke(), specialData.target, specialData.castMessage, Color.YELLOW).floatDown()
+                specialData.ability == AbilityItemId.MAGIC_SHIELD -> {
+                    val shield: StatChange = specialData.statChange!!
+                    FloatingNumberEffect(battleFieldTable.invoke(), specialData.target, "${shield.amount} ${shield.affects}", shield.color).floatDown()
                     BlinkEffect(battleFieldTable.invoke(), specialData.target, Color.CYAN).start()
                     playSe(AudioEvent.SE_CAST_BUFF)
                 }

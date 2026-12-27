@@ -1,6 +1,8 @@
 package nl.t64.cot.components.party.abilities
 
+import com.badlogic.gdx.graphics.Color
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.StatChange
 
 
 private const val BASE_SHIELD_HP: Int = 15
@@ -22,8 +24,8 @@ class MagicShield(
         return "Absorbs ${calculateBonusValue()} physical damage"
     }
 
-    override fun getCastMessage(bonusValue: Int): String {
-        return "+$bonusValue Shield"
+    override fun createStatChange(bonusValue: Int): StatChange {
+        return StatChange("+$bonusValue", "Shield", Color.YELLOW)
     }
 
     override fun applyBuff(bonusValue: Int) {

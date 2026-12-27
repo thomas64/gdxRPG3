@@ -30,6 +30,7 @@ class AttackData {
     var magicAbility: AbilityItemId? = null
 
     var castMessage: String = ""
+    var statChange: StatChange? = null
 
     fun isMelee(): Boolean {
         return !isMagic() && !isRanged()

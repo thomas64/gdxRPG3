@@ -152,5 +152,44 @@
     "flashes"   : [
       {"atAnimationFrame": 5, "frameCount": 8, "color": [0.75, 0.3, 1, 0.75]}
     ]
+  },
+  "buff"   : {
+    "spriteName": "buff_circle",
+    "frames"    : [
+      [{"spriteCellIndex": 0, "x": 0, "y": -53, "scale": 2.6, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 1, "x": 0, "y": -53, "scale": 2.6, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 2, "x": 0, "y": -5, "scale": 2.6, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 3, "x": 0, "y": 107, "scale": 2.6, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": -32, "y": -123, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 4, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 10, "x": 0, "y": -201, "scale": 2, "rotation": 180, "mirror": false, "opacity": 0.5, "blend": 1},
+       {"spriteCellIndex": 11, "x": -120, "y": -123, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": -32, "y": -179, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": 50, "y": -183, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 5, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 10, "x": 0, "y": -217, "scale": 2, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": -120, "y": -183, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": -32, "y": -247, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": 50, "y": -247, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 6, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 10, "x": 0, "y": -233, "scale": 2, "rotation": 180, "mirror": false, "opacity": 0.5, "blend": 1},
+       {"spriteCellIndex": 11, "x": -120, "y": -247, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": 50, "y": -297, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": 110, "y": -123, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": -64, "y": -123, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 7, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": 110, "y": -135, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": -64, "y": -183, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 8, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": 110, "y": -199, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1},
+       {"spriteCellIndex": 11, "x": -64, "y": -247, "scale": 1, "rotation": 180, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 9, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 4, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 1, "blend": 1}],
+      [{"spriteCellIndex": 4, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 0.8, "blend": 1}],
+      [{"spriteCellIndex": 4, "x": 0, "y": -133, "scale": 2.6, "rotation": 0, "mirror": false, "opacity": 0.5, "blend": 1}]
+    ],
+    "flashes"   : [
+      {"atAnimationFrame": 5, "frameCount": 8, "color": [1, 0.8, 0.3, 0.75]}
+    ]
   }
 }

@@ -1,6 +1,8 @@
 package nl.t64.cot.components.party.abilities
 
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.StatChange
+import nl.t64.cot.components.party.stats.StatItemId
 
 
 class Resistance(
@@ -19,8 +21,8 @@ class Resistance(
         return "+${calculateBonusValue()} Willpower"
     }
 
-    override fun getCastMessage(bonusValue: Int): String {
-        return "+$bonusValue Wil"
+    override fun createStatChange(bonusValue: Int): StatChange {
+        return createStatIncrease(StatItemId.WILLPOWER, bonusValue)
     }
 
     override fun applyBuff(bonusValue: Int) {

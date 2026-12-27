@@ -1,7 +1,10 @@
 package nl.t64.cot.components.party.abilities
 
+import com.badlogic.gdx.graphics.Color
 import nl.t64.cot.components.battle.AP_CAP
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.StatChange
+import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.skills.SkillItemId
 import kotlin.math.roundToInt
@@ -41,8 +44,8 @@ class Guard(
         return "+${calculateBonusValue()}% Defense"
     }
 
-    override fun getCastMessage(bonusValue: Int): String {
-        return "+$bonusValue%"
+    override fun createStatChange(bonusValue: Int): StatChange {
+        return StatChange("+$bonusValue%", CalcAttributeId.DEFENSE.title, Color.YELLOW)
     }
 
     override fun applyBuff(bonusValue: Int) {

@@ -1,6 +1,8 @@
 package nl.t64.cot.components.party.abilities
 
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.StatChange
+import nl.t64.cot.components.party.stats.StatItemId
 
 
 class Might(
@@ -19,8 +21,8 @@ class Might(
         return "+${calculateBonusValue()} Strength"
     }
 
-    override fun getCastMessage(bonusValue: Int): String {
-        return "+$bonusValue Str"
+    override fun createStatChange(bonusValue: Int): StatChange {
+        return createStatIncrease(StatItemId.STRENGTH, bonusValue)
     }
 
     override fun applyBuff(bonusValue: Int) {

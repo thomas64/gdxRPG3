@@ -12,11 +12,14 @@ $sheetDir = "$game\sprites\animations"
 # MV sheet name -> our sheet name, named after what it shows.
 # a strike is shown on every physical attack, an impact only when a spell hits.
 $sheetNames = [ordered]@{ Slash = 'physical_strike'; Claw = 'claw_strike'; Hit1 = 'hit_strike';
-                          HitFire = 'fire_impact'; Wind1 = 'wind_impact'; HitThunder = 'thunder_impact';
-                          StateDown1 = 'debuff_circle' }
+                          HitFire = 'fire_impact'; Wind1 = 'wind_impact'; HitThunder = 'thunder_impact' }
+# buff and debuff share one MV sheet. it is almost white, so each gets its own copy, tinted by red, green and blue.
+$tintedSheets = @{ debuff = @{ mvSheet = 'StateDown1'; name = 'debuff_circle'; tint = 0.75, 0.3, 1 };
+                   buff = @{ mvSheet = 'StateDown1'; name = 'buff_circle'; tint = 1, 0.8, 0.3 } }
 # our animation id -> MV animation id, for the animations that are taken over as they are.
-# claw is for a scratch, hit is for a bite and a body slam. debuff is placed at the feet of the target, the others at its center.
-$takenOver = @{ swing = 6; claw = 16; hit = 1; debuff = 54 }
+# claw is for a scratch, hit is for a bite and a body slam. buff and debuff are placed at the feet of the target,
+# the others at its center.
+$takenOver = @{ swing = 6; claw = 16; hit = 1; debuff = 54; buff = 51 }
 # our animation id -> MV animation id, for the elements. MV puts its element sheet on top of a general Hit2 base,
 # but the element sheet is complete on its own. So only that second sheet is taken over, starting at frame 0.
 $elements = @{ fire = 3; thunder = 5 }
@@ -52,19 +55,20 @@ public static class HueShift {
   }
 }
 public static class Tint {
-  public static void Apply(string path, double red, double green, double blue) {
-    Bitmap src = new Bitmap(path); Bitmap o = new Bitmap(src.Width, src.Height);
+  public static void Apply(string sourcePath, string targetPath, double red, double green, double blue) {
+    Bitmap src = new Bitmap(sourcePath); Bitmap o = new Bitmap(src.Width, src.Height);
     for (int y = 0; y < src.Height; y++) for (int x = 0; x < src.Width; x++) {
       Color c = src.GetPixel(x, y); double v = Math.Max(c.R, Math.Max(c.G, c.B));
       o.SetPixel(x, y, Color.FromArgb(c.A, (int)Math.Round(v * red), (int)Math.Round(v * green), (int)Math.Round(v * blue)));
     }
-    src.Dispose(); o.Save(path, System.Drawing.Imaging.ImageFormat.Png); o.Dispose();
+    src.Dispose(); o.Save(targetPath, System.Drawing.Imaging.ImageFormat.Png); o.Dispose();
   }
 }
 "@
 [HueShift]::Apply("$sheetDir\wind_impact.png", 200 - 156)
-# the debuff circle is almost white, so shifting its hue is not enough. it is tinted violet instead.
-[Tint]::Apply("$sheetDir\debuff_circle.png", 0.75, 0.3, 1)
+foreach ($s in $tintedSheets.Values) {
+    [Tint]::Apply("$mv\img\animations\$($s.mvSheet).png", "$sheetDir\$($s.name).png", $s.tint[0], $s.tint[1], $s.tint[2])
+}
 
 function Number($value) { [Math]::Round([double]$value, 4).ToString([Globalization.CultureInfo]::InvariantCulture) }
 # MV gives scale as a percentage and opacity as 0-255. they are written as factors, like libGDX uses them.
@@ -104,7 +108,8 @@ function TakeOver($key) {
         })
     }
     $flashes = foreach ($t in $a.timings) { if ($t.flashScope -eq 1) { FlashJson $t.frame $t.flashDuration (ToRoundedFactors $t.flashColor) } }
-    EntryJson $key $sheetNames[$a.animation1Name] $frames $flashes
+    $spriteName = if ($tintedSheets.ContainsKey($key)) { $tintedSheets[$key].name } else { $sheetNames[$a.animation1Name] }
+    EntryJson $key $spriteName $frames $flashes
 }
 
 # a cell that MV shows again is left out, so every cell is used once. the color of the blink is MV's flash color.
@@ -158,7 +163,8 @@ $entries = @(
     (TakeOverElement 'fire'),
     (Wind),
     (TakeOverElement 'thunder'),
-    (TakeOver 'debuff')
+    (TakeOver 'debuff'),
+    (TakeOver 'buff')
 )
 $json = "{`n" + ($entries -join ",`n") + "`n}`n"
 [System.IO.File]::WriteAllText("$game\configs\animations\battle_scene_animations.json", $json)
