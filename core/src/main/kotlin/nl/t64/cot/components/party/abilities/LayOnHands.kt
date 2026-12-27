@@ -15,7 +15,7 @@ class LayOnHands(
     override fun createPreviewMessage(): String {
         return listOf(
             "Lay hands on ${target.character.name} to",
-            "restore ${calculateMaxHealPoints()} HP of ${target.character.gender} lost health?"
+            "restore ${calculateHealPoints()} HP of ${target.character.gender} lost health?"
         ).alignCenter()
     }
 

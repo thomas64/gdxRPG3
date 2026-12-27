@@ -26,10 +26,8 @@ class AttackData {
     var attackerShieldBrokeMessage: String? = null
     var isTargetDead: Boolean = false
 
-    var isHeal: Boolean = false
     var magicAbility: AbilityItemId? = null
 
-    var castMessage: String = ""
     var statChange: StatChange? = null
 
     fun isMelee(): Boolean {

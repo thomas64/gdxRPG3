@@ -1,7 +1,9 @@
 package nl.t64.cot.components.party.abilities
 
+import com.badlogic.gdx.graphics.Color
 import nl.t64.cot.components.battle.AttackData
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.StatChange
 
 
 abstract class HealingAbilityItem(
@@ -24,21 +26,19 @@ abstract class HealingAbilityItem(
         val specialData = AttackData()
         specialData.attacker = attacker.character.name
         specialData.target = target.character.name
+        specialData.ability = id
 
         val healPoints: Int = calculateHealPoints()
 
-        specialData.isHeal = true
-        specialData.castMessage = "$healPoints"
-        target.character.currentHp += healPoints
+        specialData.statChange = StatChange("+$healPoints", "Hit Points", Color.GREEN)
+        target.character.recoverPartHp(healPoints)
 
         return listOf(specialData)
     }
 
-    private fun calculateHealPoints(): Int {
-        val currentHp: Int = target.character.currentHp
-        val maximumHp: Int = target.character.maximumHp
-        val maxHealPoints: Int = calculateMaxHealPoints()
-        return if (currentHp + maxHealPoints > maximumHp) maximumHp - currentHp else maxHealPoints
+    protected fun calculateHealPoints(): Int {
+        val missingHp: Int = target.character.maximumHp - target.character.currentHp
+        return calculateMaxHealPoints().coerceAtMost(missingHp)
     }
 
     protected abstract fun calculateMaxHealPoints(): Int

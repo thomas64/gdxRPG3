@@ -15,7 +15,7 @@ class HealWithHerbs(
     override fun createPreviewMessage(): String {
         return listOf(
             "Heal ${target.character.name} with herbs to",
-            "restore ${calculateMaxHealPoints()} HP of ${target.character.gender} lost health?"
+            "restore ${calculateHealPoints()} HP of ${target.character.gender} lost health?"
         ).alignCenter()
     }
 

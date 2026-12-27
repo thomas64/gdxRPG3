@@ -67,6 +67,7 @@ class BattleDialogManager(
         if (shouldShowErrorMessage(specialAction.isCostingTooMuchApSp(), onCancelled)) return
         if (shouldShowErrorMessage(specialAction.isCostingTooMuchResources(), onCancelled)) return
         if (shouldShowErrorMessage(specialAction.isAlreadyCast(), onCancelled)) return
+        if (shouldShowErrorMessage(specialAction.isTargetAlreadyAtMaximumHp(), onCancelled)) return
         if (shouldShowErrorMessage(specialAction.isUnableWithCurrentWeapon(), onCancelled)) return
 
         val message = specialAction.createConfirmationMessage()

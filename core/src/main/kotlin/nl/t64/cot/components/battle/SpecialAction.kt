@@ -35,6 +35,21 @@ class SpecialAction(
         }
     }
 
+    fun isTargetAlreadyAtMaximumHp(): String? {
+        return if (selectedAbility is HealingAbilityItem && target.currentHp == target.maximumHp) {
+            createAlreadyAtMaximumHpMessage()
+        } else null
+    }
+
+    override fun createCommand(): String {
+        return when (selectedAbility) {
+            is Guard -> "Guard"
+            is HealingAbilityItem -> "Heal"
+            is PerformingAbilityItem -> "Perform"
+            else -> "Cast"
+        }
+    }
+
     private fun createAlreadyCastMessage(): String {
         val previewMessage: String = createPreviewMessage()
         val warningMessage1 = "[FIREBRICK]${selectedAbility.name} is already"
@@ -47,13 +62,14 @@ class SpecialAction(
                    |$warningMessage2""".trimIndent().trimMargin()
     }
 
-    override fun createCommand(): String {
-        return when (selectedAbility) {
-            is Guard -> "Guard"
-            is HealingAbilityItem -> "Heal"
-            is PerformingAbilityItem -> "Perform"
-            else -> "Cast"
-        }
+    private fun createAlreadyAtMaximumHpMessage(): String {
+        val previewMessage: String = createPreviewMessage()
+        val warningMessage = "[FIREBRICK]${target.name} is already at maximum HP!"
+        val underscores: String = createUnderscoresWithLengthOf(previewMessage, warningMessage)
+        return """ |$previewMessage
+                   |$underscores
+                   |
+                   |$warningMessage""".trimIndent().trimMargin()
     }
 
 }

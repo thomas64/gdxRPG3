@@ -73,6 +73,7 @@ data class AbilityItem(
 
     private fun createRange(): String {
         return when (target) {
+            Target.ALLY_NEAR -> System.lineSeparator() + "Range: 1"
             Target.ALLY_RANGE_3 -> System.lineSeparator() + "Range: 1-3"
             Target.ENEMY_RANGE_4 -> System.lineSeparator() + "Range: 1-4"
             else -> ""
