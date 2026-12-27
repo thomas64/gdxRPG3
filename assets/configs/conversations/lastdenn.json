@@ -292,6 +292,39 @@
       "12": {"text": ["Storms break masts and move on. This kind of grief sits in the timber and creaks for years."], "choices": [{"command": "EXIT"}]}
     }
   },
+  "lastdenn_shady_dealer"   : {
+    "name"   : "Shady figure",
+    "phrases": {
+      "1"   : {"text": ["Psssst. Hey. You there. Thirsty?"]},
+      "2"   : {
+        "choices": [
+          {"text": "*Ask what he wants.*", "nextId": "10"},
+          {"text": "*Keep walking.*", "command": "EXIT"}
+        ]
+      },
+      "10"  : {"text": ["Not so loud. Come closer... No, not that close."]},
+      "11"  : {"text": ["I've got a potion here. Just the one bottle. Your heart will kick like a mule, and your hands will move before you've told them to."]},
+      "12"  : {"text": ["And after that, you... eh. Never mind after that. The point is, it's a bargain. One gold, and it's yours."]},
+      "13"  : {
+        "choices": [
+          {"condition": ["_n_1_>=_item_inv_gold"], "text": "[1 Gold] *Buy the bottle.*", "command": "PAY_GOLD_0001", "nextId": "40"},
+          {"text": "*Ask what happens after that.*", "nextId": "15"},
+          {"text": "*Ask why it's so cheap.*", "nextId": "20"},
+          {"text": "*Ask where he got it.*", "nextId": "30"},
+          {"text": "*Decline and take your leave.*", "command": "EXIT"}
+        ]
+      },
+      "15"  : {"text": ["After that? Nothing. Maybe you'll want to sit down for a bit, that's all."]},
+      "16"  : {"text": ["Everybody likes sitting down."], "choices": [{"nextId": "13"}]},
+      "20"  : {"text": ["Because the guards like to search my coat, and they never like what they find."]},
+      "21"  : {"text": ["One gold in my pocket is just one gold. That bottle in my pocket is a night in a cell."], "choices": [{"nextId": "13"}]},
+      "30"  : {"text": ["It fell off a cart."]},
+      "31"  : {"text": ["The cart was standing still at the time. But it fell."], "choices": [{"nextId": "13"}]},
+      "40"  : {"text": ["Good choice. Now put it under your coat, and don't take it out until you're around the corner."], "choices": [{"command": "RECEIVE_ITEM"}]},
+      "1199": {"text": ["Psssst. Hey. You paid for this. Don't leave me standing here with it."], "choices": [{"command": "RECEIVE_ITEM"}]},
+      "1200": {"text": ["Bottle? What bottle? I'm just a man enjoying the shade."], "choices": [{"command": "EXIT", "nextId": "1200"}]}
+    }
+  },
   "lastdenn_workload"       : {
     "name"   : "Clerk",
     "phrases": {

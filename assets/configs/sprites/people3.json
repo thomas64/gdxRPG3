@@ -31,5 +31,6 @@
   "rich_man03"    : {"source": "richmen", "col": 3, "row": 1},
   "rich_man07"    : {"source": "richmen", "col": 3, "row": 2},
   "captain01"     : {"source": "captains", "col": 1, "row": 1},
-  "sailor01"      : {"source": "sailors", "col": 1, "row": 1}
+  "sailor01"      : {"source": "sailors", "col": 1, "row": 1},
+  "bandit01"      : {"source": "bandits1", "col": 1, "row": 1}
 }

@@ -209,6 +209,7 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
             ConversationCommand.LOAD_SCHOOL -> loadSchool(nextId)
             ConversationCommand.AUTO_SAVE -> autoSave(nextId)
             ConversationCommand.SAVE_GAME -> saveGame(nextId)
+            ConversationCommand.PAY_GOLD_0001 -> payGold(nextId, 1)
             ConversationCommand.PAY_GOLD_0500 -> payGold(nextId, 500)
             ConversationCommand.HEAL_LIFE_0015 -> healLife(nextId) { gameData.clock.takeQuarterHour() }
             ConversationCommand.HEAL_LIFE_0060 -> healLife(nextId) { gameData.clock.takeHour() }
