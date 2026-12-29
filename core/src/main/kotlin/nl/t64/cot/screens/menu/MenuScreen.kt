@@ -9,7 +9,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton
-import ktx.assets.disposeSafely
 import nl.t64.cot.Utils
 import nl.t64.cot.Utils.screenManager
 import nl.t64.cot.audio.AudioEvent
@@ -96,7 +95,6 @@ abstract class MenuScreen : Screen {
     }
 
     override fun dispose() {
-        menuFont.disposeSafely()
         stage.dispose()
     }
 

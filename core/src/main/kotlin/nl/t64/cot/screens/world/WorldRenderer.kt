@@ -1,6 +1,5 @@
 package nl.t64.cot.screens.world
 
-import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.Pixmap
@@ -23,11 +22,13 @@ private val BOTTOM_LAYERS = intArrayOf(0, 1, 2, 3)
 private val UNDER_LAYERS = intArrayOf(4, 5)
 private val OVER_LAYERS = intArrayOf(6, 7, 8)
 
+private val sharedLightBuffer: FrameBuffer by lazy {
+    FrameBuffer(Pixmap.Format.RGBA8888, Constant.SCREEN_WIDTH, Constant.SCREEN_HEIGHT, false)
+}
+
 class WorldRenderer(
     private val camera: Camera
 ) : OrthogonalTiledMapRenderer(null) {
-
-    private val frameBuffer = FrameBuffer(Pixmap.Format.RGBA8888, Gdx.graphics.width, Gdx.graphics.height, false)
 
     fun updateCamera() {
         setView(camera)
@@ -52,12 +53,12 @@ class WorldRenderer(
 
     private fun renderWithLighting(playerPosition: Vector2,
                                    renderEntities: (Batch) -> Unit) {
-        frameBuffer.begin()
+        sharedLightBuffer.begin()
         ScreenUtils.clear(getAmbientLightColor())
         renderLights(playerPosition)
-        frameBuffer.end()
+        sharedLightBuffer.end()
         renderMapLayers(renderEntities) { renderRain() }
-        renderFrameBuffer()
+        renderLightBuffer()
     }
 
     private fun renderWithoutLighting(renderEntities: (Batch) -> Unit, renderWeather: () -> Unit) {
@@ -69,12 +70,12 @@ class WorldRenderer(
         return mapManager.getAmbientLightColor() ?: Color.BLACK
     }
 
-    private fun renderFrameBuffer() {
+    private fun renderLightBuffer() {
         LightmapBlend.MULTIPLY.applyTo(batch)
         batch.projectionMatrix = batch.projectionMatrix.idt()
 
         batch.begin()
-        batch.draw(frameBuffer.colorBufferTexture, -1f, 1f, 2f, -2f)
+        batch.draw(sharedLightBuffer.colorBufferTexture, -1f, 1f, 2f, -2f)
         batch.end()
     }
 

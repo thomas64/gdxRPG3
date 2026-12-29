@@ -53,7 +53,7 @@ abstract class CutsceneScreen : Screen, ConversationObserver, BattleObserver {
     var isBgmFading: Boolean = false
     var isSkippable: Boolean = false
 
-    private lateinit var conversationDialog: ConversationDialog
+    private var conversationDialog = ConversationDialog(this)
     private var actionId = 0
     private var followingActor = Actor()
     private var isCameraFixed: Boolean = true
@@ -75,7 +75,7 @@ abstract class CutsceneScreen : Screen, ConversationObserver, BattleObserver {
     override fun show() {
         val cutsceneScreenType: ScreenType = ScreenType.entries.first { it.screenClass == javaClass }
 
-        conversationDialog = ConversationDialog(this)
+        replaceConversationDialog()
         actionId = 0
         isSkippable = preferenceManager.isDebugModeOn || gameData.cutscenes.isEverPlayedBefore(cutsceneScreenType)
         isEnding = false
@@ -179,6 +179,11 @@ abstract class CutsceneScreen : Screen, ConversationObserver, BattleObserver {
     abstract fun prepare()
 
     abstract fun exitScreen()
+
+    private fun replaceConversationDialog() {
+        conversationDialog.dispose()
+        conversationDialog = ConversationDialog(this)
+    }
 
     private fun possibleExitScreen() {
         if (isSkippable) exitScreen()

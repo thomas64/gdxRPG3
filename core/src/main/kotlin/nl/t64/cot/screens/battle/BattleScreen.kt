@@ -3,7 +3,7 @@ package nl.t64.cot.screens.battle
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.Screen
 import com.badlogic.gdx.graphics.Color
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer
+import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.actions.Actions
 import com.badlogic.gdx.scenes.scene2d.ui.Dialog
@@ -81,7 +81,7 @@ class BattleScreen : Screen {
 
     private val hudBuilder = BattleHudBuilder()
     private val menuBuilder = BattleMenuBuilder()
-    private val shapeRenderer = ShapeRenderer()
+    private val batch = SpriteBatch()
 
     private var isLoaded: Boolean = false
     @Volatile
@@ -121,7 +121,7 @@ class BattleScreen : Screen {
         isBlinking = false
 
         val camera = Camera()
-        stage = Stage(camera.viewport)
+        stage = Stage(camera.viewport, batch)
 
         Label("preLoadFont", LabelStyle(FontProvider.fffTusjBold200, Color.BLACK))
 
@@ -261,7 +261,7 @@ class BattleScreen : Screen {
         hudBuilder.dispose()
         menuBuilder.dispose()
         stage.dispose()
-        shapeRenderer.dispose()
+        batch.dispose()
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

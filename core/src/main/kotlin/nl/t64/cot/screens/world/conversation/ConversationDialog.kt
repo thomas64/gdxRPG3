@@ -15,7 +15,6 @@ import com.github.tommyettinger.textra.Font
 import com.github.tommyettinger.textra.Styles
 import com.github.tommyettinger.textra.TypingConfig
 import com.github.tommyettinger.textra.TypingLabel
-import ktx.assets.disposeSafely
 import ktx.collections.GdxArray
 import ktx.collections.toGdxArray
 import nl.t64.cot.Utils
@@ -66,7 +65,7 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
     private val stage: Stage = Stage()
     private val font: BitmapFont = FontProvider.inconsolata24
     private val smallFont: BitmapFont = FontProvider.default
-    private val typingFont: Font = Font(font)
+    private val typingFont: Font = FontProvider.typingInconsolata24
     private val label: TypingLabel = createLabel()
     private val answers: ConversationAnswers = ConversationAnswers(font)
     private val scrollPane: ScrollPane = createScrollPane()
@@ -83,9 +82,6 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
 
     fun dispose() {
         stage.dispose()
-        typingFont.dispose()
-        font.disposeSafely()
-        smallFont.disposeSafely()
     }
 
     fun show() {

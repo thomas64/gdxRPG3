@@ -10,7 +10,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle
 import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.Null
-import ktx.assets.disposeSafely
 import nl.t64.cot.Utils
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
@@ -41,7 +40,6 @@ class MessageDialog(
 
     fun dispose() {
         stage.dispose()
-        font.disposeSafely()
     }
 
     fun setActionAfterHide(actionAfterHide: () -> Unit) {
