@@ -53,6 +53,8 @@ private const val MEDIUM_PARCHMENT_WIDTH = 400f
 private const val MEDIUM_PARCHMENT_HEIGHT = 600f
 
 
+private val drawableTextures: MutableMap<Int, Texture> = mutableMapOf()
+
 object Utils {
 
     private val crystalOfTime: CrystalOfTime get() = Gdx.app.applicationListener as CrystalOfTime
@@ -357,7 +359,8 @@ fun MutableSet<Texture>.disposeAndClear() {
 }
 
 fun Color.toDrawable(): Drawable {
-    return Image(this.toTexture()).drawable
+    val texture: Texture = drawableTextures.getOrPut(Color.rgba8888(this)) { this.toTexture() }
+    return Image(texture).drawable
 }
 
 fun Color.toTexture(): Texture {

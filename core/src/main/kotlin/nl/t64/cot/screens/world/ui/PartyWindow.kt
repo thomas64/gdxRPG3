@@ -131,7 +131,7 @@ internal class PartyWindow {
         renderBackground(invertedIndex)
         shapeRenderer.color = Utils.getHpColor(hero.currentHp, hero.maximumHp).apply { a = 0.5f }
         drawBar(invertedIndex, 0f, hero.hpBarWidth)
-        shapeRenderer.color = Color.ROYAL.apply { a = 0.5f }
+        shapeRenderer.color = Constant.SP_BLUE.cpy().apply { a = 0.5f }
         drawBar(invertedIndex, 1f, hero.spBarWidth)
 
         shapeRenderer.end()

@@ -158,7 +158,7 @@ class HeroesTable {
     }
 
     private fun createSpFill(hero: HeroItem): Image {
-        return Color.ROYAL.toImage().apply {
+        return Constant.SP_BLUE.toImage().apply {
             setScaling(Scaling.stretchY)
             align = Align.left
             drawable.minWidth = (STATS_COLUMN_WIDTH / hero.maximumSp) * hero.currentSp

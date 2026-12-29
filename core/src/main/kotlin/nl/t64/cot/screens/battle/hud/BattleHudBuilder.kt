@@ -414,7 +414,7 @@ class BattleHudBuilder {
     }
 
     private fun createSpFill(hero: HeroItem): Image {
-        return Color.ROYAL.toImage().apply {
+        return Constant.SP_BLUE.toImage().apply {
             setScaling(Scaling.stretchY)
             align = Align.left
             drawable.minWidth = (BAR_WIDTH / hero.maximumSp) * hero.currentSp
