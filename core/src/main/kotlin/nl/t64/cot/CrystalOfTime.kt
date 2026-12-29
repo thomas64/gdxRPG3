@@ -14,14 +14,18 @@ import nl.t64.cot.gamestate.Scenario
 import nl.t64.cot.input.GamepadMapping
 import nl.t64.cot.resources.ResourceManager
 import nl.t64.cot.screens.ScreenManager
+import nl.t64.cot.screens.VirtualScreen
 import nl.t64.cot.screens.world.map.FogOfWarManager
 import nl.t64.cot.screens.world.map.MapManager
 
 
-class CrystalOfTime : Game() {
+class CrystalOfTime(
+    private val undoMaximize: () -> Unit
+) : Game() {
 
     private var runtime: Float = 0f
 
+    private lateinit var virtualScreen: VirtualScreen
     lateinit var preferenceManager: PreferenceManager
     val profileManager: ProfileManager = ProfileManager()
     val resourceManager: ResourceManager = ResourceManager()
@@ -35,10 +39,12 @@ class CrystalOfTime : Game() {
     val gamepadMapping: GamepadMapping = GamepadMapping()
 
     override fun create() {
-        preferenceManager = PreferenceManager()
+        preferenceManager = PreferenceManager(undoMaximize)
         if (Gdx.app.type == Application.ApplicationType.Desktop) {
-            preferenceManager.setFullscreenAccordingToPreference()
+            preferenceManager.setScreenModeAccordingToPreference()
         }
+        virtualScreen = VirtualScreen()
+        virtualScreen.installVirtualGraphics()
 
         brokerManager.profileObservers.addObserver(gameData)
         brokerManager.profileObservers.addObserver(fogOfWarManager)
@@ -51,11 +57,12 @@ class CrystalOfTime : Game() {
 
     override fun render() {
         updateTitleBar()
-        super.render()
+        virtualScreen.render { super.render() }
     }
 
     override fun dispose() {
         screenManager.dispose()
+        virtualScreen.dispose()
     }
 
     private fun updateTitleBar() {

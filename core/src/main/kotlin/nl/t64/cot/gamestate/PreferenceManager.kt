@@ -22,8 +22,11 @@ private const val TUTORIAL_DEFAULT = true
 private const val COMBAT_DETAILS_DEFAULT = false
 private const val DEBUG_MODE_DEFAULT = false
 private const val FAST_BATTLE_DEFAULT = false
+private const val MAX_WINDOW_HEIGHT_RATIO = 0.9f
 
-class PreferenceManager {
+class PreferenceManager(
+    private val undoMaximize: () -> Unit
+) {
 
     private val preferences: Preferences = Gdx.app.getPreferences(SETTINGS_FILE)
     var isFullscreen = preferences[SETTING_SCREEN, FULLSCREEN_DEFAULT]
@@ -35,18 +38,18 @@ class PreferenceManager {
     var isFastBattleOn = FAST_BATTLE_DEFAULT
 
     fun toggleFullscreen() {
-        if (Gdx.graphics.isFullscreen) {
-            setWindowedMode()
-        } else {
-            setFullscreenMode()
-        }
-        isFullscreen = Gdx.graphics.isFullscreen
+        isFullscreen = isFullscreen.not()
+        setScreenModeAccordingToPreference()
         preferences[SETTING_SCREEN] = isFullscreen
         preferences.flush()
     }
 
-    fun setFullscreenAccordingToPreference() {
-        if (isFullscreen) setFullscreenMode()
+    fun setScreenModeAccordingToPreference() {
+        if (isFullscreen) {
+            setBorderlessFullscreenMode()
+        } else {
+            setWindowedMode()
+        }
     }
 
     fun toggleMusic() {
@@ -77,21 +80,30 @@ class PreferenceManager {
         isDebugModeOn = isDebugModeOn.not()
     }
 
+    private fun setBorderlessFullscreenMode() {
+        undoMaximize.invoke()
+        val display: Graphics.DisplayMode = Gdx.graphics.displayMode
+        Gdx.graphics.setUndecorated(true)
+        changeSizeSoNextResizeAlsoRepositions(display)
+        Gdx.graphics.setWindowedMode(display.width, display.height)
+    }
+
+    private fun changeSizeSoNextResizeAlsoRepositions(display: Graphics.DisplayMode) {
+        Gdx.graphics.setWindowedMode(display.width, display.height - 1)
+    }
+
     private fun setWindowedMode() {
-        Gdx.graphics.setWindowedMode(Constant.SCREEN_WIDTH, Constant.SCREEN_HEIGHT)
+        val scale: Float = getWindowScale(Gdx.graphics.displayMode)
+        Gdx.graphics.setUndecorated(false)
+        Gdx.graphics.setWindowedMode((Constant.SCREEN_WIDTH * scale).toInt(),
+                                     (Constant.SCREEN_HEIGHT * scale).toInt())
     }
 
-    private fun setFullscreenMode() {
-        val displayMode = Gdx.graphics.displayModes
-            .filter { hasGivenResolution(it) }
-            .maxByOrNull { it.refreshRate }
-            ?: throw NoSuchElementException()
-        Gdx.graphics.setFullscreenMode(displayMode)
-    }
-
-    private fun hasGivenResolution(mode: Graphics.DisplayMode): Boolean {
-        return (mode.width == Constant.SCREEN_WIDTH
-                && mode.height == Constant.SCREEN_HEIGHT)
+    private fun getWindowScale(display: Graphics.DisplayMode): Float {
+        val maxHeight: Float = display.height * MAX_WINDOW_HEIGHT_RATIO
+        return minOf(1f,
+                     display.width.toFloat() / Constant.SCREEN_WIDTH,
+                     maxHeight / Constant.SCREEN_HEIGHT)
     }
 
 }

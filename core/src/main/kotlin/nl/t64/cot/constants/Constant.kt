@@ -8,8 +8,6 @@ object Constant {
     const val TITLE = "Adan Chronicles: Crystal of Time"
     const val SCREEN_WIDTH = 1920
     const val SCREEN_HEIGHT = 1080
-//    const val SCREEN_WIDTH = 1280
-//    const val SCREEN_HEIGHT = 720
 
     const val TILE_SIZE = 48f
     const val HALF_TILE_SIZE = 24f
