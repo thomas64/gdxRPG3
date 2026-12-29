@@ -1,5 +1,6 @@
 buttons.atlas
 abilities.atlas
+abilities2.atlas
 skills.atlas
 spells.atlas
 tiers.atlas

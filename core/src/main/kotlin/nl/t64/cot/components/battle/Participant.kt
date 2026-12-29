@@ -9,12 +9,14 @@ import nl.t64.cot.components.party.inventory.InventoryItem
 import nl.t64.cot.components.party.skills.SkillItemId
 import nl.t64.cot.components.party.stats.StatItemId
 import nl.t64.cot.screens.battle.BattleUtils
+import kotlin.random.Random
 
 
 internal const val BASE_TURN_COUNTER_GAIN: Int = 10
 private const val PENALTY_AP: Int = 4
 private const val BASE_PUSH_ON_SP: Int = 10
 private const val PUSH_ON_SP_INCREASE: Int = 5
+private const val MINIMUM_AP_WHEN_DROWSY: Int = 2
 
 class Participant(
     val character: Character
@@ -36,6 +38,10 @@ class Participant(
 
     var performingType: AbilityItemId? = null
     val isPerforming: Boolean get() = performingType != null
+    private var resistanceToDrowsiness: Int = rollResistanceToDrowsiness()
+    val isDrowsy: Boolean
+        get() = character.bonus.drowsyChanceFromTroubadour > resistanceToDrowsiness
+            && calculateFreshApWhenAwake() > MINIMUM_AP_WHEN_DROWSY
     var hasFailedToFlee: Boolean = false
     val isGuarding: Boolean get() = character.bonus.defenseFromGuard > 0
     private var timesPushedOn: Int = 0
@@ -52,6 +58,7 @@ class Participant(
     fun finishTurn() {
         carryOverAp = calculateCarryOverAp()
         hasFailedToFlee = false
+        resistanceToDrowsiness = rollResistanceToDrowsiness()
         timesPushedOn = 0
     }
 
@@ -216,7 +223,16 @@ class Participant(
     }
 
     private fun calculateFreshAp(): Int {
+        val apWhenAwake: Int = calculateFreshApWhenAwake()
+        return if (isDrowsy) apWhenAwake - 1 else apWhenAwake
+    }
+
+    private fun calculateFreshApWhenAwake(): Int {
         return (maximumAP + carryOverAp - apDebt).coerceIn(0, AP_CAP)
+    }
+
+    private fun rollResistanceToDrowsiness(): Int {
+        return Random.nextInt(0, 100)
     }
 
     // todo, this crashes when the inventory is full: autoSetItem() finds no empty slot for the weapon.
@@ -255,6 +271,7 @@ class Participant(
             AbilityItemId.HEAL_WITH_HERBS -> HealWithHerbs(abilityItem, this)
             AbilityItemId.PERFORM_BEAUTY -> PerformBeauty(abilityItem, this)
             AbilityItemId.PERFORM_CHAOS -> PerformChaos(abilityItem, this)
+            AbilityItemId.LULLABY -> Lullaby(abilityItem, this)
 
             AbilityItemId.FIRE,
             AbilityItemId.ELFIRE,

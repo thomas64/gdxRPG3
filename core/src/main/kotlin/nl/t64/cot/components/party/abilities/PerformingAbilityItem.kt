@@ -1,9 +1,13 @@
 package nl.t64.cot.components.party.abilities
 
 import nl.t64.cot.components.battle.AttackData
+import nl.t64.cot.components.battle.BASE_TURN_COUNTER_GAIN
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.screens.battle.BattleUtils
 import kotlin.math.roundToInt
 
+
+private const val SPEED_FOR_NORMAL_SP_COST: Int = 15
 
 abstract class PerformingAbilityItem(
     abilityItem: AbilityItem,
@@ -12,6 +16,17 @@ abstract class PerformingAbilityItem(
     abilityItem,
     attacker
 ) {
+
+    override fun handle(): List<AttackData> {
+        val specialData = AttackData()
+        specialData.attacker = attacker.character.name
+        specialData.ability = id
+
+        attacker.startPerforming(id)
+        BattleUtils.applyEffectsOfPerformance()
+
+        return listOf(specialData)
+    }
 
     override fun createCopyForPreview(): BattleAbilityItem {
         throw IllegalStateException("PerformingAbilityItem does not support preview copies.")
@@ -23,6 +38,12 @@ abstract class PerformingAbilityItem(
 
 }
 
+fun calculatePerformSp(normalSp: Int, speed: Int): Int {
+    val normalTurnCounterGain: Int = BASE_TURN_COUNTER_GAIN + SPEED_FOR_NORMAL_SP_COST
+    val turnCounterGain: Int = BASE_TURN_COUNTER_GAIN + speed
+    return (normalSp * normalTurnCounterGain / turnCounterGain.toFloat()).roundToInt()
+}
+
 fun calculatePerformBonus(baseHit: Int, troubadourRank: Int): Int {
     val rankRatio: Float = (troubadourRank + 1) / 11f
     return (0.35f * (100 - baseHit) * rankRatio).roundToInt().coerceAtLeast(0)
@@ -31,6 +52,10 @@ fun calculatePerformBonus(baseHit: Int, troubadourRank: Int): Int {
 fun calculatePerformPenalty(baseHit: Int, troubadourRank: Int): Int {
     val rankRatio: Float = (troubadourRank + 1) / 11f
     return (0.2f * baseHit * rankRatio).roundToInt()
+}
+
+fun calculateDrowsyChance(troubadourRank: Int): Int {
+    return (50 + 5 * (troubadourRank - 1)).coerceAtMost(100)
 }
 
 /*

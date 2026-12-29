@@ -38,6 +38,11 @@ data class AbilityItem(
         return copy()
     }
 
+    fun withSpCostFor(speed: Int): AbilityItem {
+        val isPerformance: Boolean = skill == SkillItemId.TROUBADOUR
+        return if (isPerformance) copy(sp = calculatePerformSp(sp, speed)) else this
+    }
+
     fun isWeaponAllowed(weapon: InventoryItem?): Boolean {
         if (weapon == null && weaponSkills.isNotEmpty()) return false
         if (weaponSkills.isEmpty()) return true

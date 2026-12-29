@@ -23,7 +23,7 @@
     "abilities": [
       "strike_2", "strike_3", "strike_4",
       "stagger", "guard",
-      "perform_beauty", "perform_chaos"
+      "lullaby"
     ],
     "inventory": {
       "weapon": "basic_mozes_bow",

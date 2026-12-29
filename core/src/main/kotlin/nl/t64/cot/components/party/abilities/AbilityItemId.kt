@@ -29,6 +29,7 @@ enum class AbilityItemId : SuperEnum {
     HEAL_WITH_HERBS,
     PERFORM_BEAUTY,
     PERFORM_CHAOS,
+    LULLABY,
 
     FIRE,
     ELFIRE,

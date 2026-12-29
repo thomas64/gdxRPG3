@@ -39,8 +39,10 @@
   "troubadour": {
     "upgrade"    : 8,
     "description": [
-      "- 'Troubadour' allows the possibility to play and sing inspirationally in combat,",
-      "  increasing your party's 'Chance to hit' or decreasing the enemy's 'Chance to hit'."
+      "- 'Troubadour' allows the possibility to perform songs in combat.",
+      "  Each song has its own effect on your party or on the enemies,",
+      "  as long as you are performing.",
+      "  Each rank in 'Troubadour' makes that effect stronger."
     ]
   },
   "thief"     : {

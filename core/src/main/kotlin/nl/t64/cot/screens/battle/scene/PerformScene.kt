@@ -45,6 +45,7 @@ class PerformScene(
         return when (this) {
             AbilityItemId.PERFORM_BEAUTY -> "Beauty"
             AbilityItemId.PERFORM_CHAOS -> "Chaos"
+            AbilityItemId.LULLABY -> "Lullaby"
             else -> throw IllegalArgumentException("PerformScene does not support $this.")
         }
     }
@@ -52,7 +53,8 @@ class PerformScene(
     private fun AbilityItemId.getPerformanceSound(): AudioEvent {
         return when (this) {
             AbilityItemId.PERFORM_BEAUTY -> AudioEvent.SE_PERFORM_BUFF
-            AbilityItemId.PERFORM_CHAOS -> AudioEvent.SE_PERFORM_DEBUFF
+            AbilityItemId.PERFORM_CHAOS,
+            AbilityItemId.LULLABY -> AudioEvent.SE_PERFORM_DEBUFF
             else -> throw IllegalArgumentException("PerformScene does not support $this.")
         }
     }

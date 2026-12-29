@@ -207,6 +207,7 @@ class BattleFieldTableBuilder(
             addPossibleBattleLock(participant)
             addPossiblePerformance(participant)
             addPossibleGuard(participant)
+            addPossibleDrowsiness(participant)
         }).padRight(1f)
     }
 
@@ -296,6 +297,7 @@ class BattleFieldTableBuilder(
             when (participant.performingType) {
                 AbilityItemId.PERFORM_BEAUTY -> add(Container(Label("+++", style)).top().right().padRight(4f))
                 AbilityItemId.PERFORM_CHAOS -> add(Container(Label("---", style)).top().right().padRight(4f))
+                AbilityItemId.LULLABY -> add(Container(Label("~~~", style)).top().right().padRight(4f))
                 else -> throw IllegalStateException("Unknown performing AbilityItemId: ${participant.performingType}")
             }
         }
@@ -305,6 +307,13 @@ class BattleFieldTableBuilder(
         if (participant.isGuarding) {
             val style = LabelStyle(FontProvider.default, Color.YELLOW)
             add(Container(Label("+", style)).top().right().padRight(4f))
+        }
+    }
+
+    private fun Stack.addPossibleDrowsiness(participant: Participant) {
+        if (participant.isDrowsy) {
+            val style = LabelStyle(FontProvider.default, Color.VIOLET)
+            add(Container(Label("Zzz", style)).bottom().right().padRight(4f))
         }
     }
 

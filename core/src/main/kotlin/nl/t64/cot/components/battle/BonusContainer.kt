@@ -32,6 +32,7 @@ class BonusContainer {
 
     var hitBonusFromTroubadour: Int = 0
     var hitPenaltyFromTroubadour: Int = 0
+    var drowsyChanceFromTroubadour: Int = 0
 
     fun reset() {
         defenseFromGuard = 0
@@ -50,6 +51,7 @@ class BonusContainer {
         stealthFromPotion = 0
         hitBonusFromTroubadour = 0
         hitPenaltyFromTroubadour = 0
+        drowsyChanceFromTroubadour = 0
     }
 
     fun wouldPotionHaveEffect(potion: InventoryItem): Boolean {

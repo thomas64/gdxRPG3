@@ -1,8 +1,6 @@
 package nl.t64.cot.components.party.abilities
 
-import nl.t64.cot.components.battle.AttackData
 import nl.t64.cot.components.battle.Participant
-import nl.t64.cot.screens.battle.BattleUtils
 
 
 class PerformBeauty(
@@ -21,17 +19,6 @@ class PerformBeauty(
             Bonus to hit for all allies,
             as long as you are performing.
         """.trimIndent().trimMargin()
-    }
-
-    override fun handle(): List<AttackData> {
-        val specialData = AttackData()
-        specialData.attacker = attacker.character.name
-        specialData.ability = id
-
-        attacker.startPerforming(id)
-        BattleUtils.applyEffectsOfPerformance()
-
-        return listOf(specialData)
     }
 
 }

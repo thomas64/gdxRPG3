@@ -1,6 +1,7 @@
 package nl.t64.cot.components.battle
 
 import nl.t64.cot.components.party.abilities.AbilityItemId
+import nl.t64.cot.components.party.abilities.calculateDrowsyChance
 import nl.t64.cot.components.party.abilities.calculatePerformBonus
 import nl.t64.cot.components.party.abilities.calculatePerformPenalty
 import nl.t64.cot.components.party.skills.SkillItemId
@@ -31,6 +32,10 @@ class TroubadourEffectHandler(
                         calculatePerformPenalty(it.character.getCalculatedTotalHit(), skillRank)
                 }
 
+            AbilityItemId.LULLABY -> participants
+                .filterNot { it.isHero }
+                .forEach { it.character.bonus.drowsyChanceFromTroubadour = calculateDrowsyChance(skillRank) }
+
             else -> throw IllegalStateException("Unknown performing AbilityItemId: $performance")
         }
     }
@@ -39,6 +44,7 @@ class TroubadourEffectHandler(
         participants.forEach {
             it.character.bonus.hitBonusFromTroubadour = 0
             it.character.bonus.hitPenaltyFromTroubadour = 0
+            it.character.bonus.drowsyChanceFromTroubadour = 0
         }
     }
 

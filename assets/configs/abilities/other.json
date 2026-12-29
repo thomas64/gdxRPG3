@@ -39,6 +39,22 @@
       "equal to 20 HP for each rank in 'Healer'."
     ]
   },
+  "lullaby"        : {
+    "name"       : "Grace's Lullaby",
+    "is_special" : true,
+    "target"     : "ALL_ENEMIES",
+    "ap"         : 99,
+    "sp"         : 5,
+    "skill"      : "TROUBADOUR",
+    "min_skill"  : 1,
+    "description": [
+      "Each enemy has a chance to become drowsy and start",
+      "its turn with 1 AP less, as long as you are performing.",
+      "The chance is 50% at rank 1 in 'Troubadour',",
+      "and +5% for each rank after that.",
+      "An enemy will never drop below 2 AP."
+    ]
+  },
   "perform_beauty" : {
     "name"       : "Perform Beauty",
     "is_special" : true,

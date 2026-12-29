@@ -19,7 +19,8 @@ class SpecialOutcomeManager(
         when (specialData.ability) {
             AbilityItemId.GUARD -> playGuardScene(specialData)
             AbilityItemId.PERFORM_BEAUTY,
-            AbilityItemId.PERFORM_CHAOS -> playPerformScene(turnManager.getParticipant(specialData.attacker))
+            AbilityItemId.PERFORM_CHAOS,
+            AbilityItemId.LULLABY -> playPerformScene(turnManager.getParticipant(specialData.attacker))
             AbilityItemId.BRILLIANCE,
             AbilityItemId.FINESSE,
             AbilityItemId.MIGHT,

@@ -92,7 +92,8 @@ abstract class Character(
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     fun getAllAbilities(): List<AbilityItem> {
-        return abilities.getAll()
+        val speed: Int = getCalculatedTotalStatOf(StatItemId.SPEED)
+        return abilities.getAll().map { it.withSpCostFor(speed) }
     }
 
     fun getCalculatedTotalStatOf(statItemId: StatItemId): Int {
