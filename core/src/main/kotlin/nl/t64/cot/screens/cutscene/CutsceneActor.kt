@@ -6,6 +6,7 @@ import com.badlogic.gdx.utils.Align
 import com.badlogic.gdx.utils.Scaling
 import nl.t64.cot.Utils.gameData
 import nl.t64.cot.constants.Constant
+import nl.t64.cot.screens.world.atmosphere.LitSchedule
 import nl.t64.cot.screens.world.entity.*
 import nl.t64.cot.screens.world.entity.events.DirectionEvent
 import nl.t64.cot.screens.world.entity.events.StateEvent
@@ -54,9 +55,9 @@ class CutsceneActor : Image {
             return CutsceneActor(entity, Direction.SOUTH)
         }
 
-        fun createDoor(doorId: String): CutsceneActor {
+        fun createDoor(doorId: String, litSchedule: LitSchedule? = null): CutsceneActor {
             val door = gameData.doors.getDoor(doorId)
-            val entity = Entity(doorId, InputEmpty(), PhysicsDoor(door), GraphicsDoor(door))
+            val entity = Entity(doorId, InputEmpty(), PhysicsDoor(door), GraphicsDoor(door, litSchedule))
             return CutsceneActor(entity, EntityState.CLOSED)
         }
 

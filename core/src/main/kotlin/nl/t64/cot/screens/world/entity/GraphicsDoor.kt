@@ -21,7 +21,7 @@ private const val FRAME_DURATION = Constant.FAST_FRAMES
 
 class GraphicsDoor(
     private val door: Door,
-    private val litSchedule: LitSchedule? = null
+    private val litSchedule: LitSchedule?
 ) : GraphicsComponent() {
     private val openAnimation: Animation<TextureRegion> = loadAnimation(door.spriteId, false)
     private val litAnimation: Animation<TextureRegion>? = litSchedule?.let { loadAnimation(door.litSpriteId, false) }
@@ -68,7 +68,7 @@ class GraphicsDoor(
     }
 
     override fun getAnimation(): Animation<TextureRegion> {
-        return openAnimation    // todo, doorshadow is not possible in cutscenes this way atm.
+        return getCurrentAnimation()    // todo, doorshadow is not possible in cutscenes this way atm.
     }
 
     private fun setPlayMode() {

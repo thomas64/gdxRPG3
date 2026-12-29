@@ -44,6 +44,10 @@ class LitSchedule(
         const val NEVER = "never"
         const val DEFAULT_UNLIT_FROM = "08:00"
         const val DEFAULT_LIT_FROM = "19:00"
+
+        fun createDefault(): LitSchedule {
+            return LitSchedule(MapProperties(), 0L, DEFAULT_LIT_FROM)
+        }
     }
 
 }

@@ -9,11 +9,14 @@ import nl.t64.cot.audio.playBgm
 import nl.t64.cot.audio.playSe
 import nl.t64.cot.audio.stopAllBgm
 import nl.t64.cot.constants.Constant
+import nl.t64.cot.screens.world.atmosphere.LitSchedule
 import nl.t64.cot.screens.world.entity.Direction
 import nl.t64.cot.screens.world.entity.EntityState
 import nl.t64.cot.sfx.TransitionAction
 import nl.t64.cot.sfx.TransitionType
 
+
+private const val DOOR_OF_MOZES = "door_simple_left3"
 
 class SceneIntro : CutsceneScreen() {
 
@@ -25,7 +28,7 @@ class SceneIntro : CutsceneScreen() {
     override fun prepare() {
         isSkippable = true
 
-        door1 = CutsceneActor.createDoor("door_simple_left3")
+        door1 = CutsceneActor.createDoor(DOOR_OF_MOZES, LitSchedule.createDefault())
         mozes = CutsceneActor.createCharacter("mozes")
         grace = CutsceneActor.createCharacter("girl01")
         oldWoman = CutsceneActor.createCharacter("oldwoman01")
@@ -53,7 +56,7 @@ class SceneIntro : CutsceneScreen() {
                     582 AD""".trimIndent())
                 title.setPosition(camera.position.x - (title.width / 2f), camera.position.y)
                 door1.setPosition(528f, 1344f)
-                mozes.setPosition(528f, 1344f)
+                mozes.setPosition(528f, 1348f)
                 grace.setPosition(200f, 1310f)
                 grace.entityState = EntityState.RUNNING
                 grace.isVisible = true
@@ -93,6 +96,7 @@ class SceneIntro : CutsceneScreen() {
                 Actions.delay(5f),
                 Actions.run {
                     door1.entityState = EntityState.OPENED
+                    gameData.doors.getDoor(DOOR_OF_MOZES).open()
                     playSe(AudioEvent.SE_SMALL_DOOR)
                 }
             ), door1),
@@ -103,7 +107,7 @@ class SceneIntro : CutsceneScreen() {
                 Actions.fadeIn(0.3f),
                 Actions.delay(0.5f),
                 Actions.run { mozes.entityState = EntityState.WALKING },
-                Actions.moveBy(0f, -24f, 1f),
+                Actions.moveBy(0f, -28f, 1f),
                 Actions.run { mozes.entityState = EntityState.STANDING },
                 Actions.delay(0.3f),
                 Actions.run { mozes.direction = Direction.EAST },
@@ -137,7 +141,7 @@ class SceneIntro : CutsceneScreen() {
                         Actions.run { grace.entityState = EntityState.WALKING },
                         Actions.moveTo(528f, 1310f, 6f),
                         Actions.run { grace.direction = Direction.NORTH },
-                        Actions.moveTo(528f, 1344f, 1f)
+                        Actions.moveTo(528f, 1348f, 1f)
                     ),
                     actionWalkSound(grace, 7f, NORMAL_STEP)
                 ),
@@ -147,7 +151,7 @@ class SceneIntro : CutsceneScreen() {
                 Actions.delay(9f),
                 Actions.run { mozes.direction = Direction.NORTH },
                 Actions.run { mozes.entityState = EntityState.WALKING },
-                Actions.moveBy(0f, 24f, 1f),
+                Actions.moveBy(0f, 28f, 1f),
                 Actions.fadeOut(0.3f)
             ), mozes),
             Actions.delay(16f),
@@ -264,6 +268,11 @@ class SceneIntro : CutsceneScreen() {
 
         gameData.clock.setTimeOfDay("07:30")
         endCutsceneAndOpenMap(Constant.STARTING_MAP, "scene_intro")
+    }
+
+    override fun hide() {
+        super.hide()
+        gameData.doors.getDoor(DOOR_OF_MOZES).close()
     }
 
 }
