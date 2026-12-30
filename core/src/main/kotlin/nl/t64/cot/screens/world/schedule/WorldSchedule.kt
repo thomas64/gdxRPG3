@@ -32,9 +32,13 @@ class WorldSchedule {
                                                                LastdennPierGuard2())
 
     fun update() {
-        entitySchedules.forEach { it.update() }
+        updateEntities()
         MapScheduleDatabase.getScheduleByMapName(mapManager.currentMap.mapTitle)?.update()
         possibleShowFinalWarning()
+    }
+
+    fun updateEntities() {
+        entitySchedules.forEach { it.update() }
     }
 
     private fun MapSchedule.update() {

@@ -3,6 +3,7 @@ package nl.t64.cot.components.time
 import nl.t64.cot.Utils.gameData
 import java.time.Duration
 import java.time.LocalDateTime
+import java.time.LocalTime
 import kotlin.math.floor
 
 
@@ -145,8 +146,12 @@ class Clock {
     }
 
     fun getTimeOfDayFormatted(): String {
-        val seconds = START_OF_DAY + (passedSeconds / 2f)
-        return String.format("%02d:%02d", seconds.toHours(), seconds.toMinutes())
+        return getTimeOfDay().toString()
+    }
+
+    fun getTimeOfDay(): LocalTime {
+        val seconds: Float = START_OF_DAY + (passedSeconds / 2f)
+        return LocalTime.of(seconds.toHours(), seconds.toMinutes())
     }
 
     private fun Float.toHours(): Int {

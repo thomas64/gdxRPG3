@@ -17,6 +17,7 @@ internal class WorldScreenListener(
     private val doBeforeLoadScreen: () -> Unit,
     private val showHidePartyWindowFunction: () -> Unit,
     private val openMiniMap: () -> Unit,
+    private val openWaitDialog: () -> Unit,
     private val setShowGrid: () -> Unit,
     private val setShowObjects: () -> Unit,
     private val setShowDebug: () -> Unit
@@ -58,6 +59,7 @@ internal class WorldScreenListener(
 
         when (keycode) {
             Constant.KEYCODE_SELECT, Input.Keys.M -> openMiniMap.invoke()
+            Constant.KEYCODE_RIGHT, Input.Keys.W -> openWaitDialog.invoke()
             Constant.KEYCODE_R3, Input.Keys.P -> showHidePartyWindowFunction.invoke()
 
             Constant.KEYCODE_START, Input.Keys.ESCAPE -> MenuPause.load()

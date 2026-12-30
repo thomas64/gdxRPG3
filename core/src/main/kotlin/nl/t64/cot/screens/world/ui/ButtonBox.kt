@@ -31,7 +31,7 @@ internal class ButtonBox {
         shapeRenderer.dispose()
     }
 
-    fun update(isMinimapPossible: Boolean, dt: Float) {
+    fun update(isMinimapPossible: Boolean, isWaitPossible: Boolean, dt: Float) {
         table.clear()
 
         val extraMargin: Float
@@ -41,6 +41,7 @@ internal class ButtonBox {
                 "Inventory" to "[ Y ]",
                 "Quest log" to "[ X ]",
                 "Map" to "[ Select ]",
+                "Wait" to "[ B ]",
                 "Party" to "[ R-Stick ]",
                 "Tutorial" to "[ L-Stick ]"
             ).also { extraMargin = GAMEPAD_EXTRA_MARGIN }
@@ -50,13 +51,14 @@ internal class ButtonBox {
                 "Inventory" to "[ I ]",
                 "Quest log" to "[ L ]",
                 "Map" to "[ M ]",
+                "Wait" to "[ W ]",
                 "Party" to "[ P ]",
                 "Tutorial" to "[ T ]"
             ).also { extraMargin = 0f }
         }
 
         actions.forEach { (action, button) ->
-            val labelStyle = getLabelStyle(action, isMinimapPossible)
+            val labelStyle = getLabelStyle(action, isMinimapPossible, isWaitPossible)
             table.add(Label(action, labelStyle))
             table.add(Label(button, labelStyle)).row()
         }
@@ -76,8 +78,12 @@ internal class ButtonBox {
         stage.draw()
     }
 
-    private fun getLabelStyle(action: String, isMinimapPossible: Boolean): LabelStyle {
-        return if (action == "Map" && !isMinimapPossible) grayFontStyle else whiteFontStyle
+    private fun getLabelStyle(action: String, isMinimapPossible: Boolean, isWaitPossible: Boolean): LabelStyle {
+        return when {
+            action == "Map" && !isMinimapPossible -> grayFontStyle
+            action == "Wait" && !isWaitPossible -> grayFontStyle
+            else -> whiteFontStyle
+        }
     }
 
     private fun createTable(): Table {

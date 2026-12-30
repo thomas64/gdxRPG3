@@ -16,8 +16,9 @@ private const val MINIMAL_NODES_BEFORE_STARTING_A_BATTLE = 5
 class PhysicsEnemy : PhysicsComponent() {
 
     private lateinit var battleId: String
-    private lateinit var path: DefaultGraphPath<TiledNode>
-    private var isDetectingPlayer: Boolean = false
+    private var path: DefaultGraphPath<TiledNode> = DefaultGraphPath()
+    var isDetectingPlayer: Boolean = false
+        private set
     private var isBumped: Boolean = false
     private var isSelected: Boolean = false
 

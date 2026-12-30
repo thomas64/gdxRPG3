@@ -15,7 +15,7 @@ import nl.t64.cot.screens.FontProvider
 
 
 private const val TABLE_POSITION_X = 30f
-private const val TABLE_POSITION_Y = 205f
+private const val TABLE_POSITION_Y = 224f
 private const val TABLE_WIDTH = 165f
 private const val PAD = 15f
 

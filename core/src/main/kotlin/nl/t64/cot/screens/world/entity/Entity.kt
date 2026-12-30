@@ -105,6 +105,10 @@ class Entity(
         return physicsComponent is PhysicsScheduledNpc
     }
 
+    fun isDetectingPlayer(): Boolean {
+        return physicsComponent is PhysicsEnemy && physicsComponent.isDetectingPlayer
+    }
+
     fun isInActionRect(checkRect: Rectangle): Boolean {
         return checkRect.overlaps(physicsComponent.boundingBox)
     }

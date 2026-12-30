@@ -24,7 +24,7 @@
       "7"  : {
         "choices": [
           {"text": "*Inquire about any exceptions.*", "nextId": "8"},
-          {"condition": ["diplomat3"], "text": "[Diplomat 3] *Make a formal request in the name of the priest.*", "nextId": "15"},
+          {"condition": ["diplomat4"], "text": "[Diplomat 4] *Make a formal request in the name of the priest.*", "nextId": "15"},
           {"text": "*Take your leave.*", "command": "EXIT"}
         ]
       },
@@ -35,7 +35,7 @@
         "choices": [
           {"text": "*All right, stand by and wait until 15:00.* [BLUE](Skip time)", "command": "RELOAD_NPCS_1458"},
           {"text": "*Inquire about any exceptions.*", "nextId": "8"},
-          {"condition": ["diplomat3"], "text": "[Diplomat 3] *Make a formal request in the name of the priest.*", "nextId": "15"},
+          {"condition": ["diplomat4"], "text": "[Diplomat 4] *Make a formal request in the name of the priest.*", "nextId": "15"},
           {"text": "*Take your leave.*", "command": "EXIT"}
         ]
       },

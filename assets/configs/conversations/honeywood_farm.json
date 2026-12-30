@@ -219,7 +219,7 @@
         ]
       },
       "20": {"text": ["Mozes, what did I tell you?! I won't be done with my chores until 10:00. Come back then, and not one minute later!"], "choices": [{"nextId": "17"}]},
-      "21": {"text": ["Ugh!"], "choices": [{"command": "HARD_SKIP_TO_0956", "nextId": "25"}]},
+      "21": {"text": ["Ugh!"], "choices": [{"command": "FADE_SKIP_TO_0956", "nextId": "25"}]},
       "25": {"text": ["Mozes, stop being so annoying! Just a few more minutes and I'll be done. Go away!"], "choices": [{"command": "AUTO_SAVE", "nextId": "25"}]}
     }
   },

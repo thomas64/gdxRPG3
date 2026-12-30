@@ -52,13 +52,17 @@ import nl.t64.cot.screens.world.ui.ButtonBox
 import nl.t64.cot.screens.world.ui.ClockBox
 import nl.t64.cot.screens.world.ui.MovementBox
 import nl.t64.cot.screens.world.ui.PartyWindow
+import nl.t64.cot.screens.world.wait.WaitDialog
 import nl.t64.cot.sfx.TimeWarpEffect
 import nl.t64.cot.sfx.Transition
 import nl.t64.cot.sfx.TransitionImage
 import nl.t64.cot.sfx.TransitionPurpose
+import java.time.LocalTime
 import java.util.*
 import kotlin.concurrent.thread
 
+
+private const val WAIT_FADE_DURATION = 4f
 
 class WorldScreen : Screen, ConversationObserver, BattleObserver {
 
@@ -74,6 +78,7 @@ class WorldScreen : Screen, ConversationObserver, BattleObserver {
     private val partyWindow = PartyWindow().apply { showHide() }
     private val conversationDialog = ConversationDialog(this)
     private val messageDialog = MessageDialog(multiplexer)
+    private val waitDialog = WaitDialog({ waitUntil(it) }, { stopWaiting() })
     private val messageTooltip = MessageTooltip()
 
     private val player = Entity(Constant.PLAYER_ID, InputPlayer(multiplexer), PhysicsPlayer(), GraphicsPlayer())
@@ -455,12 +460,13 @@ class WorldScreen : Screen, ConversationObserver, BattleObserver {
         gridRenderer.possibleRender()
         debugRenderer.possibleRenderObjects(doorList + lootList + npcEntities + visibleScheduledEntities + partyMembers + player)
         debugBox.possibleUpdate(dt)
-        buttonsBox.update(camera.isZoomPossible(), dt)
+        buttonsBox.update(camera.isZoomPossible(), isWaitPossible(), dt)
         movementBox.update(player.moveSpeed, dt)
         partyWindow.update(dt)
         clockBox.render(dt)
         conversationDialog.update(dt)
         messageDialog.update(dt)
+        waitDialog.update(dt)
 
         stage.act(dt)
         if (isInMapTransition) {
@@ -510,11 +516,47 @@ class WorldScreen : Screen, ConversationObserver, BattleObserver {
         camera.setInitPosition(player.position)
     }
 
+    private fun openWaitDialog() {
+        if (isWaitPossible()) {
+            player.resetInputWithoutStance()
+            gameState = GameState.DIALOG
+            waitDialog.show(gameData.clock.getTimeOfDay())
+        } else {
+            playSe(AudioEvent.SE_MENU_ERROR)
+        }
+    }
+
+    private fun isWaitPossible(): Boolean {
+        return gameData.clock.isRunning() && npcEntities.none { it.isDetectingPlayer() }
+    }
+
+    private fun waitUntil(time: LocalTime) {
+        setInputProcessors(null)
+        fadeOut(duration = WAIT_FADE_DURATION,
+                actionDuringFade = { skipTimeTo(time) },
+                actionAfterFade = { stopWaiting() })
+    }
+
+    private fun skipTimeTo(time: LocalTime) {
+        playSe(AudioEvent.SE_CLOCK_TICKING)
+        gameData.clock.setTimeOfDay(time.toString())
+        mapManager.fadeRainVolume()
+        reloadNpcs()
+        worldSchedule.updateEntities()
+        mapManager.updateConditionLayers()
+    }
+
+    private fun stopWaiting() {
+        gameState = GameState.RUNNING
+        setInputProcessors(multiplexer)
+    }
+
     private fun createListener(): WorldScreenListener {
         return WorldScreenListener({ isInTransition },
                                    { player.resetInputWithoutStance(); render(0f) },
                                    { partyWindow.showHide() },
                                    { openMiniMap() },
+                                   { openWaitDialog() },
                                    { gridRenderer.setShowGrid() },
                                    { debugRenderer.setShowObjects() },
                                    { debugBox.setShowDebug() })
@@ -560,6 +602,7 @@ class WorldScreen : Screen, ConversationObserver, BattleObserver {
         partyWindow.dispose()
         conversationDialog.dispose()
         messageDialog.dispose()
+        waitDialog.dispose()
         debugRenderer.dispose()
         gridRenderer.dispose()
         debugBox.dispose()

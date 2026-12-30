@@ -218,13 +218,8 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
             ConversationCommand.RELOAD_NPCS_1 -> fadeAndReloadNpcsPlusOneMinute(nextId)
             ConversationCommand.RELOAD_NPCS_1101 -> fadeAndReloadNpcsToTime(nextId, "11:01")
             ConversationCommand.RELOAD_NPCS_1458 -> fadeAndReloadNpcsToTime(nextId, "14:58")
-            ConversationCommand.HARD_SKIP_TO_0956 -> skipToTime(nextId, "09:56")
-            ConversationCommand.HARD_SKIP_TO_1056 -> skipToTime(nextId, "10:56")
-            ConversationCommand.FADE_SKIP_0060 -> fadeAndSkipTime(nextId) { gameData.clock.takeHour() }
-            ConversationCommand.FADE_SKIP_0900 -> fadeAndSkipTime(nextId) { gameData.clock.setTimeOfDay("09:00") }
-            ConversationCommand.FADE_SKIP_1200 -> fadeAndSkipTime(nextId) { gameData.clock.setTimeOfDay("12:00") }
-            ConversationCommand.FADE_SKIP_1500 -> fadeAndSkipTime(nextId) { gameData.clock.setTimeOfDay("15:00") }
-            ConversationCommand.FADE_SKIP_1800 -> fadeAndSkipTime(nextId) { gameData.clock.setTimeOfDay("18:00") }
+            ConversationCommand.FADE_SKIP_TO_0956 -> fadeAndSkipToTime(nextId, "09:56")
+            ConversationCommand.FADE_SKIP_TO_1056 -> fadeAndSkipToTime(nextId, "10:56")
 
             ConversationCommand.KNOW_QUEST -> knowQuest(nextId)
             ConversationCommand.ACCEPT_QUEST -> acceptQuest(nextId)
@@ -407,20 +402,16 @@ class ConversationDialog(conversationObserver: ConversationObserver) {
         endConversation(nextId)
     }
 
-    private fun skipToTime(nextId: String, time: String) {
-        playSe(AudioEvent.SE_CLOCK_TICKING)
-        gameData.clock.setTimeOfDay(time)
-        endConversation(nextId)
+    private fun fadeAndSkipToTime(nextId: String, time: String) {
+        conversationObserver.notifyFade(duration = 4f,
+                                        actionDuringFade = { skipToTime(time) },
+                                        actionAfterFade = { continueConversation(nextId) })
     }
 
-    private fun fadeAndSkipTime(nextId: String, takeTime: () -> Unit) {
-        Utils.runWithDelay(Constant.FADE_DURATION) {
-            endConversation(nextId)
-            playSe(AudioEvent.SE_CLOCK_TICKING)
-            takeTime.invoke()
-            mapManager.fadeRainVolume()
-        }
-        conversationObserver.notifyFade(duration = 4f)
+    private fun skipToTime(time: String) {
+        playSe(AudioEvent.SE_CLOCK_TICKING)
+        gameData.clock.setTimeOfDay(time)
+        mapManager.fadeRainVolume()
     }
 
     private fun knowQuest(nextId: String) {

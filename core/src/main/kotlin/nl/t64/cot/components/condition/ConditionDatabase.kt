@@ -28,6 +28,7 @@ object ConditionDatabase {
         "diplomat1"                     to { hasEnoughOfSkill(SkillItemId.DIPLOMAT,     1) },
         "diplomat2"                     to { hasEnoughOfSkill(SkillItemId.DIPLOMAT,     2) },
         "diplomat3"                     to { hasEnoughOfSkill(SkillItemId.DIPLOMAT,     3) },
+        "diplomat4"                     to { hasEnoughOfSkill(SkillItemId.DIPLOMAT,     4) },
         "jester1"                       to { hasEnoughOfSkill(SkillItemId.JESTER,       1) },
         "jester2"                       to { hasEnoughOfSkill(SkillItemId.JESTER,       2) },
         "warrior4"                      to { hasEnoughOfSkill(SkillItemId.WARRIOR,      4) },

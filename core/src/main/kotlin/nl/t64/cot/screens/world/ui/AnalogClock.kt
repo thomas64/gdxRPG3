@@ -15,7 +15,7 @@ private const val START_ANGLE: Float = 90f
 private const val SIZE: Float = 150f
 private const val CENTER: Float = SIZE / 2f
 private const val PAD_RIGHT: Float = 181f
-private const val PAD_BOTTOM: Float = 287f
+private const val PAD_BOTTOM: Float = 306f
 private const val ALPHA: Float = 0.8f
 private const val CIRCLE_SEGMENTS: Int = 48
 
