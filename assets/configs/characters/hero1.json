@@ -22,7 +22,7 @@
     },
     "abilities": [
       "strike_2", "strike_3", "strike_4",
-      "stagger", "guard",
+      "guard",
       "lullaby"
     ],
     "inventory": {
@@ -98,7 +98,7 @@
     },
     "abilities": [
       "strike_2", "strike_3", "strike_4",
-      "stagger", "guard"
+      "brute_force", "guard"
     ],
     "inventory": {
       "weapon"   : "basic_sword",

@@ -82,10 +82,7 @@ class SkillUpgrader private constructor(
 
         when (skillToUpgrade.id) {
             SkillItemId.SHIELD -> learnForFree(AbilityItemId.GUARD)
-            SkillItemId.WARRIOR -> learnForFree(AbilityItemId.STAGGER)
             SkillItemId.HEALER -> learnForFree(AbilityItemId.LAY_ON_HANDS, AbilityItemId.HEAL_WITH_HERBS)
-            // todo, kies standaard abilities voor troubadour. of wellicht geen?
-            // SkillItemId.TROUBADOUR -> learnForFree(AbilityItemId.PERFORM_BEAUTY, AbilityItemId.PERFORM_CHAOS)
             else -> {}
         }
     }

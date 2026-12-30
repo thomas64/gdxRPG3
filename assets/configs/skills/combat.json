@@ -50,6 +50,8 @@
     "description": [
       "- 'Thief' allows the possibility to use 'Thief' abilities in combat.",
       "",
+      "- 'Thief' increases the power of some Thief based abilities.",
+      "",
       "- 'Thief' allows the possibility to pick locks on treasure chests."
     ]
   },
@@ -62,7 +64,7 @@
       "  Each rank in 'Warrior' increases the probability of this by 4%.",
       "  A critical hit inflicts damage equal to 150% of the normal damage.",
       "",
-      "- 'Warrior' increases the power of Warrior based abilities."
+      "- 'Warrior' increases the power of some Warrior based abilities."
     ]
   },
   "wizard"    : {

@@ -167,7 +167,7 @@
     "sort"         : 80078,
     "price"        : 12,
     "min_alchemist": 4,
-    "herb"         : 2,
+    "herb"         : 1,
     "spice"        : 4,
     "gemstone"     : 1,
     "description"  : [

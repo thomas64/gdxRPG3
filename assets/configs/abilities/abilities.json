@@ -91,9 +91,9 @@
     "damage_multiplier": 1.0,
     "description"      : [
       "A hand-to-hand attack with a weapon, that deals damage to a single target.",
-      "When successful, Stagger delays the target's next turn, pushing it back in the turn order.",
+      "When successful, Stagger makes the target lose its next turn.",
       "The chance for a successful Stagger increases for each rank in 'Warrior'.",
-      "Each successful Stagger reduces the chance of the next Stagger by half."
+      "Each successful Stagger halves the chance of another Stagger on the same target."
     ]
   },
   "sniper_arrow": {
@@ -201,16 +201,17 @@
     "name"             : "Backstab",
     "target"           : "ENEMY",
     "ap"               : 3,
-    "sp"               : 8,
+    "sp"               : 4,
     "skill"            : "THIEF",
     "min_skill"        : 1,
     "weapon_skills"    : ["DAGGER"],
     "hit_multiplier"   : 1.0,
     "damage_multiplier": 1.0,
-    "crit_multiplier"  : 2.0,
+    "crit_bonus"       : 40,
     "description"      : [
       "A hand-to-hand attack with a dagger, that deals damage to a single target.",
-      "Backstab has a higher chance to get a critical hit."
+      "Backstab adds 40% to the chance to get a critical hit,",
+      "plus 4% for each rank in 'Thief' instead of 'Warrior'."
     ],
     "comment"          : ["ToDo: Deze ability heeft nog geen teacher en geen icon, en nog geen crit."]
   }
