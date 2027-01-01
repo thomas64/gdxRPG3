@@ -116,7 +116,7 @@
   "quest_lastdenn_garrin"  : {
     "title"   : "Garrin's ghost",
     "entityId": "man12",
-    "summary" : "Garrin was possessed by a ghost, and the ghost of Garrin has murdered Father Santino at 13:00 in the streets of Lastdenn. Two passing guards arrested Garrin, while the ghost already left his body.",
+    "summary" : "Garrin was possessed by a ghost, which used his body to murder Father Santino at 13:00 in the streets of Lastdenn. Garrin was arrested for it, but the ghost left.",
     "tasks"   : {
       "1": {
         "comment"      : "WARNING: One link to 1 in SceneGhostPossessesGarrin.exitScreen()",
@@ -133,7 +133,7 @@
         "linkedWith": ["8"]
       },
       "3": {
-        "comment"        : "WARNING: 4 links in garrin_early_morning and 2 links in garrin_in_jail and 1 link in santino_counseling.",
+        "comment"        : "WARNING: 4 links in garrin_early_morning and 3 links in garrin_in_jail and 2 links in santino_counseling.",
         "taskPhrase"     : "      Find out about the proof hidden away in Garrin's drawer.",
         "type"           : "TALK_TO_PERSON",
         "conversationIds": ["paton_hiding"],
@@ -142,7 +142,7 @@
         "linkedWith"     : ["4"]
       },
       "4": {
-        "taskPhrase"  : "      Get the key to his wife's drawer from Garrin, after he can no longer deny the truth.",
+        "taskPhrase"  : "      Get the key to his wife's drawer from Garrin. He won't give it up, and he doesn't believe Paton about the ghost.",
         "type"        : "FIND_ITEM",
         "target"      : {"key_garrin": 1},
         "isHidden"    : true,

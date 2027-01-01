@@ -11,8 +11,8 @@
         "text": ["My boy Paton, though. He's been acting a little strange this morning."], "choices": [
           {"condition": ["i_n_1_>=_item_ghost_repeller", "_tc_3_q_quest_lastdenn_garrin"], "text": "->", "nextId": "7"},
           {"condition": ["i_n_1_>=_item_ghost_repeller", "_tn_3_q_quest_lastdenn_garrin"], "text": "->", "nextId": "7"},
-          {"condition": ["i_n_0_==_item_ghost_repeller", "_tc_3_q_quest_lastdenn_garrin"], "text": "->", "nextId": "20"},
-          {"condition": ["i_n_0_==_item_ghost_repeller", "_tn_3_q_quest_lastdenn_garrin"], "text": "->", "command": "EXIT"}
+          {"condition": ["i_n_0_==_item_ghost_repeller", "_tc_3_q_quest_lastdenn_garrin", "_n_0_==_item_key_garrin", "_n_0_==_item_ghost_proof"], "text": "->", "nextId": "18"},
+          {"condition": ["i_n_0_==_item_ghost_repeller", "_tn_3_q_quest_lastdenn_garrin | _n_1_>=_item_key_garrin | _n_1_>=_item_ghost_proof"], "text": "->", "command": "EXIT"}
         ]
       },
       "7" : {
@@ -22,9 +22,15 @@
         ]
       },
       "8" : {"text": ["Ha ha! Sure! Now if you run into any ghosts, you can destroy them in the name of Evdos! Ha ha!"], "choices": [{"command": "EXIT"}]},
+      "18": {
+        "choices": [
+          {"text": "*Ask him about the 'proof' in the drawer.*", "nextId": "20"},
+          {"text": "*Take your leave.*", "command": "EXIT"}
+        ]
+      },
       "20": {"text": ["Paton said what? 'Proof' in my drawer? And now you want the key?"]},
-      "21": {"text": ["No. That drawer was my wife's. The key stays on me, and the drawer stays shut!"]},
-      "22": {"text": ["Ghosts, proof — none of it. She wa... No! Leave us be."], "choices": [{"command": "EXIT"}]}
+      "21": {"text": ["No. That drawer was my wife's."]},
+      "22": {"text": ["The day I see a ghost with my own eyes, you can have the key. Until then, it stays in my pocket."], "choices": [{"command": "EXIT"}]}
     }
   },
   "paton_hiding"               : {
@@ -238,36 +244,37 @@
     "startAt": [{"condition": ["_rc_==_a_q_quest_lastdenn_garrin"], "startId": "2"}],
     "phrases": {
       "1": {"text": ["I'm innocent! It wasn't me! It was..."], "choices": [{"nextId": "3"}]},
-      "2": {"text": ["I'm innocent! It wasn't me! It was a ghost!"], "choices": [{"nextId": "3"}]},
+      "2": {"text": ["I'm innocent! It wasn't me! It was a ghost! I saw it with my own eyes!"], "choices": [{"nextId": "3"}]},
       "3": {"face": "soldier12", "name": "Lastdenn Guard", "text": ["You be quiet!"], "choices": [{"command": "EXIT"}]}
     }
   },
   "garrin_in_jail"             : {
     "name"   : "Garrin",
     "phrases": {
-      "1"   : {"text": ["Leave me be. I told the guards I'm innocent."]},
-      "2"   : {
-        "text": ["It wasn't me. It wasn't..."], "choices": [
-          {"condition": ["i_rc_<<_a_q_quest_lastdenn_garrin", "i_tn_3_q_quest_lastdenn_garrin"], "text": "->", "nextId": "11"},
-          {"condition": ["i_rc_<<_a_q_quest_lastdenn_garrin", "i_tc_3_q_quest_lastdenn_garrin"], "text": "->", "nextId": "11"},
-          {"condition": ["i_rc_>=_a_q_quest_lastdenn_garrin", "i_tn_3_q_quest_lastdenn_garrin"], "text": "->", "nextId": "11"},
-          {"condition": ["i_rc_>=_a_q_quest_lastdenn_garrin", "i_tc_3_q_quest_lastdenn_garrin"], "text": "->", "nextId": "20"}
+      "1"   : {"text": ["You're not here for me. Nobody is."]},
+      "2"   : {"text": ["I told the guards. They laughed. It wasn't me. It wasn't..."]},
+      "3"   : {
+        "text": ["My boy... Who's looking after my boy?"], "choices": [
+          {"condition": ["i_tn_3_q_quest_lastdenn_garrin"], "text": "->", "nextId": "11"},
+          {"condition": ["i_tc_3_q_quest_lastdenn_garrin", "_n_0_==_item_key_garrin", "_n_0_==_item_ghost_proof", "_n_0_==_item_ghost_repeller"], "text": "->", "nextId": "21"},
+          {"condition": ["i_tc_3_q_quest_lastdenn_garrin", "_n_1_>=_item_key_garrin | _n_1_>=_item_ghost_proof | _n_1_>=_item_ghost_repeller"], "text": "->", "command": "EXIT"}
         ]
       },
-      "11"  : {"text": ["Just go. I don't know what came over me out there..."], "choices": [{"command": "EXIT"}]},
-      "20"  : {"text": ["I told them it was a ghost. I must have lost my mind out there. I don't believe in such things. There must be another explanation."]},
+      "11"  : {"text": ["Just go. You wouldn't believe me either."], "choices": [{"command": "EXIT"}]},
+      "15"  : {"text": ["Paton... He kept telling me it was real."]},
+      "16"  : {"text": ["And I kept telling him ghosts don't exist."], "choices": [{"nextId": "22"}]},
       "21"  : {
         "choices": [
-          {"text": "*Point out the proof his wife left in her drawer.*", "nextId": "22"},
+          {"text": "*Tell him what Paton said about the drawer.*", "nextId": "15"},
           {"text": "*Say nothing. Take your leave.*", "command": "EXIT"}
         ]
       },
       "22"  : {"text": ["{SPEED=0.2} . . . . ."]},
       "23"  : {"text": ["That drawer has stayed locked since the day she died. I could not bring myself to open it."]},
       "24"  : {"text": ["My wife swore she had seen it. I told her she was overtired. Imagining things."]},
-      "25"  : {"text": ["Then it took her. And today I felt it myself. My own hands, moving without me."]},
+      "25"  : {"text": ["Then it took her. And today I saw it with my own eyes. And I felt it. My own hands, moving without me."]},
       "26"  : {"text": ["She was right all along, and I called her a fool to keep from breaking. Evdos forgive me."]},
-      "27"  : {"text": ["Don't let it take Paton too. Whatever it is, put an end to it!"]},
+      "27"  : {"text": ["Don't let it take Paton too. Whatever it is, put an end to it!"], "choices": [{"command": "ACCEPT_OTHER_QUEST", "questId": "quest_lastdenn_garrin", "nextId": "28"}]},
       "28"  : {"text": ["Here. The key to her drawer. If I had opened it sooner, if I had only believed her, Father Santino might still be alive."], "choices": [{"command": "RECEIVE_ITEM"}]},
       "1199": {"text": ["Here. The key to her drawer. If I had opened it sooner, if I had only believed her, Father Santino might still be alive."], "choices": [{"command": "RECEIVE_ITEM"}]},
       "1200": {"text": ["Take care of my son for me..."], "choices": [{"command": "EXIT", "nextId": "1200"}]}
@@ -276,8 +283,8 @@
   "santino_prepare_morning"    : {
     "name"   : "Father Santino",
     "phrases": {
-      "1": {"text": ["Blessings upon you, my child."], "choices": [{"command": "DELIVER_QUEST_MESSAGE", "nextId": "2"}]},
-      "2": {"text": ["Welcome to the Temple of Evdos, God of Knowledge. I am Father Santino."]},
+      "1" : {"text": ["Blessings upon you, my child."], "choices": [{"command": "DELIVER_QUEST_MESSAGE", "nextId": "2"}]},
+      "2" : {"text": ["Welcome to the Temple of Evdos, God of Knowledge. I am Father Santino."]},
       "3" : {"text": ["I'm busy preparing this morning's sermon. Feel free to join us at 10:00."]},
       "4" : {
         "text": ["But if you're here for a pastoral conversation, please come see me after the service at 11:00."], "choices": [
@@ -298,8 +305,8 @@
   "santino_service_start"      : {
     "name"   : "Father Santino",
     "phrases": {
-      "1": {"text": ["Blessings upon you, my child."], "choices": [{"command": "DELIVER_QUEST_MESSAGE", "nextId": "2"}]},
-      "2": {"text": ["Welcome to the Temple of Evdos, God of Knowledge. I am Father Santino."]},
+      "1" : {"text": ["Blessings upon you, my child."], "choices": [{"command": "DELIVER_QUEST_MESSAGE", "nextId": "2"}]},
+      "2" : {"text": ["Welcome to the Temple of Evdos, God of Knowledge. I am Father Santino."]},
       "3" : {"text": ["The service is about to start. Please join us if you'd like."]},
       "4" : {
         "text": ["But if you're here for a pastoral conversation, please come see me after the service at 11:00."], "choices": [
