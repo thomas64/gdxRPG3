@@ -1,10 +1,8 @@
 package nl.t64.cot.components.party.abilities
 
-import nl.t64.cot.Utils.gameData
 import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.components.battle.AttackData
 import nl.t64.cot.components.battle.Participant
-import nl.t64.cot.components.battle.WeaponAdvantage
 import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.skills.SkillItemId
 
@@ -34,8 +32,7 @@ class ElementalAttack(
                 val weaponHit: Int = it.getAttributeOfCalcAttributeId(CalcAttributeId.BASE_HIT)
                 val weaponDamage: Int = it.getAttributeOfCalcAttributeId(CalcAttributeId.DAMAGE)
                 """
-                $name (${abilityItem.requiredResource.title}: 1/${gameData.inventory.getTotalOfItem(abilityItem.requiredResource.id)})
-                ${it.name} ${it.getDurabilityText()}
+                $name
                 ${createEffectiveMessage()}
                 -------------------------------------------
                 Weapon base hit chance:             ${String.format("%3d", weaponHit)} %
@@ -64,32 +61,28 @@ class ElementalAttack(
                 Damage to inflict:                  ${String.format("%3d", calculateDamageForVisual().minusProtection())}
                 Damage to inflict if critical hit:  ${String.format("%3d", calculateCriticalDamageForVisual().minusProtection())}
 
+                [GRAY]Cost:   ${createResourceCost()}[BLACK]
+                [GRAY]Weapon: ${it.name} ${it.getDurabilityText()}[BLACK]
+
             """.trimIndent().trimMargin()
-            } ?: createNoWeaponMessageWithResource()
+            } ?: createNoWeaponMessage()
 
         } else {
 
             return currentWeapon?.let {
                 """
-                $name (${abilityItem.requiredResource.title}: 1/${gameData.inventory.getTotalOfItem(abilityItem.requiredResource.id)})
-                ${it.name} ${it.getDurabilityText()}
+                $name
                 ${createEffectiveMessage()}
                 Hit:    ${String.format("%3d", calculateHitPercentageForVisual())} %
                 Damage: ${String.format("%3d", calculateDamageForVisual().minusProtection())}
                 Crit:   ${String.format("%3d", calculateCriticalHitPercentage())} %
+
+                [GRAY]Cost:   ${createResourceCost()}[BLACK]
+                [GRAY]${createEquipmentLines("Weapon: ", it)}[BLACK]
             """.trimIndent().trimMargin()
-            } ?: createNoWeaponMessageWithResource()
+            } ?: createNoWeaponMessage()
 
         }
-    }
-
-    private fun createNoWeaponMessageWithResource(): String {
-        return """
-            $name (${abilityItem.requiredResource.title}: 1/${gameData.inventory.getTotalOfItem(abilityItem.requiredResource.id)})
-
-            No weapon equipped.
-            ${WeaponAdvantage.DISADVANTAGE.toTextWithIcon()}
-        """.trimIndent()
     }
 
     override fun getTargetDefense(): Int {

@@ -26,7 +26,6 @@ open class Strike(
                 val weaponDamage: Int = it.getAttributeOfCalcAttributeId(CalcAttributeId.DAMAGE)
                 """
                 $name
-                ${it.name} ${it.getDurabilityText()}
                 ${createEffectiveMessage()}
                 -------------------------------------------
                 Weapon base hit chance:             ${String.format("%3d", weaponHit)} %
@@ -55,6 +54,8 @@ open class Strike(
                 Damage to inflict:                  ${String.format("%3d", calculateDamageForVisual().minusProtection())}
                 Damage to inflict if critical hit:  ${String.format("%3d", calculateCriticalDamageForVisual().minusProtection())}
 
+                [GRAY]Weapon: ${it.name} ${it.getDurabilityText()}[BLACK]
+
             """.trimIndent().trimMargin()
             } ?: createNoWeaponMessage()
 
@@ -63,11 +64,12 @@ open class Strike(
             return currentWeapon?.let {
                 """
                 $name
-                ${it.name} ${it.getDurabilityText()}
                 ${createEffectiveMessage()}
                 Hit:    ${String.format("%3d", calculateHitPercentageForVisual())} %
                 Damage: ${String.format("%3d", calculateDamageForVisual().minusProtection())}
                 Crit:   ${String.format("%3d", calculateCriticalHitPercentage())} %
+
+                [GRAY]${createEquipmentLines("Weapon: ", it)}[BLACK]
             """.trimIndent().trimMargin()
             } ?: createNoWeaponMessage()
 

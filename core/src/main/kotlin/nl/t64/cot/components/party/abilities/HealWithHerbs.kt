@@ -13,10 +13,7 @@ class HealWithHerbs(
 ) {
 
     override fun createPreviewMessage(): String {
-        return listOf(
-            "Heal ${target.character.name} with herbs to",
-            "restore ${calculateHealPoints()} HP of ${target.character.gender} lost health?"
-        ).alignCenter()
+        return super.createPreviewMessage() + System.lineSeparator().repeat(2) + "[GRAY]Cost: ${createResourceCost()}[BLACK]"
     }
 
     override fun calculateMaxHealPoints(): Int {

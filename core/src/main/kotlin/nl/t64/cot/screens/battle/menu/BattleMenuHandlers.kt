@@ -25,11 +25,10 @@ class BattleMenuHandlers(
     val tryPushOn: () -> Unit,
     val showConfirmRestDialog: () -> Unit,
     val endTurn: () -> Unit,
-    val showConfirmAttackDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
-    val showConfirmSpecialDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
+    val attack: (BattleAbilityItem, Participant) -> Unit,
+    val useSpecial: (BattleAbilityItem, Participant) -> Unit,
     val equip: (BattleWeaponItem) -> Unit,
     val showConfirmPotionDialog: (BattlePotionItem) -> Unit,
-    val showPreviewDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
 
     val confirmMovement: () -> Unit,
     val confirmStealthMovement: () -> Unit

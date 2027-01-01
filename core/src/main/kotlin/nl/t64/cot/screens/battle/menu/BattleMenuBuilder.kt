@@ -34,6 +34,7 @@ private const val HERO_TITLE_HORIZONTAL_PADDING: Float = 10f
 private const val LEGEND_HORIZONTAL_PADDING: Float = 10f
 private const val LEGEND_VERTICAL_PADDING: Float = 7f
 private const val LEGEND_ENTRY_SPACING: Float = 6f
+private const val ABILITY_PREVIEW_GAP: Float = 60f
 
 class BattleMenuBuilder(
     private val advantageImageBuilder: AdvantageImageBuilder
@@ -101,10 +102,24 @@ class BattleMenuBuilder(
         }
     }
 
-    fun createButtonTableTarget(): Table {
+    fun createButtonTableTarget(canSelectOther: Boolean): Table {
         return createSelectionTable().apply {
-            add("Select your target and confirm.")
+            add(if (canSelectOther) "Select your target and confirm." else "Confirm your target.")
             placeAboveBattleField()
+        }
+    }
+
+    fun createButtonTablePreviewTarget(canSelectOther: Boolean): Table {
+        return createSelectionTable().apply {
+            add(if (canSelectOther) "Select your target." else "Attack preview")
+            placeAboveBattleField()
+        }
+    }
+
+    fun createAbilityPreviewPanel(previewMessage: String, targetTable: Table): AbilityPreviewPanel {
+        return AbilityPreviewPanel(previewMessage).apply {
+            x = (Gdx.graphics.width - width) / 2f
+            y = (targetTable.y - ABILITY_PREVIEW_GAP - height).coerceAtLeast(0f)
         }
     }
 

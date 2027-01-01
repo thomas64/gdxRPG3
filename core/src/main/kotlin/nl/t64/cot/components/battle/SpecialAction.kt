@@ -41,15 +41,6 @@ class SpecialAction(
         } else null
     }
 
-    override fun createCommand(): String {
-        return when (selectedAbility) {
-            is Guard -> "Guard"
-            is HealingAbilityItem -> "Heal"
-            is PerformingAbilityItem -> "Perform"
-            else -> "Cast"
-        }
-    }
-
     private fun createAlreadyCastMessage(): String {
         val previewMessage: String = createPreviewMessage()
         val warningMessage1 = "[FIREBRICK]${selectedAbility.name} is already"

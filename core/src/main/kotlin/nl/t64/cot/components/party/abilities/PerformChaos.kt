@@ -18,7 +18,7 @@ class PerformChaos(
             Effect:
             Penalty to hit to all enemies,
             as long as you are performing.
-        """.trimIndent().trimMargin()
+        """.trimIndent()
     }
 
 }

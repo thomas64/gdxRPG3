@@ -12,13 +12,6 @@ class LayOnHands(
     attacker
 ) {
 
-    override fun createPreviewMessage(): String {
-        return listOf(
-            "Lay hands on ${target.character.name} to",
-            "restore ${calculateHealPoints()} HP of ${target.character.gender} lost health?"
-        ).alignCenter()
-    }
-
     override fun calculateMaxHealPoints(): Int {
         return 10 * attacker.character.getCalculatedTotalSkillOf(SkillItemId.HEALER)
     }

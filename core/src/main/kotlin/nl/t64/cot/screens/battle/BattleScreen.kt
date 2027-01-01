@@ -340,27 +340,16 @@ class BattleScreen : Screen {
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    private fun showPreviewDialog(selectedAttack: BattleAbilityItem, selectedTarget: Participant, onClosed: () -> Unit) {
-        updateAllTables()
-        dialogManager.showPreviewDialog(selectedAttack = selectedAttack,
+    private fun attack(selectedAttack: BattleAbilityItem, selectedTarget: Participant) {
+        dialogManager.attackOrShowError(selectedAttack = selectedAttack,
                                         selectedTarget = selectedTarget,
-                                        onClosed = onClosed)
+                                        onAttack = { attackConfirmed(it) })
     }
 
-    private fun showConfirmAttackDialog(selectedAttack: BattleAbilityItem, selectedTarget: Participant, onCancelled: () -> Unit) {
-        updateAllTables()
-        dialogManager.showConfirmAttackDialog(selectedAttack = selectedAttack,
-                                              selectedTarget = selectedTarget,
-                                              onConfirmed = { attackConfirmed(it) },
-                                              onCancelled = onCancelled)
-    }
-
-    private fun showConfirmSpecialDialog(selectedSpecial: BattleAbilityItem, selectedTarget: Participant, onCancelled: () -> Unit) {
-        updateAllTables()
-        dialogManager.showConfirmSpecialDialog(selectedSpecial = selectedSpecial,
-                                               selectedTarget = selectedTarget,
-                                               onConfirmed = { specialConfirmed(it) },
-                                               onCancelled = onCancelled)
+    private fun useSpecial(selectedSpecial: BattleAbilityItem, selectedTarget: Participant) {
+        dialogManager.useSpecialOrShowError(selectedSpecial = selectedSpecial,
+                                            selectedTarget = selectedTarget,
+                                            onUse = { specialConfirmed(it) })
     }
 
     private fun showConfirmPotionDialogPreBattle(selectedPotion: BattlePotionItem) {
@@ -652,11 +641,10 @@ class BattleScreen : Screen {
             tryPushOn = ::tryPushOn,
             showConfirmRestDialog = ::showConfirmRestDialog,
             endTurn = ::endTurn,
-            showConfirmAttackDialog = ::showConfirmAttackDialog,
-            showConfirmSpecialDialog = ::showConfirmSpecialDialog,
+            attack = ::attack,
+            useSpecial = ::useSpecial,
             equip = ::equip,
             showConfirmPotionDialog = ::showConfirmPotionDialog,
-            showPreviewDialog = ::showPreviewDialog,
 
             confirmMovement = ::moveConfirmed,
             confirmStealthMovement = ::stealthMovementConfirmed

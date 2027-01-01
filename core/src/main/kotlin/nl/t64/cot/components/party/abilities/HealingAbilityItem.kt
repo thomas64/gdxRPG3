@@ -18,6 +18,15 @@ abstract class HealingAbilityItem(
         throw IllegalStateException("HealingAbilityItem does not support preview copies.")
     }
 
+    override fun createPreviewMessage(): String {
+        return """
+            $name
+
+            Effect:
+            ${target.character.name} recovers ${calculateHealPoints()} HP.
+        """.trimIndent()
+    }
+
     override fun handleSuccess(attackData: AttackData) {
         throw IllegalStateException("HealingAbilityItem does not support handleSuccess.")
     }
@@ -36,19 +45,11 @@ abstract class HealingAbilityItem(
         return listOf(specialData)
     }
 
-    protected fun calculateHealPoints(): Int {
+    private fun calculateHealPoints(): Int {
         val missingHp: Int = target.character.maximumHp - target.character.currentHp
         return calculateMaxHealPoints().coerceAtMost(missingHp)
     }
 
     protected abstract fun calculateMaxHealPoints(): Int
-
-    protected fun List<String>.alignCenter(): String {
-        val maxLength: Int = this.maxOfOrNull { it.length } ?: return ""
-        return this.joinToString(System.lineSeparator()) { line ->
-            val padding: Int = (maxLength - line.length) / 2
-            " ".repeat(padding) + line
-        }
-    }
 
 }

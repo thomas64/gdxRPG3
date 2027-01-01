@@ -16,17 +16,18 @@ class SelectTargetListener(
     private val confirm: (BattleAbilityItem, Participant) -> Unit,
     private val back: () -> Unit,
     private val showInventory: () -> Unit,
-    private val showHelp: () -> Unit
+    private val showHelp: () -> Unit,
+    private val targetChanged: (BattleAbilityItem, Participant) -> Unit
 ) : InputListener() {
-    private lateinit var selectedAttack: BattleAbilityItem
+    private lateinit var selectedAbility: BattleAbilityItem
 
     override fun keyDown(event: InputEvent, keycode: Int): Boolean {
         if (event.isDialogOpen()) return true
 
         when (keycode) {
-            Input.Keys.LEFT -> selectLeft()
-            Input.Keys.RIGHT -> selectRight()
-            Constant.KEYCODE_BOTTOM, Input.Keys.ENTER, Input.Keys.A -> confirm.invoke(selectedAttack, targetSelection.selectedTarget)
+            Input.Keys.LEFT -> selectOther(targetSelection::selectLeft)
+            Input.Keys.RIGHT -> selectOther(targetSelection::selectRight)
+            Constant.KEYCODE_BOTTOM, Input.Keys.ENTER, Input.Keys.A -> event.handleEnter()
             Constant.KEYCODE_RIGHT, Input.Keys.ESCAPE -> handleEscape(back)
             Constant.KEYCODE_TOP, Input.Keys.I -> showInventory.invoke()
             Constant.KEYCODE_L3, Input.Keys.T -> showHelp.invoke()
@@ -34,18 +35,22 @@ class SelectTargetListener(
         return true
     }
 
-    fun setSelectedAttack(attack: BattleAbilityItem) {
-        selectedAttack = attack
+    fun setSelectedAbility(ability: BattleAbilityItem) {
+        selectedAbility = ability
     }
 
-    private fun selectLeft() {
-        playSe(AudioEvent.SE_MENU_CURSOR)
-        targetSelection.selectLeft()
+    private fun InputEvent.handleEnter() {
+        if (isJustOpened()) return
+
+        confirm.invoke(selectedAbility, targetSelection.selectedTarget)
     }
 
-    private fun selectRight() {
+    private fun selectOther(selectNext: () -> Unit) {
+        if (!targetSelection.canSelectOther) return
+
         playSe(AudioEvent.SE_MENU_CURSOR)
-        targetSelection.selectRight()
+        selectNext.invoke()
+        targetChanged.invoke(selectedAbility, targetSelection.selectedTarget)
     }
 
 }

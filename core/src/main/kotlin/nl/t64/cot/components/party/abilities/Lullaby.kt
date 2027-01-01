@@ -21,7 +21,7 @@ class Lullaby(
             Each enemy has a ${calculateDrowsyChance(skillRank)}% chance
             to start its turn with 1 AP less,
             as long as you are performing.
-        """.trimIndent().trimMargin()
+        """.trimIndent()
     }
 
 }

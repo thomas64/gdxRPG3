@@ -11,7 +11,6 @@ import nl.t64.cot.components.party.inventory.BattleWeaponItem
 import nl.t64.cot.screens.battle.BattleState
 import nl.t64.cot.screens.dialog.MessageDialog
 import nl.t64.cot.screens.dialog.QuestionDialog
-import nl.t64.cot.screens.dialog.TwoColumnsQuestionDialog
 
 
 class BattleDialogManager(
@@ -21,75 +20,51 @@ class BattleDialogManager(
     private val battleState: BattleState,
 ) {
 
-    fun showPreviewDialog(
+    fun attackOrShowError(
         selectedAttack: BattleAbilityItem,
         selectedTarget: Participant,
-        onClosed: () -> Unit
+        onAttack: (AttackAction) -> Unit
     ) {
         val attackAction = AttackAction(currentParticipant.invoke(), selectedTarget, selectedAttack)
 
-        if (shouldShowErrorMessage(attackAction.isUnableWithCurrentWeapon(), onClosed)) return
+        if (shouldShowErrorMessage(attackAction.isCostingTooMuchApSp())) return
+        if (shouldShowErrorMessage(attackAction.isCostingTooMuchResources())) return
+        if (shouldShowErrorMessage(attackAction.isUnableWithCurrentWeapon())) return
 
-        val message = attackAction.createPreviewMessage()
-        val dialog = MessageDialog.withTextEffects(message)
-        dialog.setLeftAlignment()
-        dialog.setWidthToMinimum()
-        dialog.setActionAfterHide(onClosed)
-        dialog.show(stage, AudioEvent.SE_MENU_CONFIRM)
+        playSe(AudioEvent.SE_MENU_CONFIRM)
+        onAttack.invoke(attackAction)
     }
 
-    fun showConfirmAttackDialog(
-        selectedAttack: BattleAbilityItem,
-        selectedTarget: Participant,
-        onConfirmed: (AttackAction) -> Unit,
-        onCancelled: () -> Unit
-    ) {
-        val attackAction = AttackAction(currentParticipant.invoke(), selectedTarget, selectedAttack)
-
-        if (shouldShowErrorMessage(attackAction.isCostingTooMuchApSp(), onCancelled)) return
-        if (shouldShowErrorMessage(attackAction.isCostingTooMuchResources(), onCancelled)) return
-        if (shouldShowErrorMessage(attackAction.isUnableWithCurrentWeapon(), onCancelled)) return
-
-        val message = attackAction.createConfirmationMessage()
-        val dialog = TwoColumnsQuestionDialog(message) { onConfirmed.invoke(attackAction) }
-        dialog.setActionAfterNo(onCancelled)
-        dialog.show(stage, AudioEvent.SE_MENU_CONFIRM, 0, 1f)
-    }
-
-    fun showConfirmSpecialDialog(
+    fun useSpecialOrShowError(
         selectedSpecial: BattleAbilityItem,
         selectedTarget: Participant,
-        onConfirmed: (SpecialAction) -> Unit,
-        onCancelled: () -> Unit
+        onUse: (SpecialAction) -> Unit
     ) {
         val specialAction = SpecialAction(currentParticipant.invoke(), selectedTarget, selectedSpecial)
 
-        if (shouldShowErrorMessage(specialAction.isCostingTooMuchApSp(), onCancelled)) return
-        if (shouldShowErrorMessage(specialAction.isCostingTooMuchResources(), onCancelled)) return
-        if (shouldShowErrorMessage(specialAction.isAlreadyCast(), onCancelled)) return
-        if (shouldShowErrorMessage(specialAction.isTargetAlreadyAtMaximumHp(), onCancelled)) return
-        if (shouldShowErrorMessage(specialAction.isUnableWithCurrentWeapon(), onCancelled)) return
+        if (shouldShowErrorMessage(specialAction.isCostingTooMuchApSp())) return
+        if (shouldShowErrorMessage(specialAction.isCostingTooMuchResources())) return
+        if (shouldShowErrorMessage(specialAction.isAlreadyCast())) return
+        if (shouldShowErrorMessage(specialAction.isTargetAlreadyAtMaximumHp())) return
+        if (shouldShowErrorMessage(specialAction.isUnableWithCurrentWeapon())) return
 
-        val message = specialAction.createConfirmationMessage()
-        val dialog = TwoColumnsQuestionDialog(message) { onConfirmed.invoke(specialAction) }
-        dialog.setActionAfterNo(onCancelled)
-        dialog.show(stage, AudioEvent.SE_MENU_CONFIRM, 0, 1f)
+        playSe(AudioEvent.SE_MENU_CONFIRM)
+        onUse.invoke(specialAction)
     }
 
-    private fun shouldShowErrorMessage(possibleErrorMessage: String?, onClosed: () -> Unit): Boolean {
+    private fun shouldShowErrorMessage(possibleErrorMessage: String?): Boolean {
         if (possibleErrorMessage != null) {
-            showSmallLeftAlignMessageDialog(possibleErrorMessage, onClosed)
+            showSmallLeftAlignMessageDialog(possibleErrorMessage)
             return true
         } else {
             return false
         }
     }
 
-    private fun showSmallLeftAlignMessageDialog(message: String, onClosed: () -> Unit) {
+    private fun showSmallLeftAlignMessageDialog(message: String) {
         val dialog = MessageDialog.withTextEffects(message)
         dialog.setLeftAlignment()
         dialog.setWidthToMinimum()
-        dialog.setActionAfterHide(onClosed)
         dialog.show(stage, AudioEvent.SE_MENU_ERROR)
     }
 

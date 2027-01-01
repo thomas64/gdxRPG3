@@ -12,6 +12,7 @@ class TargetSelection {
     var enemySpacesInRange: List<Int>? = null; private set
     var heroSpacesInRange: List<Int> = emptyList(); private set
 
+    val canSelectOther: Boolean get() = !areAllSelected && availableTargetsFromLeftToRight.size > 1
     val selectedTarget: Participant get() = availableTargetsFromLeftToRight[selectedIndex]
 
     fun chooseOneOf(availableTargetsFromLeftToRight: List<Participant>, previousTarget: Participant?) {

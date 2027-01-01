@@ -93,8 +93,7 @@ object Utils {
     }
 
     fun createParchmentDialog(font: BitmapFont): Dialog {
-        val parchment = Sprite(resourceManager.getTextureAsset(SPRITE_PARCHMENT))
-        val windowStyle = WindowStyle(font, Color.BLACK, SpriteDrawable(parchment))
+        val windowStyle = WindowStyle(font, Color.BLACK, createParchment())
         return Dialog("", windowStyle).apply {
             titleLabel.setAlignment(Align.center)
             setKeepWithinStage(true)
@@ -102,6 +101,10 @@ object Utils {
             isMovable = false
             isResizable = false
         }
+    }
+
+    fun createParchment(): Drawable {
+        return SpriteDrawable(Sprite(resourceManager.getTextureAsset(SPRITE_PARCHMENT)))
     }
 
     fun createFullBorderBlack(): Drawable {

@@ -30,7 +30,6 @@ class Stagger(
                 val weaponDamage: Int = it.getAttributeOfCalcAttributeId(CalcAttributeId.DAMAGE)
                 """
                 $name
-                ${it.name} ${it.getDurabilityText()}
                 ${createEffectiveMessage()}
                 Chance to stagger:                  ${String.format("%3d", calculateStaggerPercentage())} %
 
@@ -61,6 +60,8 @@ class Stagger(
                 Damage to inflict:                  ${String.format("%3d", calculateDamageForVisual().minusProtection())}
                 Damage to inflict if critical hit:  ${String.format("%3d", calculateCriticalDamageForVisual().minusProtection())}
 
+                [GRAY]Weapon: ${it.name} ${it.getDurabilityText()}[BLACK]
+
             """.trimIndent().trimMargin()
             } ?: createNoWeaponMessage()
 
@@ -69,12 +70,13 @@ class Stagger(
             return currentWeapon?.let {
                 """
                 $name
-                ${it.name} ${it.getDurabilityText()}
                 ${createEffectiveMessage()}
                 Hit:     ${String.format("%3d", calculateHitPercentageForVisual())} %
                 Stagger: ${String.format("%3d", calculateStaggerPercentage())} %
                 Damage:  ${String.format("%3d", calculateDamageForVisual().minusProtection())}
                 Crit:    ${String.format("%3d", calculateCriticalHitPercentage())} %
+
+                [GRAY]${createEquipmentLines("Weapon:  ", it)}[BLACK]
             """.trimIndent().trimMargin()
             } ?: createNoWeaponMessage()
 

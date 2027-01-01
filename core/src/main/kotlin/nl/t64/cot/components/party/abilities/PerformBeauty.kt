@@ -18,7 +18,7 @@ class PerformBeauty(
             Effect:
             Bonus to hit for all allies,
             as long as you are performing.
-        """.trimIndent().trimMargin()
+        """.trimIndent()
     }
 
 }

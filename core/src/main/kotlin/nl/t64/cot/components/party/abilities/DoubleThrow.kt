@@ -26,7 +26,6 @@ class DoubleThrow(
                 val weaponDamage: Int = it.getAttributeOfCalcAttributeId(CalcAttributeId.DAMAGE)
                 """
                 $name
-                ${it.name} ${it.getDurabilityText()}
                 ${createEffectiveMessage()}
                 -------------------------------------------
                 Weapon base hit chance:             ${String.format("%3d", weaponHit)} %
@@ -55,6 +54,8 @@ class DoubleThrow(
                 Damage to inflict:                  ${String.format("%3d", calculateDamageForVisual().minusProtection())} [BLUE]x2[BLACK]
                 Damage to inflict if critical hit:  ${String.format("%3d", calculateCriticalDamageForVisual().minusProtection())}
 
+                [GRAY]Weapon: ${it.name} ${it.getDurabilityText()}[BLACK]
+
             """.trimIndent().trimMargin()
             } ?: createNoWeaponMessage()
 
@@ -63,11 +64,12 @@ class DoubleThrow(
             return currentWeapon?.let {
                 """
                 $name
-                ${it.name} ${it.getDurabilityText()}
                 ${createEffectiveMessage()}
                 Hit:    ${String.format("%3d", calculateHitPercentageForVisual())} %
                 Damage: ${String.format("%3d", calculateDamageForVisual().minusProtection())} [BLUE]x2[BLACK]
                 Crit:   ${String.format("%3d", calculateCriticalHitPercentage())} %
+
+                [GRAY]${createEquipmentLines("Weapon: ", it)}[BLACK]
             """.trimIndent().trimMargin()
             } ?: createNoWeaponMessage()
 

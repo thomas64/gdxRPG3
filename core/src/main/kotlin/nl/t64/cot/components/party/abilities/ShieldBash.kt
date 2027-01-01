@@ -28,12 +28,13 @@ class ShieldBash(
             val defense: Int = it.getAttributeOfCalcAttributeId(CalcAttributeId.DEFENSE)
             """
                 $name
-                ${it.name} ${it.getDurabilityText()}
                 ${WeaponAdvantage.NEUTRAL.toTextWithIcon()}
 
                 Hit:    100 %
                 Damage: ${String.format("%3d", defense)}
                 Crit:     0 %
+
+                [GRAY]${createEquipmentLines("Shield: ", it)}[BLACK]
             """.trimIndent().trimMargin()
         } ?: createNoShieldMessage()
     }

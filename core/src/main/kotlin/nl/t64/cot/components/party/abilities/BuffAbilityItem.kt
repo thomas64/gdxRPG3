@@ -1,7 +1,6 @@
 package nl.t64.cot.components.party.abilities
 
 import com.badlogic.gdx.graphics.Color
-import nl.t64.cot.Utils.gameData
 import nl.t64.cot.components.battle.AttackData
 import nl.t64.cot.components.battle.Participant
 import nl.t64.cot.components.battle.StatChange
@@ -32,12 +31,11 @@ abstract class BuffAbilityItem(
         return """
             $name on ${target.character.name}
 
-            Requires:
-            ${abilityItem.requiredResource.title} (1/${gameData.inventory.getTotalOfItem(abilityItem.requiredResource.id)})
-
             Effect:
             ${getBuffDescription()}
-        """.trimIndent().trimMargin()
+
+            [GRAY]Cost: ${createResourceCost()}[BLACK]
+        """.trimIndent()
     }
 
     override fun handle(): List<AttackData> {

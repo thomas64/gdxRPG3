@@ -92,22 +92,7 @@ open class AttackAction(
         }
     }
 
-    fun createConfirmationMessage(): Triple<String, String, String> {
-        val message: String = createPreviewMessage()
-        val underscores: String = createUnderscoresWithLengthOf(message)
-        return Triple(message, "", """
-
-            $underscores
-
-            ${createCommand()}?""".trimIndent()
-        )
-    }
-
-    open fun createCommand(): String {
-        return "Attack"
-    }
-
-    fun createPreviewMessage(): String {
+    protected fun createPreviewMessage(): String {
         return selectedAbility.createPreviewMessage()
     }
 
