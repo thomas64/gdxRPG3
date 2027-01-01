@@ -1,10 +1,7 @@
 package nl.t64.cot.components.party.abilities
 
 import nl.t64.cot.Utils.gameData
-import nl.t64.cot.components.battle.AttackData
-import nl.t64.cot.components.battle.EnemyDatabase
-import nl.t64.cot.components.battle.EnemyItem
-import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.*
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
 import nl.t64.cot.components.party.skills.SkillItemId
@@ -151,6 +148,10 @@ abstract class BattleAbilityItem(
         return abilityItem.isWeaponAllowed(currentWeapon)
     }
 
+    protected open fun getAdvantageOver(opponent: Character): WeaponAdvantage {
+        return WeaponAdvantage.of(currentWeapon!!, opponent)
+    }
+
     fun calculateHitPercentage(): Int {
         val baseHit: Float = attacker.character.getCalculatedTotalHitWithBonus() * abilityItem.hitMultiplier
         val hitWithGambler: Float = attacker.character.applyGamblerBonusTo(baseHit)
@@ -266,25 +267,13 @@ abstract class BattleAbilityItem(
             $name
 
             No weapon equipped.
-            [FIREBRICK]Disadvantage![BLACK]
+            ${WeaponAdvantage.DISADVANTAGE.toTextWithIcon()}
         """.trimIndent()
     }
 
     protected fun createEffectiveMessage(): String {
-        return when {
-            hasWeaponTriangleAdvantage() -> {
-                """[BLUE]Advantage![BLACK]
+        return """${getAdvantageOver(target.character).toTextWithIcon()}
                    |"""
-            }
-            hasWeaponTriangleDisadvantage() -> {
-                """[FIREBRICK]Disadvantage![BLACK]
-                   |"""
-            }
-            else -> {
-                """[GRAY]No (dis)advantage[BLACK]
-                   |"""
-            }
-        }
     }
 
     protected fun getMultiplierForVisual(multiplier: Float): String {
@@ -342,16 +331,12 @@ abstract class BattleAbilityItem(
         }
     }
 
-    protected open fun hasWeaponTriangleAdvantage(): Boolean {
-        val attackSkill: SkillItemId = currentWeapon!!.skill!!
-        val targetSkill: SkillItemId? = target.character.getInventoryItem(InventoryGroup.WEAPON)?.skill
-        return attackSkill.hasAdvantageOver(targetSkill)
+    protected fun hasWeaponTriangleAdvantage(): Boolean {
+        return getAdvantageOver(target.character) == WeaponAdvantage.ADVANTAGE
     }
 
-    protected open fun hasWeaponTriangleDisadvantage(): Boolean {
-        val attackSkill: SkillItemId = currentWeapon!!.skill!!
-        val targetSkill: SkillItemId? = target.character.getInventoryItem(InventoryGroup.WEAPON)?.skill
-        return attackSkill.hasDisadvantageFrom(targetSkill)
+    protected fun hasWeaponTriangleDisadvantage(): Boolean {
+        return getAdvantageOver(target.character) == WeaponAdvantage.DISADVANTAGE
     }
 
 }

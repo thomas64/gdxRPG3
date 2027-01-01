@@ -215,7 +215,7 @@
       "14": {"text": ["RUN FOR YOUR LIFE!"]},
       "15": {"text": [". . ."]},
       "16": {"text": ["No? Nothing? I was trying to be funny..."]},
-      "17": {"text": ["Then let me tell you something about weapon {COLOR=BLUE}advantage{COLOR=BLACK} and {COLOR=FIREBRICK}disadvantage{COLOR=BLACK}."]},
+      "17": {"text": ["Then let me tell you something about weapon {COLOR=FOREST}advantage{COLOR=BLACK} and {COLOR=FIREBRICK}disadvantage{COLOR=BLACK}."]},
       "18": {"text": ["Swords have advantage against axes, axes have advantage against spears, and spears have advantage against swords."]},
       "19": {"text": ["This also means swords have disadvantage against spears, spears have disadvantage against axes, and axes have disadvantage against swords."]},
       "20": {"text": ["So: swords > axes > spears > swords."]},

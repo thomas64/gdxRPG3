@@ -376,8 +376,8 @@ fun String.removeColorCoding(): String {
 }
 
 /**
- * Removes TypingLabel effect tokens like {GRADIENT=...} and {ENDGRADIENT}, e.g. to measure the visible text length.
+ * Removes TypingLabel effect tokens like {GRADIENT=...} and {ENDGRADIENT}, and images like [+Advantage], e.g. to measure the visible text length.
  */
 fun String.removeTextEffects(): String {
-    return replace(Regex("""\{[^}]*}"""), "")
+    return replace(Regex("""\{[^}]*}|\[\+[^\]]*]"""), "")
 }

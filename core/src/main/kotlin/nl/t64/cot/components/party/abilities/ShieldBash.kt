@@ -1,7 +1,9 @@
 package nl.t64.cot.components.party.abilities
 
 import nl.t64.cot.components.battle.AttackData
+import nl.t64.cot.components.battle.Character
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.WeaponAdvantage
 import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
@@ -27,7 +29,7 @@ class ShieldBash(
             """
                 $name
                 ${it.name} ${it.getDurabilityText()}
-                [GRAY]No (dis)advantage[BLACK]
+                ${WeaponAdvantage.NEUTRAL.toTextWithIcon()}
 
                 Hit:    100 %
                 Damage: ${String.format("%3d", defense)}
@@ -48,12 +50,8 @@ class ShieldBash(
         return 0
     }
 
-    override fun hasWeaponTriangleAdvantage(): Boolean {
-        return false
-    }
-
-    override fun hasWeaponTriangleDisadvantage(): Boolean {
-        return false
+    override fun getAdvantageOver(opponent: Character): WeaponAdvantage {
+        return WeaponAdvantage.NEUTRAL
     }
 
     override fun handleDurability(attackData: AttackData) {

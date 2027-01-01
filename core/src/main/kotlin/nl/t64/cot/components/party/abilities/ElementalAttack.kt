@@ -4,6 +4,7 @@ import nl.t64.cot.Utils.gameData
 import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.components.battle.AttackData
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.WeaponAdvantage
 import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.skills.SkillItemId
 
@@ -87,7 +88,7 @@ class ElementalAttack(
             $name (${abilityItem.requiredResource.title}: 1/${gameData.inventory.getTotalOfItem(abilityItem.requiredResource.id)})
 
             No weapon equipped.
-            [FIREBRICK]Disadvantage![BLACK]
+            ${WeaponAdvantage.DISADVANTAGE.toTextWithIcon()}
         """.trimIndent()
     }
 

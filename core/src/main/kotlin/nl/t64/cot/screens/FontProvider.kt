@@ -3,6 +3,7 @@ package nl.t64.cot.screens
 import com.badlogic.gdx.graphics.g2d.BitmapFont
 import com.github.tommyettinger.textra.Font
 import nl.t64.cot.Utils
+import nl.t64.cot.screens.battle.createAdvantageIconAtlas
 
 
 object FontProvider {
@@ -24,8 +25,8 @@ object FontProvider {
         Utils.resourceManager.getTrueTypeAsset("fonts/inconsolata_regular_60.ttf", 60, OUTLINE_WIDTH)
     }
 
-    // for a TypingLabel, which supports text effects like {GRADIENT}.
-    val typingInconsolata24: Font by lazy { Font(inconsolata24) }
+    // for a TypingLabel, which supports text effects like {GRADIENT} and images like [+Advantage].
+    val typingInconsolata24: Font by lazy { Font(inconsolata24).addAtlas(createAdvantageIconAtlas()) }
 
     val barlow45: BitmapFont by lazy {
         Utils.resourceManager.getTrueTypeAsset("fonts/barlow_regular_45.ttf", 45)
