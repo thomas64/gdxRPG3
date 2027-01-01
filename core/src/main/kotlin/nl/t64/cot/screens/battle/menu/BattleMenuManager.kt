@@ -3,6 +3,7 @@ package nl.t64.cot.screens.battle.menu
 import com.badlogic.gdx.scenes.scene2d.Actor
 import com.badlogic.gdx.scenes.scene2d.InputListener
 import com.badlogic.gdx.scenes.scene2d.Stage
+import com.badlogic.gdx.scenes.scene2d.actions.Actions
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener
 import nl.t64.cot.Utils.gameData
@@ -14,8 +15,10 @@ import nl.t64.cot.components.party.abilities.AbilityItem
 import nl.t64.cot.components.party.abilities.BattleAbilityItem
 import nl.t64.cot.components.party.abilities.Target
 import nl.t64.cot.components.party.inventory.BattlePotionItem
+import nl.t64.cot.components.party.inventory.BattleWeaponItem
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
+import nl.t64.cot.components.party.skills.SkillItemId
 import nl.t64.cot.screens.battle.DelaySelection
 import nl.t64.cot.screens.battle.TargetSelection
 import nl.t64.cot.screens.battle.menu.listeners.*
@@ -25,6 +28,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.List as GdxList
 private const val AP_UNAVAILABLE: Int = 99
 private const val MOVE_AP: Int = 1
 private const val REST_AP: Int = 1
+private const val EQUIP_DELAY: Float = 0.5f
 
 private const val ATTACK: String = "Attack"
 private const val MOVE: String = "Move"
@@ -36,6 +40,7 @@ class BattleMenuManager(
     private val menuBuilder: BattleMenuBuilder,
     private val turnManager: TurnManager,
     private val battleField: BattleField,
+    private val livingEnemies: () -> List<EnemyItem>,
     private val currentParticipant: () -> Participant,
     private val visionSlots: () -> Int,
     private val targetSelection: TargetSelection,
@@ -44,10 +49,15 @@ class BattleMenuManager(
 ) {
 
     private val currentHero: HeroItem get() = currentParticipant.invoke().character as HeroItem
+    private val canUseShield: Boolean get() = currentHero.getSkillById(SkillItemId.SHIELD).rank > 0
+    private val canSwitchHero: Boolean get() = gameData.party.getAllHeroesAlive().size > 1
 
     private val menuStack: ArrayDeque<() -> Unit> = ArrayDeque()
     private var currentMenu: () -> Unit = {}
     private var currentTable: Table = Table()
+    private var comparisonTable: Table = Table()
+    private var advantageLegend: Table = Table()
+    private var heroTitle: Table = Table()
     private var mainMenuIndex: Int = 0
     private var heroMenuIndex: Int = 0
     private var attackMenuIndex: Int = 0
@@ -59,11 +69,10 @@ class BattleMenuManager(
 
     private val preBattleMainMenuListener = SelectPreBattleListener(menuHandlers.cheatWinBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreenPreBattle, menuHandlers.showHelpScreen)
     private val actionMainMenuListener = SelectActionListener(menuHandlers.cheatWinBattle, menuHandlers.openPauseMenu, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
-    private val preBattleEquipmentListener = SelectWeaponListener(menuHandlers.showConfirmWeaponDialogPreBattle, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
-    private val actionEquipmentListener = SelectWeaponListener(menuHandlers.showConfirmWeaponDialog, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
-    private val preBattleHeroForEquipmentListener = SelectHeroListener(menuHandlers.heroIsSelectedForPreEquipment, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val preBattleEquipmentListener = SelectWeaponListener(menuHandlers.equipPreBattle, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen, ::selectPreviousHero, ::selectNextHero)
+    private val actionEquipmentListener = SelectWeaponListener(menuHandlers.equip, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val preBattleHeroForPotionListener = SelectHeroListener(menuHandlers.heroIsSelectedForPrePotion, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
-    private val preBattleHeroForPreviewListener = SelectHeroListener(menuHandlers.heroIsSelectedForPrePreview, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
+    private val preBattlePreviewListener = SelectAttackListener(::anAttackIsSelectedInPreview, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen, ::selectPreviousHero, ::selectNextHero)
     private val previewAttacksListener = SelectAttackListener(::anAttackIsSelectedInPreview, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
     private val actionAttackListener = SelectAttackListener(::anAttackIsSelectedInAttackList, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val actionSpecialListener = SelectAttackListener(::aSpecialIsSelectedInSpecialList, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
@@ -93,17 +102,9 @@ class BattleMenuManager(
         openRootMenu(::showActionTable)
     }
 
-    fun openWeaponMenuForSelectedHero() {
-        openSubMenuFromHeroMenu(::showPreBattleWeaponTable)
-    }
-
     fun confirmPotionForSelectedHero() {
         heroMenuIndex = currentSelectedIndex
         menuHandlers.showConfirmPotionDialogPreBattle(selectedPotion)
-    }
-
-    fun openPreviewAttackMenuForSelectedHero() {
-        openSubMenuFromHeroMenu(::showPreviewAttackTable)
     }
 
     fun goBack() {
@@ -115,9 +116,7 @@ class BattleMenuManager(
     }
 
     fun closeMenu() {
-        currentTable.remove()
-        targetSelection.clear()
-        delaySelection.clear()
+        clearMenu()
         stage.keyboardFocus = null
     }
 
@@ -133,9 +132,27 @@ class BattleMenuManager(
         mainMenuIndex = 0
     }
 
+    private fun selectPreviousHero() {
+        selectHero(-1)
+    }
+
+    private fun selectNextHero() {
+        selectHero(1)
+    }
+
+    private fun selectHero(offset: Int) {
+        if (!canSwitchHero) return
+
+        val heroes: List<HeroItem> = gameData.party.getAllHeroesAlive()
+        val selectedHero: HeroItem = heroes[(heroes.indexOf(currentHero) + offset).mod(heroes.size)]
+        heroMenuIndex = turnManager.getOnlyHeroes().indexOfFirst { it.character == selectedHero }
+        playSe(AudioEvent.SE_MENU_CURSOR)
+        menuHandlers.switchPreBattleHero.invoke(selectedHero)
+    }
+
     private fun aPotionIsSelectedInPreBattle(potion: BattlePotionItem) {
         selectedPotion = potion
-        openSubMenu { showHeroTable(preBattleHeroForPotionListener) }
+        openSubMenu(::showHeroTable)
     }
 
     private fun anAttackIsSelectedInPreview(attack: BattleAbilityItem) {
@@ -224,9 +241,9 @@ class BattleMenuManager(
         showTable(stealthMovementTable, stealthMovementListener)
     }
 
-    private fun showHeroTable(selectHeroListener: SelectHeroListener) {
+    private fun showHeroTable() {
         val heroTable: Table = menuBuilder.createButtonTableHero(turnManager.getOnlyHeroes(), heroMenuIndex)
-        showTable(heroTable, selectHeroListener)
+        showTable(heroTable, preBattleHeroForPotionListener)
     }
 
     private fun showDelayTable() {
@@ -246,6 +263,14 @@ class BattleMenuManager(
     private fun showMoveTable() {
         battleField.setStartingSpace()
         showTable(menuBuilder.createButtonTableMove(), actionMoveListener)
+    }
+
+    private fun showPreBattlePreviewTable() {
+        val abilities: List<BattleAbilityItem> = createPreviewAbilities()
+        moveCursorToUsableAbility(abilities)
+        val previewTable: Table = menuBuilder.createButtonTableAttackPreBattle(abilities, attackMenuIndex)
+        showAbilityTable(previewTable, preBattlePreviewListener)
+        showHeroTitle(previewTable, canSwitchHero)
     }
 
     private fun showPreviewAttackTable() {
@@ -269,9 +294,13 @@ class BattleMenuManager(
     private fun showAbilityTable(table: Table, listener: SelectAttackListener) {
         showTable(table, listener)
         showRangeOfHighlightedAbility()
+        onHighlightChange(::showRangeOfHighlightedAbility)
+    }
+
+    private fun onHighlightChange(action: () -> Unit) {
         currentList.addListener(object : ChangeListener() {
             override fun changed(event: ChangeEvent, actor: Actor) {
-                showRangeOfHighlightedAbility()
+                action.invoke()
             }
         })
     }
@@ -362,20 +391,64 @@ class BattleMenuManager(
     }
 
     private fun showPreBattleWeaponTable() {
-        val weaponsAndShield: List<InventoryItem> = currentHero.getAllWeaponsAbleToEquip() + currentHero.getAllShieldsAbleToEquip()
-        showWeaponTable(weaponsAndShield, preBattleEquipmentListener)
+        val equipment: List<InventoryItem> = currentHero.getAllWeaponsAbleToEquip() + currentHero.getAllShieldsAbleToEquip()
+        val weaponTable: Table = menuBuilder.createButtonTableWeaponPreBattle(equipment, currentHero.getEquippedWeaponAndShield(), canUseShield)
+        showWeaponTable(weaponTable, preBattleEquipmentListener, isPreBattle = true)
     }
 
     private fun showActionWeaponTable() {
         val weapons: List<InventoryItem> = currentHero.getAllWeaponsAbleToEquip()
-        showWeaponTable(weapons, actionEquipmentListener)
+        val weaponTable: Table = menuBuilder.createButtonTableWeapon(weapons, currentHero.getEquippedWeaponAndShield())
+        showWeaponTable(weaponTable, actionEquipmentListener, isPreBattle = false)
     }
 
-    private fun showWeaponTable(equipment: List<InventoryItem>, weaponListener: SelectWeaponListener) {
-        val currentWeapon: InventoryItem? = currentHero.getInventoryItem(InventoryGroup.WEAPON)
-        val currentShield: InventoryItem? = currentHero.getInventoryItem(InventoryGroup.SHIELD)
-        val weaponTable: Table = menuBuilder.createButtonTableWeapon(equipment, currentWeapon, currentShield)
+    private fun showWeaponTable(
+        weaponTable: Table,
+        weaponListener: SelectWeaponListener,
+        isPreBattle: Boolean
+    ) {
         showTable(weaponTable, weaponListener)
+        weaponTable.addAction(Actions.delay(EQUIP_DELAY))
+        advantageLegend = menuBuilder.createAdvantageLegend(weaponTable)
+        stage.addActor(advantageLegend)
+        showHeroTitle(weaponTable, isPreBattle && canSwitchHero)
+        showHighlightedEquipment(isPreBattle)
+        onHighlightChange { showHighlightedEquipment(isPreBattle) }
+    }
+
+    private fun showHeroTitle(menuTable: Table, isHeroSwitchable: Boolean) {
+        heroTitle = menuBuilder.createHeroTitle(currentHero.name, isHeroSwitchable, menuTable)
+        stage.addActor(heroTitle)
+    }
+
+    private fun showHighlightedEquipment(isPreBattle: Boolean) {
+        val highlighted: BattleWeaponItem = currentList.selected as BattleWeaponItem
+        val comparison: EquipmentComparison = createComparison(highlighted, isPreBattle)
+        comparisonTable.remove()
+        comparisonTable = menuBuilder.createComparisonTable(comparison, currentTable)
+        stage.addActor(comparisonTable)
+        showRangeOf(comparison.weaponAfterSwitch)
+    }
+
+    private fun createComparison(highlighted: BattleWeaponItem, isPreBattle: Boolean): EquipmentComparison {
+        return EquipmentComparison(
+            currentWeapon = currentHero.getInventoryItem(InventoryGroup.WEAPON),
+            currentShield = currentHero.getInventoryItem(InventoryGroup.SHIELD),
+            highlighted = highlighted,
+            itemToAlsoUnequip = currentHero.getReplaceableItemIncompatibleWith(highlighted.inventoryItem),
+            enemies = livingEnemies.invoke(),
+            canUseShield = canUseShield,
+            isPreBattle = isPreBattle
+        )
+    }
+
+    private fun showRangeOf(weapon: InventoryItem?) {
+        val enemySpacesInRange: List<Int> = weapon?.let { battleField.getRangeOfActingHeroWith(it) }.orEmpty()
+        targetSelection.showRange(enemySpacesInRange, heroSpacesInRange = emptyList())
+    }
+
+    private fun HeroItem.getEquippedWeaponAndShield(): List<InventoryItem> {
+        return listOfNotNull(this.getInventoryItem(InventoryGroup.WEAPON), this.getInventoryItem(InventoryGroup.SHIELD))
     }
 
     private fun HeroItem.getAllWeaponsAbleToEquip(): List<InventoryItem> {
@@ -394,9 +467,9 @@ class BattleMenuManager(
         return listOf(
             // @formatter:off
             BattleMenuOption("Party preparation", "", true, menuHandlers.showInventoryScreenPreBattle),
-            BattleMenuOption("Select equipment",  "", true, { openSubMenuFromMainMenu { showHeroTable(preBattleHeroForEquipmentListener) } }),
+            BattleMenuOption("Select equipment",  "", true, { openSubMenuFromMainMenu(::showPreBattleWeaponTable) }),
             BattleMenuOption("Drink potion",      "", true, { openSubMenuFromMainMenu { showPotionTable(preBattlePotionListener) } }),
-            BattleMenuOption("Preview attacks",   "", true, { openSubMenuFromMainMenu { showHeroTable(preBattleHeroForPreviewListener) } }),
+            BattleMenuOption("Preview attacks",   "", true, { openSubMenuFromMainMenu(::showPreBattlePreviewTable) }),
             BattleMenuOption("Start battle",      "", true, menuHandlers.startBattle)
             // @formatter:on
         )
@@ -417,7 +490,7 @@ class BattleMenuManager(
         val specialApLabel: String = participant.getCheapestSpecialAp().toApLabel()
 
         val canMove: Boolean = battleField.getModifiedApForHero() > 0 && currentAp >= MOVE_AP
-        val canSwitchEquipment: Boolean = currentAp >= SWITCH_WEAPON_AP
+        val canSwitchEquipment: Boolean = currentAp >= SWITCH_WEAPON_AP && currentHero.hasEquipmentToSwitch()
         val canDrinkPotion: Boolean = currentAp >= POTION_AP
         val canDelayTurn: Boolean = currentAp >= 1 && getParticipantsToWaitFor().isNotEmpty()
         val canPushOn: Boolean = currentSp >= pushOnSp && !participant.isPerforming && !participant.hasFailedToFlee && !participant.isGuarding
@@ -440,6 +513,10 @@ class BattleMenuManager(
             BattleMenuOption(END_TURN,     "",                     true,               menuHandlers.endTurn)
             // @formatter:on
         )
+    }
+
+    private fun HeroItem.hasEquipmentToSwitch(): Boolean {
+        return this.getEquippedWeaponAndShield().isNotEmpty() || this.getAllWeaponsAbleToEquip().isNotEmpty()
     }
 
     private fun Int.toApLabel(): String {
@@ -546,11 +623,6 @@ class BattleMenuManager(
         openSubMenu(menu)
     }
 
-    private fun openSubMenuFromHeroMenu(menu: () -> Unit) {
-        heroMenuIndex = currentSelectedIndex
-        openSubMenu(menu)
-    }
-
     private fun openSubMenuFromAttackMenu(menu: () -> Unit) {
         attackMenuIndex = currentSelectedIndex
         openSubMenu(menu)
@@ -563,21 +635,32 @@ class BattleMenuManager(
     }
 
     private fun openMenu(menu: () -> Unit) {
-        currentTable.remove()
-        targetSelection.clear()
-        delaySelection.clear()
+        clearMenu()
         currentMenu = menu
         menu.invoke()
+    }
+
+    private fun clearMenu() {
+        removeTables()
+        targetSelection.clear()
+        delaySelection.clear()
+    }
+
+    private fun removeTables() {
+        currentTable.remove()
+        comparisonTable.remove()
+        advantageLegend.remove()
+        heroTitle.remove()
     }
 
     private fun showTable(table: Table, listener: InputListener) {
         currentTable = table
         stage.addActor(table)
         table.addListener(listener)
-        stage.keyboardFocus = table.children.last()
+        stage.keyboardFocus = table.getFocusableMenuActor()
     }
 
     private val currentSelectedIndex: Int get() = currentList.selectedIndex
-    private val currentList: GdxList<*> get() = currentTable.children.last() as GdxList<*>
+    private val currentList: GdxList<*> get() = currentTable.getFocusableMenuActor() as GdxList<*>
 
 }

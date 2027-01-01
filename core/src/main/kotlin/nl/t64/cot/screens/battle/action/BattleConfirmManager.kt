@@ -4,7 +4,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
-import nl.t64.cot.audio.stopSe
 import nl.t64.cot.components.battle.*
 import nl.t64.cot.screens.battle.BattleState
 import nl.t64.cot.screens.battle.scene.*
@@ -35,7 +34,6 @@ class BattleConfirmManager(
 
     fun weaponConfirmed(weaponAction: WeaponAction) {
         weaponAction.handle()
-        stopSe(AudioEvent.SE_MENU_CONFIRM)
         playSe(AudioEvent.SE_EQUIP)
     }
 

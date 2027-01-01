@@ -123,45 +123,30 @@ class BattleDialogManager(
         }
     }
 
-    fun showConfirmWeaponDialogPreBattle(
-        selectedWeapon: BattleWeaponItem,
-        enemies: List<Participant>,
-        onConfirmed: (WeaponAction) -> Unit
+    fun equipPreBattleOrShowError(
+        selectedEquipment: BattleWeaponItem,
+        onEquip: (WeaponAction) -> Unit
     ) {
-        val weaponAction = WeaponAction(currentParticipant.invoke(), selectedWeapon, enemies, switchWeaponAp = 0)
-        showConfirmSwitchEquipmentDialog(weaponAction, onConfirmed)
+        equipOrShowError(WeaponAction(currentParticipant.invoke(), selectedEquipment, switchWeaponAp = 0), onEquip)
     }
 
-    fun showConfirmWeaponDialog(
-        selectedWeapon: BattleWeaponItem,
-        enemies: List<Participant>,
-        onConfirmed: (WeaponAction) -> Unit
+    fun equipOrShowError(
+        selectedEquipment: BattleWeaponItem,
+        onEquip: (WeaponAction) -> Unit
     ) {
-        val weaponAction = WeaponAction(currentParticipant.invoke(), selectedWeapon, enemies)
-        showConfirmSwitchEquipmentDialog(weaponAction, onConfirmed)
-    }
-
-    private fun showConfirmSwitchEquipmentDialog(
-        weaponAction: WeaponAction,
-        equipWeapon: (WeaponAction) -> Unit
-    ) {
-        val message = weaponAction.createConfirmationMessage()
-        val dialog = TwoColumnsQuestionDialog(message) {
-            equipOrShowError(weaponAction, equipWeapon)
-        }
-        dialog.show(stage, AudioEvent.SE_MENU_CONFIRM, 0, 0.5f)
+        equipOrShowError(WeaponAction(currentParticipant.invoke(), selectedEquipment), onEquip)
     }
 
     private fun equipOrShowError(
         weaponAction: WeaponAction,
-        equipWeapon: (WeaponAction) -> Unit
+        onEquip: (WeaponAction) -> Unit
     ) {
         val unableToEquipMessage: String? = weaponAction.isUnableToEquip()
         if (unableToEquipMessage != null) {
             val dialog = MessageDialog(unableToEquipMessage)
             dialog.show(stage, AudioEvent.SE_MENU_ERROR)
         } else {
-            equipWeapon.invoke(weaponAction)
+            onEquip.invoke(weaponAction)
         }
     }
 

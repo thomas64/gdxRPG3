@@ -2,6 +2,9 @@ package nl.t64.cot.screens.battle.menu
 
 import com.badlogic.gdx.Gdx
 import com.badlogic.gdx.graphics.Color
+import com.badlogic.gdx.scenes.scene2d.Actor
+import com.badlogic.gdx.scenes.scene2d.ui.Image
+import com.badlogic.gdx.scenes.scene2d.ui.Label
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle
 import com.badlogic.gdx.scenes.scene2d.ui.List.ListStyle
 import com.badlogic.gdx.scenes.scene2d.ui.Skin
@@ -10,6 +13,8 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable
 import ktx.assets.disposeSafely
 import nl.t64.cot.Utils
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.battle.SWITCH_WEAPON_AP
+import nl.t64.cot.components.battle.WeaponAdvantage
 import nl.t64.cot.components.party.abilities.BattleAbilityItem
 import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.inventory.BattleWeaponItem
@@ -17,15 +22,28 @@ import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
 import nl.t64.cot.removeColorCoding
 import nl.t64.cot.screens.FontProvider
+import nl.t64.cot.screens.battle.AdvantageImageBuilder
 import nl.t64.cot.toDrawable
 import com.badlogic.gdx.scenes.scene2d.ui.List as GdxList
 
 
-class BattleMenuBuilder {
+private const val MINIMUM_EQUIPMENT_LINE_LENGTH: Int = 24
+private const val DURABILITY_COLUMN_WIDTH: Int = 7
+private const val FIRST_LETTER_OVERHANG: Float = 4f
+private const val HERO_TITLE_HORIZONTAL_PADDING: Float = 10f
+private const val LEGEND_HORIZONTAL_PADDING: Float = 10f
+private const val LEGEND_VERTICAL_PADDING: Float = 7f
+private const val LEGEND_ENTRY_SPACING: Float = 6f
+
+class BattleMenuBuilder(
+    private val advantageImageBuilder: AdvantageImageBuilder
+) {
 
     private val tableSkin: Skin = createSkin()
     private val combined: Drawable = Utils.createCombinedDrawable(Utils.createTransparency(),
                                                                   Utils.createFullBorderWhite())
+    private val comparisonBuilder = EquipmentComparisonBuilder(combined, advantageImageBuilder)
+    private val menuTop: Float get() = Gdx.graphics.height * 0.85f
 
     fun dispose() {
         tableSkin.disposeSafely()
@@ -47,6 +65,13 @@ class BattleMenuBuilder {
         return createStyledEmptyList<BattleMenuOption>()
             .fillWith(options.toTypedArray(), selectedIndex)
             .toActionTable()
+    }
+
+    fun createButtonTableAttackPreBattle(abilities: List<BattleAbilityItem>, selectedIndex: Int): Table {
+        return createSelectionTable().apply {
+            add("Select Attack:").padBottom(10f).row()
+            finishBelowHeroTitle(createStyledEmptyList<BattleAbilityItem>().fillWith(abilities.toTypedArray(), selectedIndex))
+        }
     }
 
     fun createButtonTableAttack(abilities: List<BattleAbilityItem>, selectedIndex: Int): Table {
@@ -94,13 +119,47 @@ class BattleMenuBuilder {
         return createStyledEmptyList<BattlePotionItem>().fillWithPotions(potions).toPotionTable()
     }
 
-    fun createButtonTableWeapon(equipment: List<InventoryItem>,
-                                currentWeapon: InventoryItem?,
-                                currentShield: InventoryItem?
-    ): Table {
-        return createStyledEmptyList<BattleWeaponItem>()
-            .fillWithWeapons(equipment, currentWeapon, currentShield)
-            .toWeaponTable(currentWeapon, currentShield)
+    fun createButtonTableWeaponPreBattle(equipment: List<InventoryItem>, equippedItems: List<InventoryItem>, canUseShield: Boolean): Table {
+        val title: String = if (canUseShield) "Select Weapon or Shield:" else "Select Weapon:"
+        return createEquipmentTable(title, equipment, equippedItems)
+    }
+
+    fun createButtonTableWeapon(weapons: List<InventoryItem>, equippedItems: List<InventoryItem>): Table {
+        return createEquipmentTable("Select Weapon: ($SWITCH_WEAPON_AP AP)", weapons, equippedItems)
+    }
+
+    fun createHeroTitle(heroName: String, canSwitchHero: Boolean, menuTable: Table): Table {
+        val goldStyle = LabelStyle(FontProvider.inconsolata24, Color.GOLD)
+        return Table().apply {
+            background = combined
+            pad(0f, HERO_TITLE_HORIZONTAL_PADDING, 0f, HERO_TITLE_HORIZONTAL_PADDING)
+            if (canSwitchHero) add(Label("<", goldStyle))
+            add(Label(heroName, goldStyle)).expandX()
+            if (canSwitchHero) add(Label(">", goldStyle))
+            setSize(menuTable.width, COLUMN_TITLE_HEIGHT)
+            setPosition(menuTable.x, menuTop - height)
+        }
+    }
+
+    fun createComparisonTable(comparison: EquipmentComparison, weaponTable: Table): Table {
+        return comparisonBuilder.createTableAround(weaponTable.width, comparison).apply {
+            x = weaponTable.x - PANEL_GAP - PANEL_WIDTH
+            y = menuTop - height
+        }
+    }
+
+    fun createAdvantageLegend(weaponTable: Table): Table {
+        return Table().apply {
+            background = combined
+            pad(LEGEND_VERTICAL_PADDING, LEGEND_HORIZONTAL_PADDING, LEGEND_VERTICAL_PADDING, LEGEND_HORIZONTAL_PADDING)
+            add(Label("Your weapon vs enemy:", LabelStyle(FontProvider.default, Color.WHITE))).left().row()
+            addSeparator()
+            addLegendEntries()
+            width = weaponTable.width
+            height = minHeight
+            x = weaponTable.x
+            y = weaponTable.y - PANEL_GAP - height
+        }
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -109,7 +168,12 @@ class BattleMenuBuilder {
         background = combined
         pack()
         x = (Gdx.graphics.width - width) / 2f
-        y = Gdx.graphics.height * 0.85f - height
+        y = menuTop - height
+    }
+
+    private fun Table.addLegendEntries() {
+        defaults().left().expandX().spaceBottom(LEGEND_ENTRY_SPACING)
+        WeaponAdvantage.entries.forEach { add(advantageImageBuilder.createLegendEntry(it)).row() }
     }
 
     private fun GdxList<String>.fillWithHeroes(heroes: List<Participant>,
@@ -138,19 +202,52 @@ class BattleMenuBuilder {
         return this
     }
 
-    private fun GdxList<BattleWeaponItem>.fillWithWeapons(weapons: List<InventoryItem>,
-                                                          currentWeapon: InventoryItem?,
-                                                          currentShield: InventoryItem?
-    ): GdxList<BattleWeaponItem> {
-        val allItems: List<BattleWeaponItem> = buildList {
-            addAll(weapons.map { BattleWeaponItem(it) })
-            currentWeapon?.let { add(BattleWeaponItem(InventoryItem(name = "Unequip current weapon", group = InventoryGroup.WEAPON))) }
-            currentShield?.let { add(BattleWeaponItem(InventoryItem(name = "Unequip current shield", group = InventoryGroup.SHIELD))) }
+    private fun createEquipmentTable(title: String, equipment: List<InventoryItem>, equippedItems: List<InventoryItem>): Table {
+        val items: List<BattleWeaponItem> = createEquipmentItems(equipment, equippedItems)
+        val lineLength: Int = maxOf(MINIMUM_EQUIPMENT_LINE_LENGTH, items.maxOf { it.getMinimumLineLength() })
+        val equipmentList: GdxList<BattleWeaponItem> = createEmptyEquipmentList(lineLength).fillWith(items.toTypedArray(), 0)
+        return createSelectionTable().apply {
+            add(title).row()
+            addSeparator()
+            defaults().padLeft(-FIRST_LETTER_OVERHANG)
+            finishBelowHeroTitle(ScrollableEquipmentList(equipmentList))
+        }
+    }
+
+    private fun createEquipmentItems(equipment: List<InventoryItem>, equippedItems: List<InventoryItem>): List<BattleWeaponItem> {
+        return buildList {
+            addAll(equipment.map { BattleWeaponItem(it) })
+            addAll(equippedItems.map { createUnequipItem(it.group) })
             add(BattleWeaponItem(InventoryItem(name = "Back")))
         }
-        this.setItems(*allItems.toTypedArray())
-        this.selectedIndex = 0
-        return this
+    }
+
+    private fun createUnequipItem(group: InventoryGroup): BattleWeaponItem {
+        return BattleWeaponItem(InventoryItem(name = "Unequip current ${group.title.lowercase()}", group = group))
+    }
+
+    private fun BattleWeaponItem.getMinimumLineLength(): Int {
+        return if (this.hasDurability()) this.name.length + DURABILITY_COLUMN_WIDTH else this.name.length
+    }
+
+    private fun createEmptyEquipmentList(lineLength: Int): GdxList<BattleWeaponItem> {
+        val listStyle: ListStyle = createListStyle().apply { selection.leftWidth = FIRST_LETTER_OVERHANG }
+        return object : GdxList<BattleWeaponItem>(listStyle) {
+            override fun toString(item: BattleWeaponItem): String {
+                return if (item.hasDurability()) {
+                    val durabilityColor: String = if (item === selected) "" else "[GRAY]"
+                    item.name.padEnd(lineLength - DURABILITY_COLUMN_WIDTH) + durabilityColor + item.createDurabilityColumn()
+                } else {
+                    item.name
+                }
+            }
+        }
+    }
+
+    private fun BattleWeaponItem.createDurabilityColumn(): String {
+        val durabilityText: String = this.inventoryItem.getStaticDurabilityText()
+        val visibleLength: Int = durabilityText.removeColorCoding().length
+        return " ".repeat(DURABILITY_COLUMN_WIDTH - visibleLength) + durabilityText
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -203,37 +300,14 @@ class BattleMenuBuilder {
         }
     }
 
-    private fun GdxList<BattleWeaponItem>.toWeaponTable(currentWeapon: InventoryItem?,
-                                                        currentShield: InventoryItem?): Table {
-        val listWithEquipment = this
-        val weaponLine: String = createItemLine("Current Weapon:", currentWeapon)
-        val shieldLine: String = createItemLine("Current Shield:", currentShield)
-        val line: String = createLine(weaponLine, shieldLine)
-
-        return createSelectionTable().apply {
-            add(weaponLine).row()
-            add(shieldLine).row()
-            add(line).padTop(-10f).padBottom(5f).row()
-            add("Select Weapon or Shield:").row()
-            add(line).padTop(-10f).padBottom(10f).row()
-            finish(listWithEquipment)
-        }
-    }
-
-    private fun createItemLine(prefix: String, currentItem: InventoryItem?): String {
-        return currentItem?.let { "$prefix ${it.name} ${it.getStaticDurabilityText()}" } ?: "$prefix None"
-    }
-
-    private fun createLine(weapon: String, shield: String): String {
-        val minLineLength = 32
-        val maxLength = maxOf(weapon.removeColorCoding().length, shield.removeColorCoding().length, minLineLength)
-        return "_".repeat(maxLength)
-    }
-
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private fun <T> createStyledEmptyList(): GdxList<T> {
-        return GdxList<T>(ListStyle().apply {
+        return GdxList<T>(createListStyle())
+    }
+
+    private fun createListStyle(): ListStyle {
+        return ListStyle().apply {
             font = FontProvider.inconsolata24
             fontColorSelected = Color.GOLD
             fontColorUnselected = Color.WHITE
@@ -241,7 +315,7 @@ class BattleMenuBuilder {
             selection = Color.CLEAR.toDrawable()
             selection.topHeight = 3f
             selection.bottomHeight = 3f
-        })
+        }
     }
 
     private fun createSelectionTable(): Table {
@@ -254,12 +328,21 @@ class BattleMenuBuilder {
         }
     }
 
-    private fun <T> Table.finish(listWithActions: GdxList<T>) {
-        add(listWithActions)
+    private fun Table.finish(menuActor: Actor) {
+        add(menuActor)
         background = combined
         pack()
         x = (Gdx.graphics.width - width) / 2f
-        y = Gdx.graphics.height * 0.85f - height
+        y = menuTop - height
+    }
+
+    private fun Table.addSeparator() {
+        add(Image(Color.GRAY.toDrawable())).height(1f).growX().padTop(5f).padBottom(8f).row()
+    }
+
+    private fun Table.finishBelowHeroTitle(menuActor: Actor) {
+        finish(menuActor)
+        y -= COLUMN_TITLE_HEIGHT + PANEL_GAP
     }
 
     private fun createSkin(): Skin {

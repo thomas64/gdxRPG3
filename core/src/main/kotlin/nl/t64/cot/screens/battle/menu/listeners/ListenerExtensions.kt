@@ -8,10 +8,15 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table
 import nl.t64.cot.Utils.preferenceManager
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
+import nl.t64.cot.screens.battle.menu.getFocusableMenuActor
 
 
 fun InputEvent.isDialogOpen(): Boolean {
     return this.stage.actors.items.any { it is Dialog }
+}
+
+fun InputEvent.isJustOpened(): Boolean {
+    return this.listenerActor.hasActions()
 }
 
 fun handleEnter(confirmFunction: () -> Unit) {
@@ -84,5 +89,5 @@ fun <T> InputEvent.getSelected(): T? {
 }
 
 private fun <T> InputEvent.getButtonTable(): List<T> {
-    return (this.listenerActor as Table).children.last() as List<T>
+    return (this.listenerActor as Table).getFocusableMenuActor() as List<T>
 }

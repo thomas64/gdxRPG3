@@ -3,17 +3,15 @@ package nl.t64.cot.screens.inventory.itemslot
 import com.badlogic.gdx.scenes.scene2d.Actor
 import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Stack
-import com.badlogic.gdx.utils.Scaling
 import nl.t64.cot.Utils.resourceManager
 import nl.t64.cot.components.party.inventory.InventoryGroup
-import nl.t64.cot.constants.Constant
+import nl.t64.cot.screens.createTierColor
 import nl.t64.cot.screens.inventory.tooltip.ItemSlotTooltip
 import kotlin.math.floor
 
 
 private const val SPRITE_BACKGROUND = "sprites/inventoryslot.png"
 private const val SPRITE_SELECTED = "sprites/selected.png"
-private const val NOTHING = "nothing"
 
 abstract class ItemSlot(
     val index: Int,
@@ -31,7 +29,7 @@ abstract class ItemSlot(
         val background = Image(texture)
         background.name = "background"
         stack.add(background)
-        stack.add(createTierColor(NOTHING))
+        stack.add(createTierColor(null))
         return stack
     }
 
@@ -77,33 +75,7 @@ abstract class ItemSlot(
 
     fun setItemColor() {
         imagesBackground.children.pop()
-        if (hasItem()) {
-            imagesBackground.add(createTierColor())
-        } else {
-            imagesBackground.add(createTierColor(NOTHING))
-        }
-    }
-
-    private fun createTierColor(): Image {
-        val itemId = getCertainInventoryImage().inventoryItem.id
-        return when {
-            itemId.contains(Constant.BASIC) -> createTierColor(Constant.BASIC)
-            itemId.contains(Constant.FINE) -> createTierColor(Constant.FINE)
-            itemId.contains(Constant.SPECIALIST) -> createTierColor(Constant.SPECIALIST)
-            itemId.contains(Constant.MASTERWORK) -> createTierColor(Constant.MASTERWORK)
-            itemId.contains(Constant.EPIC) -> createTierColor(Constant.EPIC)
-            itemId.contains(Constant.LEGENDARY) -> createTierColor(Constant.LEGENDARY)
-            else -> createTierColor(NOTHING)
-        }
-    }
-
-    private fun createTierColor(tierColor: String): Image {
-        val textureRegion = resourceManager.getAtlasTexture(tierColor)
-        val image = Image(textureRegion)
-        image.setScaling(Scaling.none)
-        image.setPosition(1f, 1f)
-        image.name = "tier color"
-        return image
+        imagesBackground.add(createTierColor(getPossibleInventoryImage()?.inventoryItem))
     }
 
 }

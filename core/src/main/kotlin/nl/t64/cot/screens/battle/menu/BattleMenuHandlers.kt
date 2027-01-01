@@ -1,6 +1,7 @@
 package nl.t64.cot.screens.battle.menu
 
 import nl.t64.cot.components.battle.Participant
+import nl.t64.cot.components.party.HeroItem
 import nl.t64.cot.components.party.abilities.BattleAbilityItem
 import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.inventory.BattleWeaponItem
@@ -13,10 +14,9 @@ class BattleMenuHandlers(
 
     val showInventoryScreenPreBattle: () -> Unit,
     val startBattle: () -> Unit,
-    val heroIsSelectedForPreEquipment: (String) -> Unit,
     val heroIsSelectedForPrePotion: (String) -> Unit,
-    val heroIsSelectedForPrePreview: (String) -> Unit,
-    val showConfirmWeaponDialogPreBattle: (BattleWeaponItem) -> Unit,
+    val switchPreBattleHero: (HeroItem) -> Unit,
+    val equipPreBattle: (BattleWeaponItem) -> Unit,
     val showConfirmPotionDialogPreBattle: (BattlePotionItem) -> Unit,
 
     val showInventoryScreen: () -> Unit,
@@ -27,7 +27,7 @@ class BattleMenuHandlers(
     val endTurn: () -> Unit,
     val showConfirmAttackDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
     val showConfirmSpecialDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
-    val showConfirmWeaponDialog: (BattleWeaponItem) -> Unit,
+    val equip: (BattleWeaponItem) -> Unit,
     val showConfirmPotionDialog: (BattlePotionItem) -> Unit,
     val showPreviewDialog: (BattleAbilityItem, Participant, () -> Unit) -> Unit,
 

@@ -80,7 +80,8 @@ class BattleScreen : Screen {
         get() = if (battleState.phase == BattlePhase.BATTLE) turnManager.currentParticipant else preBattleSelectedHero
 
     private val hudBuilder = BattleHudBuilder()
-    private val menuBuilder = BattleMenuBuilder()
+    private val advantageImageBuilder = AdvantageImageBuilder()
+    private val menuBuilder = BattleMenuBuilder(advantageImageBuilder)
     private val batch = SpriteBatch()
 
     private var isLoaded: Boolean = false
@@ -135,7 +136,7 @@ class BattleScreen : Screen {
         val targetSelection = TargetSelection()
         val delaySelection = DelaySelection()
         battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState, targetSelection, delaySelection)
-        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::currentParticipant, ::getVisionSlots, targetSelection, delaySelection, createMenuHandlers())
+        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::getLivingEnemies, ::currentParticipant, ::getVisionSlots, targetSelection, delaySelection, createMenuHandlers())
         dialogManager = BattleDialogManager(stage, turnManager, ::currentParticipant, battleState)
         confirmManager = BattleConfirmManager(stage, turnManager, battleHud::heroTable, ::currentParticipant, battleState)
         attackOutcomeManager = AttackOutcomeManager(stage, turnManager, battleState)
@@ -230,6 +231,10 @@ class BattleScreen : Screen {
         battleHud.updateBattleField(battleField)
     }
 
+    private fun getLivingEnemies(): List<EnemyItem> {
+        return enemies.getAll().filter { it.isAlive }
+    }
+
     private fun getVisionSlots(): Int {
         return (gameData.party.size + 2) + gameData.inventory.getTotalOfItem("vision_thingy")
     }
@@ -260,6 +265,7 @@ class BattleScreen : Screen {
     override fun dispose() {
         hudBuilder.dispose()
         menuBuilder.dispose()
+        advantageImageBuilder.dispose()
         stage.dispose()
         batch.dispose()
     }
@@ -322,19 +328,14 @@ class BattleScreen : Screen {
         ))
     }
 
-    private fun heroIsSelectedForPreEquipment(selectedHero: String) {
-        preBattleSelectedHero = turnManager.getParticipant(selectedHero)
-        menuManager.openWeaponMenuForSelectedHero()
+    private fun switchPreBattleHero(selectedHero: HeroItem) {
+        preBattleSelectedHero = turnManager.getParticipant(selectedHero.name)
+        menuManager.reopenCurrentMenu()
     }
 
     private fun heroIsSelectedForPrePotion(selectedHero: String) {
         preBattleSelectedHero = turnManager.getParticipant(selectedHero)
         menuManager.confirmPotionForSelectedHero()
-    }
-
-    private fun heroIsSelectedForPrePreview(selectedHero: String) {
-        preBattleSelectedHero = turnManager.getParticipant(selectedHero)
-        menuManager.openPreviewAttackMenuForSelectedHero()
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -372,16 +373,14 @@ class BattleScreen : Screen {
                                               onConfirmed = { potionConfirmed(it) })
     }
 
-    private fun showConfirmWeaponDialogPreBattle(selectedWeapon: BattleWeaponItem) {
-        dialogManager.showConfirmWeaponDialogPreBattle(selectedWeapon = selectedWeapon,
-                                                       enemies = turnManager.getOnlyEnemies(),
-                                                       onConfirmed = { weaponPreBattleConfirmed(it) })
+    private fun equipPreBattle(selectedEquipment: BattleWeaponItem) {
+        dialogManager.equipPreBattleOrShowError(selectedEquipment = selectedEquipment,
+                                                onEquip = { weaponPreBattleConfirmed(it) })
     }
 
-    private fun showConfirmWeaponDialog(selectedWeapon: BattleWeaponItem) {
-        dialogManager.showConfirmWeaponDialog(selectedWeapon = selectedWeapon,
-                                              enemies = turnManager.getOnlyEnemies(),
-                                              onConfirmed = { weaponConfirmed(it) })
+    private fun equip(selectedEquipment: BattleWeaponItem) {
+        dialogManager.equipOrShowError(selectedEquipment = selectedEquipment,
+                                       onEquip = { weaponConfirmed(it) })
     }
 
     private fun showFleeDialog() {
@@ -642,10 +641,9 @@ class BattleScreen : Screen {
 
             showInventoryScreenPreBattle = ::showInventoryScreenPreBattle,
             startBattle = ::startStealthMovementPhase,
-            heroIsSelectedForPreEquipment = ::heroIsSelectedForPreEquipment,
             heroIsSelectedForPrePotion = ::heroIsSelectedForPrePotion,
-            heroIsSelectedForPrePreview = ::heroIsSelectedForPrePreview,
-            showConfirmWeaponDialogPreBattle = ::showConfirmWeaponDialogPreBattle,
+            switchPreBattleHero = ::switchPreBattleHero,
+            equipPreBattle = ::equipPreBattle,
             showConfirmPotionDialogPreBattle = ::showConfirmPotionDialogPreBattle,
 
             showInventoryScreen = ::showInventoryScreen,
@@ -656,7 +654,7 @@ class BattleScreen : Screen {
             endTurn = ::endTurn,
             showConfirmAttackDialog = ::showConfirmAttackDialog,
             showConfirmSpecialDialog = ::showConfirmSpecialDialog,
-            showConfirmWeaponDialog = ::showConfirmWeaponDialog,
+            equip = ::equip,
             showConfirmPotionDialog = ::showConfirmPotionDialog,
             showPreviewDialog = ::showPreviewDialog,
 

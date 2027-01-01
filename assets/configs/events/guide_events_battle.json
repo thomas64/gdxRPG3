@@ -111,8 +111,8 @@
     "type": "tutorial",
     "text": [
       "Weapons and shields have limited [BLUE]durability[BLACK].",
-      "You can see their durability in parentheses after",
-      "the items' names. Each use reduces durability by 1.",
+      "You can see their durability after the items' names.",
+      "Each use reduces durability by 1.",
       "When durability reaches [FIREBRICK]0[BLACK], the item breaks and is [FIREBRICK]lost[BLACK].",
       "Always monitor your weapons' durability to avoid surprises!",
       "",

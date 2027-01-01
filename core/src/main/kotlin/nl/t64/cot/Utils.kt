@@ -371,6 +371,13 @@ fun Color.toTexture(): Texture {
         .also { pixmap.dispose() }
 }
 
+fun String.splitIntoLines(maximumLineLength: Int): List<String> {
+    return this.split(" ").fold(emptyList()) { lines: List<String>, word: String ->
+        val extendedLine: String = if (lines.isEmpty()) word else "${lines.last()} $word"
+        if (extendedLine.length <= maximumLineLength) lines.dropLast(1) + extendedLine else lines + word
+    }
+}
+
 fun String.removeColorCoding(): String {
     return replace(Regex("""\[[A-Z]*]"""), "")
 }

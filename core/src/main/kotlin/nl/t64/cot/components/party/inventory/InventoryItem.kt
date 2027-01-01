@@ -361,9 +361,9 @@ data class InventoryItem(
         val alarmEffectEnd = "{ENDGRADIENT}"
 
         return if (isAlmostBroken()) {
-            "($alarmEffectStart$durability$alarmEffectEnd/$maxDurability)"
+            "$alarmEffectStart$durability$alarmEffectEnd/$maxDurability"
         } else {
-            "($durability/$maxDurability)"
+            "$durability/$maxDurability"
         }
     }
 
@@ -373,14 +373,14 @@ data class InventoryItem(
     fun getStaticDurabilityText(): String {
         return if (isAlmostBroken()) {
             // [] restores the previous font color, instead of forcing one.
-            "([FIREBRICK]$durability[]/$maxDurability)"
+            "[FIREBRICK]$durability[]/$maxDurability"
         } else {
-            "($durability/$maxDurability)"
+            "$durability/$maxDurability"
         }
     }
 
     fun isAlmostBroken(): Boolean {
-        return durability <= 5
+        return durability <= minOf(5, maxDurability / 2)
     }
 
     fun isBrewableForAlchemistRank(rank: Int): Boolean {

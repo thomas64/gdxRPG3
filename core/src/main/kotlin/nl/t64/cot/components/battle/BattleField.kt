@@ -2,6 +2,7 @@ package nl.t64.cot.components.battle
 
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
+import nl.t64.cot.components.party.inventory.InventoryItem
 import kotlin.math.sign
 
 
@@ -103,12 +104,15 @@ class BattleField(
     }
 
     fun getWeaponRangeOfActingHero(): List<Int> {
-        val ranges: List<Int> = currentParticipant.invoke().getWeaponRanges()
-        return grid.getRange(getSpaceIndexOfCurrentParticipant(), 0, -1, ranges)
+        return getRangeOfActingHero(currentParticipant.invoke().getWeaponRanges())
+    }
+
+    fun getRangeOfActingHeroWith(weapon: InventoryItem): List<Int> {
+        return getRangeOfActingHero(weapon.getWeaponRange())
     }
 
     fun getRangeOfActingHero(maxRange: Int): List<Int> {
-        return grid.getRange(getSpaceIndexOfCurrentParticipant(), 0, -1, (1..maxRange).toList())
+        return getRangeOfActingHero((1..maxRange).toList())
     }
 
     fun getWeaponRangeOfActingEnemy(): List<Int> {
@@ -121,6 +125,10 @@ class BattleField(
 
     fun possibleGetHeroTargetAndMoveEnemy(): Participant? {
         return enemyAi.possibleGetHeroTargetAndMove()
+    }
+
+    private fun getRangeOfActingHero(ranges: List<Int>): List<Int> {
+        return grid.getRange(getSpaceIndexOfCurrentParticipant(), 0, -1, ranges)
     }
 
     private fun moveHeroRightWithin(range: Int, canStopAt: (Int) -> Boolean) {
