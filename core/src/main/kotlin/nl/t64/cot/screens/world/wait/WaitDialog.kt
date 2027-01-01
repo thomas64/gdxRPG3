@@ -9,8 +9,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle
 import nl.t64.cot.Utils
 import nl.t64.cot.audio.AudioEvent
 import nl.t64.cot.audio.playSe
+import nl.t64.cot.components.time.END_OF_DAY
 import nl.t64.cot.components.time.WaitTime
 import nl.t64.cot.screens.FontProvider
+import nl.t64.cot.screens.world.ui.ClockFace
 import java.time.LocalTime
 
 
@@ -21,13 +23,16 @@ private const val DIALOG_WIDTH = 640f
 private const val DIALOG_HEIGHT = 520f
 private const val DIALOG_PAD = 40f
 private const val TEXT_PAD = 10f
+private const val CLOCK_SIZE = 260f
+
+private val INK: Color = Color.valueOf("3B2414")
 
 internal class WaitDialog(
     private val waitUntil: (LocalTime) -> Unit,
     private val stopWaiting: () -> Unit
 ) {
     private val stage = Stage()
-    private val clockFace = ClockFace()
+    private val clockFace = ClockFace(CLOCK_SIZE, INK, hasNumbers = true, highlightedTime = END_OF_DAY)
     private val largeTextStyle = LabelStyle(FontProvider.spectralExtraBold28, Color.BLACK)
     private val timeLabel = Label("", largeTextStyle)
     private val stepRepeater = WaitStepRepeater { takeStep(it) }
@@ -64,7 +69,7 @@ internal class WaitDialog(
             background.minWidth = DIALOG_WIDTH
             background.minHeight = DIALOG_HEIGHT
             contentTable.add(Label(TITLE, largeTextStyle)).pad(TEXT_PAD).row()
-            contentTable.add(clockFace).size(CLOCK_FACE_SIZE).row()
+            contentTable.add(clockFace).size(CLOCK_SIZE).row()
             contentTable.add(timeLabel).pad(TEXT_PAD)
             buttonTable.add(Label(LEGEND, LabelStyle(FontProvider.default, Color.BLACK)))
             addListener(createListener())

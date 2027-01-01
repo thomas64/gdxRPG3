@@ -78,14 +78,14 @@ class BattleResultManager(
     }
 
     private fun battleWonExitScreen() {
-        gameData.clock.takeHalfHour()
+        gameData.clock.takeUpToHalfHour()
         val spoils: Loot = enemies.getSpoils()
         exitScreen(shouldBgmFadeOut = spoils.isEmpty()) { battleObserver.notifyBattleWon(battleId, spoils) }
     }
 
     fun battleFledExitScreen() {
         registerDefeatedEnemies()
-        gameData.clock.takeQuarterHour()
+        gameData.clock.takeUpToQuarterHour()
         exitScreen { battleObserver.notifyBattleFled() }
     }
 

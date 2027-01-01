@@ -14,6 +14,8 @@ private const val HALF_HOUR = 3600f             // 1 minute in realtime
 private const val QUARTER = 1800f
 private const val FIVE_MINUTES = 600f
 private const val RATE_OF_TIME = 60f            // 60: 1 hour -> 1 minute, 30: 1 hour -> 2 minutes, etc.
+private const val SECONDS_IN_MINUTE = 60
+private const val HUNDREDTHS_IN_SECOND = 100
 
 class Clock {
 
@@ -22,6 +24,9 @@ class Clock {
     private val startOfDay: LocalDateTime = LocalDateTime.MIN.plusSeconds(START_OF_DAY)
     private val passedSeconds: Float get() = TWELVE_HOURS - countdown
     private val currentTime: LocalDateTime get() = startOfDay.plusSeconds(passedSeconds.toLong())
+    private val isInLastHour: Boolean get() = countdown <= HOUR
+    private val currentRateOfTime: Float
+        get() = if (gameData.numberOfCycles == 1 && isInLastHour) RATE_OF_TIME / 2f else RATE_OF_TIME
 
     fun start() {
         hasStarted = true
@@ -53,26 +58,20 @@ class Clock {
     }
 
     fun update(dt: Float) {
-        if (gameData.numberOfCycles == 1 && countdown < HOUR * 1f) {
-            countdown -= (dt * (RATE_OF_TIME / 2f))
-        } else {
-            countdown -= (dt * RATE_OF_TIME)
-        }
+        countdown -= dt * currentRateOfTime
         if (isFinished()) {
             stop()
         }
     }
 
-    fun takeQuarterHour() {
-        if (countdown > HALF_HOUR) {
-            countdown -= QUARTER
-        }
+    fun takeUpToQuarterHour() {
+        takeTimeUntilLastQuarter(QUARTER)
     }
 
-    fun takeHalfHour() {
-        if ((countdown > HOUR) || (gameData.numberOfCycles == 1 && countdown > HOUR * 2f)) {
-            countdown -= HALF_HOUR
-        }
+    fun takeUpToHalfHour() {
+        val lateTime: Float = if (gameData.numberOfCycles == 1) HOUR * 2f else HOUR
+        val isLate: Boolean = countdown <= lateTime
+        takeTimeUntilLastQuarter(if (isLate) QUARTER else HALF_HOUR)
     }
 
     fun takeHour() {
@@ -82,7 +81,7 @@ class Clock {
     }
 
     fun isWarning(): Boolean {
-        return hasStarted && countdown <= HOUR
+        return hasStarted && isInLastHour
     }
 
     fun isFinished(): Boolean {
@@ -141,10 +140,6 @@ class Clock {
         return isCurrentTimeInBetween(startTime, endTime)
     }
 
-    fun getPercentageOfDay(): Float {
-        return 1f - (passedSeconds / TWELVE_HOURS)
-    }
-
     fun getTimeOfDayFormatted(): String {
         return getTimeOfDay().toString()
     }
@@ -152,6 +147,24 @@ class Clock {
     fun getTimeOfDay(): LocalTime {
         val seconds: Float = START_OF_DAY + (passedSeconds / 2f)
         return LocalTime.of(seconds.toHours(), seconds.toMinutes())
+    }
+
+    fun getRealSecondsLeft(): Float {
+        return countdown.coerceAtLeast(0f) / currentRateOfTime
+    }
+
+    fun getRealTimeLeftFormatted(): String {
+        val hundredthsLeft: Int = (getRealSecondsLeft() * HUNDREDTHS_IN_SECOND).toInt()
+        val minutes: Int = hundredthsLeft / HUNDREDTHS_IN_SECOND / SECONDS_IN_MINUTE
+        val seconds: Int = hundredthsLeft / HUNDREDTHS_IN_SECOND % SECONDS_IN_MINUTE
+        val hundredths: Int = hundredthsLeft % HUNDREDTHS_IN_SECOND
+        return "%02d:%02d.%02d".format(minutes, seconds, hundredths)
+    }
+
+    private fun takeTimeUntilLastQuarter(timeToTake: Float) {
+        if (countdown > QUARTER) {
+            countdown = (countdown - timeToTake).coerceAtLeast(QUARTER)
+        }
     }
 
     private fun Float.toHours(): Int {

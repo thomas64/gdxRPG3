@@ -20,6 +20,8 @@ private const val PAD = 15f
 
 internal class ButtonBox {
 
+    val top: Float get() = table.y + table.height
+
     private val table: Table = createTable()
     private val stage: Stage = Stage().apply { addActor(table) }
     private val shapeRenderer: ShapeRenderer = ShapeRenderer()

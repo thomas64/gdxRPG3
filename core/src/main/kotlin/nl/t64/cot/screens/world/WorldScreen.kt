@@ -48,10 +48,7 @@ import nl.t64.cot.screens.world.loaders.NpcEntitiesLoader
 import nl.t64.cot.screens.world.loaders.PartyMembersLoader
 import nl.t64.cot.screens.world.map.GameMap
 import nl.t64.cot.screens.world.schedule.WorldSchedule
-import nl.t64.cot.screens.world.ui.ButtonBox
-import nl.t64.cot.screens.world.ui.ClockBox
-import nl.t64.cot.screens.world.ui.MovementBox
-import nl.t64.cot.screens.world.ui.PartyWindow
+import nl.t64.cot.screens.world.ui.*
 import nl.t64.cot.screens.world.wait.WaitDialog
 import nl.t64.cot.sfx.TimeWarpEffect
 import nl.t64.cot.sfx.Transition
@@ -461,9 +458,9 @@ class WorldScreen : Screen, ConversationObserver, BattleObserver {
         debugRenderer.possibleRenderObjects(doorList + lootList + npcEntities + visibleScheduledEntities + partyMembers + player)
         debugBox.possibleUpdate(dt)
         buttonsBox.update(camera.isZoomPossible(), isWaitPossible(), dt)
-        movementBox.update(player.moveSpeed, dt)
+        movementBox.update(player.moveSpeed, buttonsBox.top + STATUS_BOX_GAP, dt)
         partyWindow.update(dt)
-        clockBox.render(dt)
+        clockBox.render(movementBox.top + STATUS_BOX_GAP, dt)
         conversationDialog.update(dt)
         messageDialog.update(dt)
         waitDialog.update(dt)

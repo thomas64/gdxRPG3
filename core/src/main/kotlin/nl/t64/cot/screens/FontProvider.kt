@@ -20,6 +20,10 @@ object FontProvider {
         }
     }
 
+    val inconsolataOutlined60: BitmapFont by lazy {
+        Utils.resourceManager.getTrueTypeAsset("fonts/inconsolata_regular_60.ttf", 60, OUTLINE_WIDTH)
+    }
+
     // for a TypingLabel, which supports text effects like {GRADIENT}.
     val typingInconsolata24: Font by lazy { Font(inconsolata24) }
 

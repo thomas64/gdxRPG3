@@ -3,7 +3,7 @@ package nl.t64.cot.components.time
 import java.time.LocalTime
 
 
-private val END_OF_DAY: LocalTime = LocalTime.of(19, 30)
+internal val END_OF_DAY: LocalTime = LocalTime.of(19, 30)
 
 class WaitTime(
     private val currentTime: LocalTime

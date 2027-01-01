@@ -14,12 +14,9 @@ import nl.t64.cot.constants.Constant
 import nl.t64.cot.screens.FontProvider
 
 
-private const val TABLE_POSITION_X = 30f
-private const val TABLE_POSITION_Y = 224f
-private const val TABLE_WIDTH = 165f
-private const val PAD = 15f
-
 internal class MovementBox {
+
+    val top: Float get() = table.y + table.height
 
     private val style: LabelStyle = LabelStyle(FontProvider.default, Color.WHITE)
     private val table: Table = createTable()
@@ -31,13 +28,13 @@ internal class MovementBox {
         shapeRenderer.dispose()
     }
 
-    fun update(moveSpeed: Float, dt: Float) {
+    fun update(moveSpeed: Float, bottom: Float, dt: Float) {
         table.clear()
 
         table.add(Container(Label(moveSpeed.toName(), style))).center()
 
         table.pack()
-        table.setPosition(Gdx.graphics.width - table.width - TABLE_POSITION_X, TABLE_POSITION_Y)
+        table.setPosition(Gdx.graphics.width - table.width - STATUS_BOX_PAD_RIGHT, bottom)
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Line)
         shapeRenderer.color = Color.WHITE
@@ -63,8 +60,7 @@ internal class MovementBox {
         tableSkin.add("default", style)
 
         return Table(tableSkin).apply {
-            defaults().width(TABLE_WIDTH)
-            padTop(PAD).padBottom(PAD)
+            defaults().width(STATUS_BOX_WIDTH).height(STATUS_BOX_HEIGHT)
             background = Utils.createTransparency()
         }
     }
