@@ -83,6 +83,10 @@ class Stagger(
         }
     }
 
+    override fun calculateExpectedHpChange(): Int {
+        return -calculateDamageForVisual().minusProtection()
+    }
+
     override fun handleSuccess(attackData: AttackData) {
         val isCriticalHit: Boolean = calculateCriticalHitPercentage() > Random.nextInt(0, 100)
         val damageDone: Int = if (isCriticalHit) calculateCriticalDamageMinusProtection() else calculateDamageMinusProtection()

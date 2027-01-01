@@ -20,6 +20,8 @@ import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
 import nl.t64.cot.components.party.skills.SkillItemId
 import nl.t64.cot.screens.battle.DelaySelection
+import nl.t64.cot.screens.battle.ExpectedRecovery
+import nl.t64.cot.screens.battle.HighlightedCost
 import nl.t64.cot.screens.battle.TargetSelection
 import nl.t64.cot.screens.battle.menu.listeners.*
 import com.badlogic.gdx.scenes.scene2d.ui.List as GdxList
@@ -32,10 +34,14 @@ private const val CONFIRM_DELAY: Float = 0.5f
 
 private const val ATTACK: String = "Attack"
 private const val MOVE: String = "Move"
+private const val PUSH_ON: String = "Push on"
+private const val FLEE: String = "Flee"
+private const val REST: String = "Rest"
 private const val END_TURN: String = "End turn"
 private const val BACK: String = "Back"
 
 class BattleMenuManager(
+    private val battleId: String,
     private val stage: Stage,
     private val menuBuilder: BattleMenuBuilder,
     private val turnManager: TurnManager,
@@ -45,6 +51,8 @@ class BattleMenuManager(
     private val visionSlots: () -> Int,
     private val targetSelection: TargetSelection,
     private val delaySelection: DelaySelection,
+    private val highlightedCost: HighlightedCost,
+    private val expectedRecovery: ExpectedRecovery,
     private val menuHandlers: BattleMenuHandlers
 ) {
 
@@ -79,7 +87,7 @@ class BattleMenuManager(
     private val previewTargetListener = SelectTargetListener(targetSelection, { _, _ -> handleEscape(::goBack) }, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen, ::showAbilityPreview)
     private val actionAttackTargetListener = SelectTargetListener(targetSelection, ::aTargetIsSelectedForAttack, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen, ::showAbilityPreview)
     private val actionSpecialTargetListener = SelectTargetListener(targetSelection, ::aTargetIsSelectedForSpecial, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen, ::showAbilityPreview)
-    private val actionMoveListener = SelectMoveListener(battleField::moveHeroLeft, battleField::moveHeroRight, menuHandlers.confirmMovement, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
+    private val actionMoveListener = SelectMoveListener(::moveHeroLeft, ::moveHeroRight, menuHandlers.confirmMovement, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val stealthMovementListener = SelectMoveListener(battleField::moveHeroLeftWithStealth, battleField::moveHeroRightWithStealth, menuHandlers.confirmStealthMovement, battleField::cancelMovement, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
     private val actionDelayListener = SelectMoveListener(delaySelection::waitOneTurnLess, delaySelection::waitOneTurnMore, ::confirmDelay, ::goBack, menuHandlers.showInventoryScreen, menuHandlers.showHelpScreen)
     private val preBattlePotionListener = SelectPotionListener(::aPotionIsSelectedInPreBattle, ::goBack, ::refuseInventoryScreen, menuHandlers.showHelpScreen)
@@ -113,6 +121,12 @@ class BattleMenuManager(
 
     fun reopenCurrentMenu() {
         openMenu(currentMenu)
+    }
+
+    fun clearExpectedChanges() {
+        highlightedCost.clear()
+        targetSelection.clearExpectedHpChange()
+        expectedRecovery.clear()
     }
 
     fun closeMenu() {
@@ -187,6 +201,21 @@ class BattleMenuManager(
         menuHandlers.useSpecial.invoke(special, target)
     }
 
+    private fun moveHeroLeft() {
+        battleField.moveHeroLeft()
+        showMoveCost()
+    }
+
+    private fun moveHeroRight() {
+        battleField.moveHeroRight()
+        showMoveCost()
+    }
+
+    private fun showMoveCost() {
+        val moveAction = MoveAction(battleField, currentParticipant.invoke())
+        highlightedCost.changeTo(moveAction.apCost, swappedAllies = moveAction.shiftedAllies.map { it.character })
+    }
+
     private fun confirmDelay() {
         if (delaySelection.turnsToWait == 0) {
             handleEscape(::goBack)
@@ -213,6 +242,29 @@ class BattleMenuManager(
     private fun showHeroTable() {
         val heroTable: Table = menuBuilder.createButtonTableHero(turnManager.getOnlyHeroes(), heroMenuIndex)
         showTable(heroTable, preBattleHeroForPotionListener)
+        showPotionEffectOnHighlightedHero()
+        onHighlightChange(::showPotionEffectOnHighlightedHero)
+    }
+
+    private fun showPotionEffectOnHighlightedHero() {
+        val highlightedHero: String = currentList.selected as String
+        expectedRecovery.clear()
+        if (highlightedHero != BACK) {
+            showPotionEffect(selectedPotion, turnManager.getParticipant(highlightedHero), potionAp = 0)
+        }
+    }
+
+    private fun showPotionEffect(potion: BattlePotionItem, drinker: Participant, potionAp: Int) {
+        val potionAction = PotionAction(drinker, potion, potionAp)
+        val (canDrink, _) = potionAction.isAble()
+        if (!canDrink) return
+
+        if (potionAction.isAdrenaline) {
+            expectedRecovery.changeTo(drinker.character, ap = potionAction.gainedApAfterCost)
+        } else {
+            highlightedCost.changeTo(potionAp)
+            expectedRecovery.changeTo(drinker.character, hp = potion.inventoryItem.hp, sp = potion.inventoryItem.sp)
+        }
     }
 
     private fun showDelayTable() {
@@ -227,6 +279,44 @@ class BattleMenuManager(
         val options: List<BattleMenuOption> = createActionOptions(areEnemiesInRange)
         moveCursorToUsableOption(options, areEnemiesInRange)
         showTable(menuBuilder.createButtonTableAction(options, mainMenuIndex), actionMainMenuListener)
+        showEffectOfHighlightedOption()
+        onHighlightChange(::showEffectOfHighlightedOption)
+    }
+
+    private fun showEffectOfHighlightedOption() {
+        val highlightedOption: BattleMenuOption = currentList.selected as BattleMenuOption
+        highlightedCost.clear()
+        expectedRecovery.clear()
+        when (highlightedOption.name) {
+            PUSH_ON -> showPushOnEffect(currentParticipant.invoke())
+            FLEE -> showFleeEffect(currentParticipant.invoke())
+            REST -> showRestEffect(currentParticipant.invoke())
+        }
+    }
+
+    private fun showPushOnEffect(participant: Participant) {
+        val canPushOn: Boolean = PushOnAction(participant).isUnable() == null
+        if (canPushOn) {
+            highlightedCost.changeTo(apCost = 0, spCost = participant.pushOnSp)
+            expectedRecovery.changeTo(participant.character, ap = PUSH_ON_AP)
+        }
+    }
+
+    private fun showFleeEffect(participant: Participant) {
+        val fleeAction = FleeAction(participant, battleId)
+        val (canFlee, _) = fleeAction.isAble()
+        if (canFlee) {
+            highlightedCost.changeTo(fleeAction.apCost)
+        }
+    }
+
+    private fun showRestEffect(participant: Participant) {
+        val restAction = RestAction(participant)
+        val (canRest, _) = restAction.isAble()
+        if (canRest) {
+            highlightedCost.changeTo(restAction.apCost)
+            expectedRecovery.changeTo(participant.character, hp = restAction.recoveredHp)
+        }
     }
 
     private fun showMoveTable() {
@@ -262,8 +352,8 @@ class BattleMenuManager(
 
     private fun showAbilityTable(table: Table, listener: SelectAttackListener) {
         showTable(table, listener)
-        showRangeOfHighlightedAbility()
-        onHighlightChange(::showRangeOfHighlightedAbility)
+        showHighlightedAbility()
+        onHighlightChange(::showHighlightedAbility)
     }
 
     private fun onHighlightChange(action: () -> Unit) {
@@ -274,11 +364,12 @@ class BattleMenuManager(
         })
     }
 
-    private fun showRangeOfHighlightedAbility() {
+    private fun showHighlightedAbility() {
         val highlightedAbility: BattleAbilityItem = currentList.selected as BattleAbilityItem
         targetSelection.clear()
+        highlightedCost.clear()
         if (highlightedAbility.name != BACK) {
-            showRangeOf(highlightedAbility)
+            highlight(highlightedAbility)
         }
     }
 
@@ -291,6 +382,7 @@ class BattleMenuManager(
 
     private fun showAbilityPreview(ability: BattleAbilityItem, selectedTarget: Participant) {
         ability.target = selectedTarget
+        targetSelection.showExpectedHpChange(ability.calculateExpectedHpChange())
         abilityPreviewPanel.remove()
         abilityPreviewPanel = menuBuilder.createAbilityPreviewPanel(ability.createPreviewMessage(), currentTable)
         stage.addActor(abilityPreviewPanel)
@@ -306,7 +398,7 @@ class BattleMenuManager(
 
     private fun choosePreviewTargetOf(attack: BattleAbilityItem) {
         targetSelection.chooseOneOf(getEnemiesFromLeftToRight(), previousTarget = null)
-        showRangeOf(attack)
+        highlight(attack)
     }
 
     private fun chooseTargetOf(ability: BattleAbilityItem) {
@@ -316,7 +408,7 @@ class BattleMenuManager(
         } else {
             targetSelection.chooseOneOf(availableTargets, lastTargetPerHero[currentHero.name])
         }
-        showRangeOf(ability)
+        highlight(ability)
     }
 
     private fun BattleAbilityItem.isTargetingAll(): Boolean {
@@ -335,8 +427,12 @@ class BattleMenuManager(
         }
     }
 
-    private fun showRangeOf(ability: BattleAbilityItem) {
+    private fun highlight(ability: BattleAbilityItem) {
         targetSelection.showRange(getEnemySpacesInRangeOf(ability), getHeroSpacesInRangeOf(ability))
+        val isOnlyShortOnResources: Boolean = ability.hasEnoughApSp() && !ability.hasEnoughResources()
+        if (ability.isWeaponAllowed() && !isOnlyShortOnResources) {
+            highlightedCost.changeTo(ability.ap, ability.sp)
+        }
     }
 
     private fun getEnemySpacesInRangeOf(ability: BattleAbilityItem): List<Int> {
@@ -361,6 +457,25 @@ class BattleMenuManager(
 
     private fun getEnemiesFromLeftToRight(): List<Participant> {
         return battleField.enemySpaces.filterNotNull()
+    }
+
+    private fun showPreBattlePotionTable() {
+        showPotionTable(preBattlePotionListener)
+    }
+
+    private fun showActionPotionTable() {
+        showPotionTable(actionPotionListener)
+        showEffectOfHighlightedPotion()
+        onHighlightChange(::showEffectOfHighlightedPotion)
+    }
+
+    private fun showEffectOfHighlightedPotion() {
+        val highlightedPotion: BattlePotionItem = currentList.selected as BattlePotionItem
+        highlightedCost.clear()
+        expectedRecovery.clear()
+        if (highlightedPotion.name != BACK) {
+            showPotionEffect(highlightedPotion, currentParticipant.invoke(), POTION_AP)
+        }
     }
 
     private fun showPotionTable(potionListener: SelectPotionListener) {
@@ -406,6 +521,7 @@ class BattleMenuManager(
         comparisonTable.remove()
         comparisonTable = menuBuilder.createComparisonTable(comparison, currentTable)
         stage.addActor(comparisonTable)
+        highlightedCost.changeTo(comparison.apCost)
         showRangeOf(comparison.weaponAfterSwitch)
     }
 
@@ -447,7 +563,7 @@ class BattleMenuManager(
             // @formatter:off
             BattleMenuOption("Party preparation", "", true, menuHandlers.showInventoryScreenPreBattle),
             BattleMenuOption("Select equipment",  "", true, { openSubMenuFromMainMenu(::showPreBattleWeaponTable) }),
-            BattleMenuOption("Drink potion",      "", true, { openSubMenuFromMainMenu { showPotionTable(preBattlePotionListener) } }),
+            BattleMenuOption("Drink potion",      "", true, { openSubMenuFromMainMenu(::showPreBattlePotionTable) }),
             BattleMenuOption("Preview attacks",   "", true, { openSubMenuFromMainMenu(::showPreBattlePreviewTable) }),
             BattleMenuOption("Start battle",      "", true, menuHandlers.startBattle)
             // @formatter:on
@@ -482,13 +598,13 @@ class BattleMenuManager(
             BattleMenuOption("Special",    specialApLabel,         canUseSpecial,      { openSubMenuFromMainMenu(::showSpecialTable) }),
             BattleMenuOption(MOVE,         "1+ AP",                canMove,            { openSubMenuFromMainMenu(::showMoveTable) }),
             BattleMenuOption("Equipment",  "$SWITCH_WEAPON_AP AP", canSwitchEquipment, { openSubMenuFromMainMenu(::showActionWeaponTable) }),
-            BattleMenuOption("Potion",     "$POTION_AP AP",        canDrinkPotion,     { openSubMenuFromMainMenu { showPotionTable(actionPotionListener) } }),
+            BattleMenuOption("Potion",     "$POTION_AP AP",        canDrinkPotion,     { openSubMenuFromMainMenu(::showActionPotionTable) }),
             BattleMenuOption("Delay turn", "",                     canDelayTurn,       { openSubMenuFromMainMenu(::showDelayTable) }),
-            BattleMenuOption("Push on",    "$pushOnSp SP",         canPushOn,          menuHandlers.tryPushOn),
-            BattleMenuOption("Flee",       "$fleeAp AP",           canFlee,            menuHandlers.showFleeDialog),
+            BattleMenuOption(PUSH_ON,      "$pushOnSp SP",         canPushOn,          menuHandlers.tryPushOn),
+            BattleMenuOption(FLEE,         "$fleeAp AP",           canFlee,            menuHandlers.showFleeDialog),
             BattleMenuOption("Preview",    "",                     true,               { openSubMenuFromMainMenu(::showPreviewAttackTable) }),
             BattleMenuOption("Party",      "",                     true,               menuHandlers.showInventoryScreen),
-            BattleMenuOption("Rest",       "$shownAp AP",          canRest,            menuHandlers.showConfirmRestDialog),
+            BattleMenuOption(REST,         "$shownAp AP",          canRest,            menuHandlers.showConfirmRestDialog),
             BattleMenuOption(END_TURN,     "",                     true,               menuHandlers.endTurn)
             // @formatter:on
         )
@@ -623,6 +739,8 @@ class BattleMenuManager(
         removeTables()
         targetSelection.clear()
         delaySelection.clear()
+        highlightedCost.clear()
+        expectedRecovery.clear()
     }
 
     private fun removeTables() {

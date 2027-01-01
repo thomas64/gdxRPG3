@@ -39,6 +39,10 @@ class ShieldBash(
         } ?: createNoShieldMessage()
     }
 
+    override fun calculateExpectedHpChange(): Int {
+        return -currentShield!!.getAttributeOfCalcAttributeId(CalcAttributeId.DEFENSE)
+    }
+
     override fun isWeaponAllowed(): Boolean {
         return abilityItem.isWeaponAllowed(currentShield)
     }

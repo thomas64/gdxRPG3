@@ -1,9 +1,9 @@
 package nl.t64.cot.components.battle
 
-import com.badlogic.gdx.graphics.Color
+import nl.t64.cot.constants.Constant
 
 
-private const val PUSH_ON_AP: Int = 1
+const val PUSH_ON_AP: Int = 1
 
 class PushOnAction(
     private val currentParticipant: Participant
@@ -23,7 +23,7 @@ class PushOnAction(
         character.currentSp -= pushOnSp
         currentParticipant.currentAP += PUSH_ON_AP
         currentParticipant.registerPushOn()
-        return StatChange("+$PUSH_ON_AP", "Action Point", Color.YELLOW)
+        return StatChange("+$PUSH_ON_AP", "Action Point", Constant.AP_GAIN_GREEN)
     }
 
 }

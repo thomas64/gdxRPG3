@@ -40,6 +40,7 @@ object Constant {
     val TARGET_GREEN = Color(0.45f, 0.65f, 0.45f, 1f)
     val GRAY = Color(0.63f, 0.63f, 0.63f, 1f) // -0x5f5f5f01, 0xa0a0a0ff
     val SP_BLUE = Color(0.33f, 0.47f, 0.78f, 1f)
+    val AP_GAIN_GREEN = Color(0.75f, 1f, 0f, 1f)
 
     const val BASIC = "basic"
     const val FINE = "fine"

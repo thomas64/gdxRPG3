@@ -27,6 +27,10 @@ abstract class HealingAbilityItem(
         """.trimIndent()
     }
 
+    override fun calculateExpectedHpChange(): Int {
+        return calculateHealPoints()
+    }
+
     override fun handleSuccess(attackData: AttackData) {
         throw IllegalStateException("HealingAbilityItem does not support handleSuccess.")
     }

@@ -6,6 +6,7 @@ import nl.t64.cot.components.party.CalcAttributeId
 import nl.t64.cot.components.party.inventory.BattlePotionItem
 import nl.t64.cot.components.party.skills.SkillItemId
 import nl.t64.cot.components.party.stats.StatItemId
+import nl.t64.cot.constants.Constant
 
 
 const val POTION_AP: Int = 3
@@ -17,7 +18,8 @@ class PotionAction(
 ) {
     private val character: Character = currentParticipant.character
     private val isPreBattle: Boolean = potionAp == 0
-    private val isAdrenaline: Boolean = selectedPotion.inventoryItem.actionPoints > 0
+    val isAdrenaline: Boolean = selectedPotion.inventoryItem.actionPoints > 0
+    val gainedApAfterCost: Int = calculateGainedApAfterCost()
 
     fun isAble(): Pair<Boolean, String> {
         val reasonWhyUnable: String? = getReasonWhyUnable()
@@ -66,11 +68,14 @@ class PotionAction(
     }
 
     private fun drinkAdrenaline(): StatChange {
-        val oldAp: Int = currentParticipant.currentAP
         currentParticipant.currentAP += selectedPotion.inventoryItem.actionPoints
         currentParticipant.payApLater(selectedPotion.inventoryItem.apDebt)
-        val gainedApAfterCost: Int = currentParticipant.currentAP - oldAp - potionAp
-        return StatChange("+$gainedApAfterCost", CalcAttributeId.ACTION_POINTS.title, Color.YELLOW)
+        return StatChange("+$gainedApAfterCost", CalcAttributeId.ACTION_POINTS.title, Constant.AP_GAIN_GREEN)
+    }
+
+    private fun calculateGainedApAfterCost(): Int {
+        val apAfterDrinking: Int = currentParticipant.currentAP - potionAp + selectedPotion.inventoryItem.actionPoints
+        return apAfterDrinking.coerceAtMost(AP_CAP) - currentParticipant.currentAP
     }
 
     private fun Character.drink(potion: BattlePotionItem): List<StatChange> {

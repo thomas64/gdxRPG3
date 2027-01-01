@@ -135,8 +135,10 @@ class BattleScreen : Screen {
         battleField = BattleField(turnManager.participants, ::currentParticipant)
         val targetSelection = TargetSelection()
         val delaySelection = DelaySelection()
-        battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState, targetSelection, delaySelection)
-        menuManager = BattleMenuManager(stage, menuBuilder, turnManager, battleField, ::getLivingEnemies, ::currentParticipant, ::getVisionSlots, targetSelection, delaySelection, createMenuHandlers())
+        val highlightedCost = HighlightedCost()
+        val expectedRecovery = ExpectedRecovery()
+        battleHud = BattleHud(stage, hudBuilder, ::currentParticipant, battleState, targetSelection, delaySelection, highlightedCost, expectedRecovery)
+        menuManager = BattleMenuManager(battleId, stage, menuBuilder, turnManager, battleField, ::getLivingEnemies, ::currentParticipant, ::getVisionSlots, targetSelection, delaySelection, highlightedCost, expectedRecovery, createMenuHandlers())
         dialogManager = BattleDialogManager(stage, turnManager, ::currentParticipant, battleState)
         confirmManager = BattleConfirmManager(stage, turnManager, battleHud::heroTable, ::currentParticipant, battleState)
         attackOutcomeManager = AttackOutcomeManager(stage, turnManager, battleState)
@@ -388,12 +390,12 @@ class BattleScreen : Screen {
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     private fun attackConfirmed(attackAction: AttackAction) {
-        menuManager.closeMenu()
+        closeMenuWithoutExpectedChanges()
         attackOutcomeManager.attackConfirmed(attackAction)
     }
 
     private fun specialConfirmed(specialAction: SpecialAction) {
-        menuManager.closeMenu()
+        closeMenuWithoutExpectedChanges()
         specialOutcomeManager.specialConfirmed(specialAction)
     }
 
@@ -406,12 +408,12 @@ class BattleScreen : Screen {
     }
 
     private fun potionPreBattleConfirmed(potionAction: PotionAction) {
-        menuManager.closeMenu()
+        closeMenuWithoutExpectedChanges()
         confirmManager.potionConfirmed(potionAction) { menuManager.goBack() }
     }
 
     private fun potionConfirmed(potionAction: PotionAction) {
-        menuManager.closeMenu()
+        closeMenuWithoutExpectedChanges()
         confirmManager.potionConfirmed(potionAction)
     }
 
@@ -426,7 +428,7 @@ class BattleScreen : Screen {
     }
 
     private fun fleeConfirmed(fleeAction: FleeAction) {
-        menuManager.closeMenu()
+        closeMenuWithoutExpectedChanges()
         confirmManager.fleeConfirmed(fleeAction, ::heroFled)
     }
 
@@ -441,13 +443,19 @@ class BattleScreen : Screen {
     }
 
     private fun pushOnConfirmed(pushOnAction: PushOnAction) {
-        menuManager.closeMenu()
+        closeMenuWithoutExpectedChanges()
         confirmManager.pushOnConfirmed(pushOnAction)
     }
 
     private fun restConfirmed(restAction: RestAction) {
-        menuManager.closeMenu()
+        closeMenuWithoutExpectedChanges()
         confirmManager.restConfirmed(restAction)
+    }
+
+    private fun closeMenuWithoutExpectedChanges() {
+        menuManager.clearExpectedChanges()
+        updateAllTables()
+        menuManager.closeMenu()
     }
 
     private fun endTurn() {

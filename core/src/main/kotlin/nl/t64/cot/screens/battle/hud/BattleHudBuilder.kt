@@ -37,6 +37,12 @@ private const val OUT_OF_SIGHT_MAXIMUM_ALPHA: Float = 0.5f
 private const val OUT_OF_SIGHT_MINIMUM_ALPHA: Float = 0.15f
 private const val OUT_OF_SIGHT_ALPHA_FACTOR_PER_STEP: Float = 0.65f
 
+private val COST_COLOR: Color = Color.ORANGE
+private val UNAFFORDABLE_COST_COLOR: Color = Color.RED
+private val HP_LOSS_COLOR: Color = Color.PURPLE
+private val HP_GAIN_COLOR: Color = Color.LIME
+private val SP_GAIN_COLOR: Color = Color.CYAN
+
 class BattleHudBuilder {
 
     private val colorTextureCache: MutableMap<Color, Texture> = mutableMapOf()
@@ -62,6 +68,7 @@ class BattleHudBuilder {
 
     fun createHeroTable(heroes: List<HeroItem>,
                         getDisplayedAp: (Character) -> Int,
+                        getExpectedChanges: (Character) -> ExpectedChanges,
                         hasFled: (Character) -> Boolean,
                         isTarget: (Character) -> Boolean,
                         isInTargetRange: (Character) -> Boolean,
@@ -72,19 +79,20 @@ class BattleHudBuilder {
             columnDefaults(0).width(Constant.FACE_SIZE)
             top().left()
             setPosition(20f, Gdx.graphics.height - 20f)
-            heroes.forEach { addHero(it, getDisplayedAp, hasFled, isTarget, isInTargetRange, currentParticipantName) }
+            heroes.forEach { addHero(it, getDisplayedAp, getExpectedChanges, hasFled, isTarget, isInTargetRange, currentParticipantName) }
         }
     }
 
     private fun Table.addHero(hero: HeroItem,
                               getDisplayedAp: (Character) -> Int,
+                              getExpectedChanges: (Character) -> ExpectedChanges,
                               hasFled: (Character) -> Boolean,
                               isTarget: (Character) -> Boolean,
                               isInTargetRange: (Character) -> Boolean,
                               currentParticipantName: String
     ) {
         val statsStack = Stack()
-        statsStack.add(createStatsTableFor(hero, getDisplayedAp))
+        statsStack.add(createStatsTableFor(hero, getDisplayedAp.invoke(hero), getExpectedChanges.invoke(hero)))
         statsStack.add(createWeaponSlotFor(hero))
         statsStack.add(createShieldSlotFor(hero))
         statsStack.add(Image(Utils.createFullBorderWhite()))
@@ -97,19 +105,18 @@ class BattleHudBuilder {
         add(statsStack).row()
     }
 
-    private fun createStatsTableFor(hero: HeroItem, getDisplayedAp: (Character) -> Int): Table {
-        val displayedAp: Int = getDisplayedAp.invoke(hero)
+    private fun createStatsTableFor(hero: HeroItem, displayedAp: Int, expectedChanges: ExpectedChanges): Table {
         val maximumAP: Int = hero.getCalculatedActionPoints()
 
         return Table(tableSkin).apply {
             defaults().left().height(30f)
             add(hero.name).width(185f).colspan(2).padLeft(10f).padRight(10f).row()
             add("HP:").width(40f).padLeft(10f)
-            add(createHpBar(hero, true)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
+            add(createHpBar(hero, expectedChanges.hpChange, showLabel = true)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
             add("SP:").width(40f).padLeft(10f)
-            add(createSpBar(hero)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
+            add(createSpBar(hero, expectedChanges.spCost, expectedChanges.spGain)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
             add("AP:").width(40f).padLeft(10f)
-            add(createApDots(displayedAp, maximumAP)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
+            add(createApDots(displayedAp, maximumAP, expectedChanges.apCost, expectedChanges.apGain)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
             background = transparent
         }
     }
@@ -154,6 +161,7 @@ class BattleHudBuilder {
 
     fun createEnemyTable(enemies: List<EnemyItem>,
                          getDisplayedAp: (Character) -> Int,
+                         getExpectedHpChange: (Character) -> Int,
                          isTarget: (Character) -> Boolean,
                          isInTargetRange: (Character) -> Boolean,
                          currentParticipantName: String
@@ -161,32 +169,39 @@ class BattleHudBuilder {
         return Table(tableSkin).apply {
             defaults().height(Constant.FACE_SIZE).spaceBottom(4f)
             columnDefaults(1).width(Constant.FACE_SIZE)
-            top().left()
-            setPosition(Gdx.graphics.width - Constant.FACE_SIZE - 185f - 40f, Gdx.graphics.height - 20f)
-            enemies.forEach { addEnemy(it, getDisplayedAp, isTarget, isInTargetRange, currentParticipantName) }
+            top().right()
+            setPosition(Gdx.graphics.width - 20f, Gdx.graphics.height - 20f)
+            enemies.forEach { addEnemy(it, getDisplayedAp, getExpectedHpChange, isTarget, isInTargetRange, currentParticipantName) }
         }
     }
 
     private fun Table.addEnemy(enemy: EnemyItem,
                                getDisplayedAp: (Character) -> Int,
+                               getExpectedHpChange: (Character) -> Int,
                                isTarget: (Character) -> Boolean,
                                isInTargetRange: (Character) -> Boolean,
                                currentParticipantName: String
     ) {
         val isEnemyKnown: Boolean = gameData.inventory.containsBook(enemy.id)
         val statsStack = Stack()
-        statsStack.add(createStatsTableFor(enemy, getDisplayedAp, isEnemyKnown))
+        statsStack.add(createStatsTableFor(enemy, getDisplayedAp, getExpectedHpChange, isEnemyKnown))
         statsStack.add(createWeaponSlotFor(enemy))
         statsStack.add(createShieldSlotFor(enemy))
         statsStack.add(createWeaponStatLabelFor(enemy, isEnemyKnown))
         statsStack.add(Image(Utils.createFullBorderWhite()))
 
+        val enemyFace: Actor = createEnemyFace(enemy,
+                                               isTarget.invoke(enemy),
+                                               isInTargetRange.invoke(enemy),
+                                               isActing = enemy.name == currentParticipantName)
+
         add(statsStack)
-        add(createEnemyFace(enemy, isTarget.invoke(enemy), isInTargetRange.invoke(enemy), isActing = enemy.name == currentParticipantName)).row()
+        add(enemyFace).row()
     }
 
     private fun createStatsTableFor(enemy: EnemyItem,
                                     getDisplayedAp: (Character) -> Int,
+                                    getExpectedHpChange: (Character) -> Int,
                                     isEnemyKnown: Boolean
     ): Table {
         val displayedAp: Int = getDisplayedAp.invoke(enemy)
@@ -197,10 +212,10 @@ class BattleHudBuilder {
             top().padTop(42f)
             add(enemy.name).width(185f).colspan(2).padLeft(10f).padRight(10f).row()
             add("HP:").width(40f).padLeft(10f)
-            add(createHpBar(enemy, isEnemyKnown)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
+            add(createHpBar(enemy, getExpectedHpChange.invoke(enemy), isEnemyKnown)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
             if (isEnemyKnown) {
                 add("AP:").width(40f).padLeft(10f)
-                add(createApDots(displayedAp, maximumAP)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
+                add(createApDots(displayedAp, maximumAP, apCost = 0, expectedApGain = 0)).width(BAR_WIDTH).height(BAR_HEIGHT).padRight(10f).row()
             }
             background = transparent
         }
@@ -374,22 +389,18 @@ class BattleHudBuilder {
         }
     }
 
-    private fun createHpBar(character: Character, showLabel: Boolean): Stack {
+    private fun createHpBar(character: Character, expectedHpChange: Int, showLabel: Boolean): Stack {
+        val hpColor: Color = Utils.getHpColor(character.currentHp, character.maximumHp)
+        val changeColor: Color = if (expectedHpChange < 0) HP_LOSS_COLOR else HP_GAIN_COLOR
+        val expectedHp: Int = (character.currentHp + expectedHpChange).coerceIn(0, character.maximumHp)
         return Stack().apply {
-            add(createHpFill(character))
+            add(createBarFill(changeColor, maxOf(character.currentHp, expectedHp), character.maximumHp))
+            add(createBarFill(hpColor, minOf(character.currentHp, expectedHp), character.maximumHp))
             if (showLabel) {
                 add(createStoneskinLabel(character))
                 add(createHpLabel(character))
             }
             add(Image(Utils.createFullBorderWhite()))
-        }
-    }
-
-    private fun createHpFill(character: Character): Image {
-        return Utils.getHpColor(character.currentHp, character.maximumHp).toImage().apply {
-            setScaling(Scaling.stretchY)
-            align = Align.left
-            drawable.minWidth = (BAR_WIDTH / character.maximumHp) * character.currentHp
         }
     }
 
@@ -405,19 +416,26 @@ class BattleHudBuilder {
         return Label("${character.currentHp} $shieldText", smallFontStyle).apply { setAlignment(Align.right) }
     }
 
-    private fun createSpBar(hero: HeroItem): Stack {
+    private fun createSpBar(hero: HeroItem, spCost: Int, expectedSpGain: Int): Stack {
+        val expectedSp: Int = (hero.currentSp + expectedSpGain).coerceAtMost(hero.maximumSp)
         return Stack().apply {
-            add(createSpFill(hero))
+            add(createBarFill(SP_GAIN_COLOR, expectedSp, hero.maximumSp))
+            if (spCost > hero.currentSp) {
+                add(createBarFill(UNAFFORDABLE_COST_COLOR, spCost.coerceAtMost(hero.maximumSp), hero.maximumSp))
+            } else {
+                add(createBarFill(COST_COLOR, hero.currentSp, hero.maximumSp))
+                add(createBarFill(Constant.SP_BLUE, hero.currentSp - spCost, hero.maximumSp))
+            }
             add(createSpLabel(hero))
             add(Image(Utils.createFullBorderWhite()))
         }
     }
 
-    private fun createSpFill(hero: HeroItem): Image {
-        return Constant.SP_BLUE.toImage().apply {
+    private fun createBarFill(color: Color, value: Int, maximum: Int): Image {
+        return color.toImage().apply {
             setScaling(Scaling.stretchY)
             align = Align.left
-            drawable.minWidth = (BAR_WIDTH / hero.maximumSp) * hero.currentSp
+            drawable.minWidth = (BAR_WIDTH / maximum) * value
         }
     }
 
@@ -425,30 +443,30 @@ class BattleHudBuilder {
         return Label("${hero.currentSp} ", smallFontStyle).apply { setAlignment(Align.right) }
     }
 
-    private fun createApDots(displayedAp: Int, maximumAP: Int): Table {
-        val apTable = Table().apply { left() }
-
-        repeat(displayedAp.coerceAtMost(maximumAP)) {
-            val filledDot = Color.LIME.toImage()
-            apTable.add(filledDot).size(10f, 12f).padRight(5f)
-        }
-
-        when {
-            displayedAp < maximumAP -> {
-                repeat(maximumAP - displayedAp) {
-                    val emptyDot = Color.GRAY.toImage()
-                    apTable.add(emptyDot).size(10f, 12f).padRight(5f)
-                }
-            }
-            displayedAp > maximumAP -> {
-                repeat(displayedAp - maximumAP) {
-                    val bonusDot = Color.CYAN.toImage()
-                    apTable.add(bonusDot).size(10f, 12f).padRight(5f)
-                }
+    private fun createApDots(displayedAp: Int, maximumAP: Int, apCost: Int, expectedApGain: Int): Table {
+        return Table().apply {
+            left()
+            repeat(maxOf(displayedAp + expectedApGain, maximumAP, apCost)) { index ->
+                val dotColor: Color = getApDotColor(index, displayedAp, maximumAP, apCost, expectedApGain)
+                add(dotColor.toImage()).size(10f, 12f).padRight(5f)
             }
         }
+    }
 
-        return apTable
+    private fun getApDotColor(index: Int, displayedAp: Int, maximumAP: Int, apCost: Int, expectedApGain: Int): Color {
+        val isUnaffordable: Boolean = apCost > displayedAp && index < apCost
+        val isEmpty: Boolean = index >= displayedAp + expectedApGain
+        val isGain: Boolean = index >= displayedAp
+        val isCost: Boolean = index >= displayedAp - apCost
+        val isBonus: Boolean = index >= maximumAP
+        return when {
+            isUnaffordable -> UNAFFORDABLE_COST_COLOR
+            isEmpty -> Color.GRAY
+            isGain -> Constant.AP_GAIN_GREEN
+            isCost -> COST_COLOR
+            isBonus -> Color.CYAN
+            else -> Color.LIME
+        }
     }
 
     private fun Color.toImage(): Image {

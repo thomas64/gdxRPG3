@@ -197,6 +197,10 @@ abstract class BattleAbilityItem(
         return calculateDamageMinusProtection().possibleHalveByStoneskin() >= getTargetHpAlsoWithMagicShield()
     }
 
+    open fun calculateExpectedHpChange(): Int {
+        return 0
+    }
+
     protected fun calculateDamageMinusProtection(): Int {
         return calculateDamage().minusProtection()
     }

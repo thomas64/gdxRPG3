@@ -15,6 +15,7 @@ class FleeAction(
     private val battleId: String
 ) {
     private val character: Character = currentParticipant.character
+    val apCost: Int = currentParticipant.currentAP
     private val message = """
         When successful, ${character.name} will leave the battle
         and take no further part in it. A hero that fled gains no
@@ -35,7 +36,7 @@ class FleeAction(
         if (currentParticipant.currentAP < currentParticipant.maximumAP) {
             return Pair(false, (message + "Not enough AP!").trimIndent())
         }
-        return Pair(true, (message + "Do you want to flee? (${currentParticipant.currentAP} AP)").trimIndent())
+        return Pair(true, (message + "Do you want to flee? ($apCost AP)").trimIndent())
     }
 
     fun handle(): Pair<Boolean, String> {

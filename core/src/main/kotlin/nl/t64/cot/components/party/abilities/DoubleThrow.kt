@@ -76,6 +76,10 @@ class DoubleThrow(
         }
     }
 
+    override fun calculateExpectedHpChange(): Int {
+        return super.calculateExpectedHpChange() * 2
+    }
+
     override fun handle(): List<AttackData> {
         val attackDataList = mutableListOf<AttackData>()
 

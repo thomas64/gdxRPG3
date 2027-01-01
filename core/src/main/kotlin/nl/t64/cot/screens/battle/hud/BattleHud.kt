@@ -5,9 +5,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image
 import com.badlogic.gdx.scenes.scene2d.ui.Table
 import nl.t64.cot.components.battle.*
 import nl.t64.cot.components.party.HeroItem
-import nl.t64.cot.screens.battle.BattleState
-import nl.t64.cot.screens.battle.DelaySelection
-import nl.t64.cot.screens.battle.TargetSelection
+import nl.t64.cot.screens.battle.*
+
 
 class BattleHud(
     private val stage: Stage,
@@ -15,7 +14,9 @@ class BattleHud(
     private val currentParticipant: () -> Participant,
     private val battleState: BattleState,
     private val targetSelection: TargetSelection,
-    private val delaySelection: DelaySelection
+    private val delaySelection: DelaySelection,
+    private val highlightedCost: HighlightedCost,
+    private val expectedRecovery: ExpectedRecovery
 ) {
     private val battleFieldBuilder = BattleFieldTableBuilder(targetSelection)
 
@@ -35,6 +36,7 @@ class BattleHud(
         heroTable.remove()
         heroTable = hudBuilder.createHeroTable(heroes,
                                                getDisplayedAp,
+                                               ::getExpectedChangesOf,
                                                hasFled,
                                                targetSelection::isSelected,
                                                { battleField.isHeroInTargetRange(it) },
@@ -46,6 +48,7 @@ class BattleHud(
         enemyTable.remove()
         enemyTable = hudBuilder.createEnemyTable(enemies,
                                                  getDisplayedAp,
+                                                 targetSelection::getExpectedHpChangeOf,
                                                  targetSelection::isSelected,
                                                  { battleField.isEnemyInTargetRange(it) },
                                                  currentParticipant.invoke().character.name)
@@ -69,6 +72,20 @@ class BattleHud(
         battleField.removeDeadParticipants()
         battleFieldTable = battleFieldBuilder.createBattleFieldTable(battleField, currentParticipant.invoke(), battleState.phase)
         stage.addActor(battleFieldTable)
+    }
+
+    private fun getExpectedChangesOf(hero: Character): ExpectedChanges {
+        return ExpectedChanges(
+            hpChange = targetSelection.getExpectedHpChangeOf(hero) + expectedRecovery.getHpOf(hero),
+            spCost = if (hero.isActing()) highlightedCost.spCost else 0,
+            spGain = expectedRecovery.getSpOf(hero),
+            apCost = if (hero.isActing()) highlightedCost.apCost else highlightedCost.getSwapCostOf(hero),
+            apGain = expectedRecovery.getApOf(hero)
+        )
+    }
+
+    private fun Character.isActing(): Boolean {
+        return this == currentParticipant.invoke().character
     }
 
     private fun updateTurnOutOfSight(forecastWithoutDelay: List<Participant>, forecast: List<Participant>) {

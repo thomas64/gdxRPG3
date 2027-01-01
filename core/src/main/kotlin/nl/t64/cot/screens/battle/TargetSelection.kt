@@ -9,6 +9,7 @@ class TargetSelection {
     private var availableTargetsFromLeftToRight: List<Participant> = emptyList()
     private var selectedIndex: Int = 0
     private var areAllSelected: Boolean = false
+    private var expectedHpChange: Int = 0
     var enemySpacesInRange: List<Int>? = null; private set
     var heroSpacesInRange: List<Int> = emptyList(); private set
 
@@ -32,7 +33,20 @@ class TargetSelection {
         this.heroSpacesInRange = heroSpacesInRange
     }
 
+    fun showExpectedHpChange(expectedHpChange: Int) {
+        this.expectedHpChange = expectedHpChange
+    }
+
+    fun clearExpectedHpChange() {
+        expectedHpChange = 0
+    }
+
+    fun getExpectedHpChangeOf(character: Character): Int {
+        return if (isSelected(character)) expectedHpChange else 0
+    }
+
     fun clear() {
+        clearExpectedHpChange()
         availableTargetsFromLeftToRight = emptyList()
         selectedIndex = 0
         areAllSelected = false

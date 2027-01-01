@@ -13,12 +13,12 @@ class MoveAction(
 ) {
     private val currentSpace: Int = battleField.getSpaceIndexOfCurrentParticipant()
     private val startingSpace: Int = battleField.startingSpace
-    private val penaltyAP: Int = battleField.getPenaltyApForHero()
-    private val difference: Int = abs(currentSpace - startingSpace) + penaltyAP
-    private val shiftedAllies: List<Participant> = battleField.getShiftedAllies()
+    private val movedSpaces: Int = abs(currentSpace - startingSpace)
+    val apCost: Int = if (movedSpaces == 0) 0 else movedSpaces + battleField.getPenaltyApForHero()
+    val shiftedAllies: List<Participant> = battleField.getShiftedAllies()
 
     fun didCharacterRemainOnTheSameSpace(): Boolean {
-        if (difference - penaltyAP == 0) {
+        if (movedSpaces == 0) {
             playSe(AudioEvent.SE_MENU_BACK)
             return true
         } else {
@@ -28,7 +28,7 @@ class MoveAction(
 
     fun handle() {
         playSe(AudioEvent.SE_MENU_CONFIRM)
-        currentParticipant.currentAP -= difference
+        currentParticipant.currentAP -= apCost
         shiftedAllies.forEach { it.payApLater(SWAP_AP) }
         battleField.setStartingSpace()
     }
