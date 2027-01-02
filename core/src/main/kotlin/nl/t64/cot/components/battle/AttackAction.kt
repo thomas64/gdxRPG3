@@ -46,36 +46,6 @@ open class AttackAction(
         selectedAbility.target = currentTarget
     }
 
-    fun isCostingTooMuchApSp(): String? {
-        return when {
-            !selectedAbility.hasEnoughApSp() -> {
-                val previewMessage: String = createPreviewMessage()
-                val warningMessage = "[FIREBRICK]Not enough AP/SP!"
-                val underscores: String = createUnderscoresWithLengthOf(previewMessage, warningMessage)
-                """ |$previewMessage
-                    |$underscores
-                    |
-                    |$warningMessage""".trimIndent().trimMargin()
-            }
-            else -> null
-        }
-    }
-
-    fun isUnableWithCurrentWeapon(): String? {
-        return when {
-            !selectedAbility.isWeaponAllowed() -> {
-                val previewMessage: String = createPreviewMessage()
-                val warningMessage = "[FIREBRICK]Unable with current weapon!"
-                val underscores: String = createUnderscoresWithLengthOf(previewMessage, warningMessage)
-                """ |$previewMessage
-                    |$underscores
-                    |
-                    |$warningMessage""".trimIndent().trimMargin()
-            }
-            else -> null
-        }
-    }
-
     fun isCostingTooMuchResources(): String? {
         return when {
             !currentParticipant.isHero -> null

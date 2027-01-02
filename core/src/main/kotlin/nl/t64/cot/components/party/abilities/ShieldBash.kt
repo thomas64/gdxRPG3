@@ -24,10 +24,9 @@ class ShieldBash(
     }
 
     override fun createPreviewMessage(): String {
-        val shield: InventoryItem = currentShield ?: return createNoShieldMessage()
         return """
             $name
-            ${createEquipmentText(shield)}
+            ${createEquipmentText(currentShield!!)}
             ${createAdvantageText()}
 
             Hit:    100 %
@@ -71,13 +70,6 @@ class ShieldBash(
 
     private fun getShieldDefense(): Int {
         return currentShield!!.getAttributeOfCalcAttributeId(CalcAttributeId.DEFENSE)
-    }
-
-    private fun createNoShieldMessage(): String {
-        return """
-            $name
-            No shield equipped.
-        """.trimIndent()
     }
 
 }

@@ -285,14 +285,6 @@ abstract class BattleAbilityItem(
         return getAdvantageOver(target.character).toTextWithIcon()
     }
 
-    protected fun createNoWeaponMessage(): String {
-        return """
-            $name
-            No weapon equipped.
-            ${WeaponAdvantage.DISADVANTAGE.toTextWithIcon()}
-        """.trimIndent()
-    }
-
     protected fun String.withNextLine(): String {
         return this + System.lineSeparator() + TRIM_MARGIN_PREFIX
     }

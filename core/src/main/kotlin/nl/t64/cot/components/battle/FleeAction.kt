@@ -33,9 +33,6 @@ class FleeAction(
         if (!gameData.battles.isBattleEscapable(battleId)) {
             return Pair(false, "You can't flee from this battle.")
         }
-        if (currentParticipant.currentAP < currentParticipant.maximumAP) {
-            return Pair(false, (message + "Not enough AP!").trimIndent())
-        }
         return Pair(true, (message + "Do you want to flee? ($apCost AP)").trimIndent())
     }
 

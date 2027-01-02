@@ -27,9 +27,7 @@ class BattleDialogManager(
     ) {
         val attackAction = AttackAction(currentParticipant.invoke(), selectedTarget, selectedAttack)
 
-        if (shouldShowErrorMessage(attackAction.isCostingTooMuchApSp())) return
         if (shouldShowErrorMessage(attackAction.isCostingTooMuchResources())) return
-        if (shouldShowErrorMessage(attackAction.isUnableWithCurrentWeapon())) return
 
         playSe(AudioEvent.SE_MENU_CONFIRM)
         onAttack.invoke(attackAction)
@@ -42,11 +40,9 @@ class BattleDialogManager(
     ) {
         val specialAction = SpecialAction(currentParticipant.invoke(), selectedTarget, selectedSpecial)
 
-        if (shouldShowErrorMessage(specialAction.isCostingTooMuchApSp())) return
         if (shouldShowErrorMessage(specialAction.isCostingTooMuchResources())) return
         if (shouldShowErrorMessage(specialAction.isAlreadyCast())) return
         if (shouldShowErrorMessage(specialAction.isTargetAlreadyAtMaximumHp())) return
-        if (shouldShowErrorMessage(specialAction.isUnableWithCurrentWeapon())) return
 
         playSe(AudioEvent.SE_MENU_CONFIRM)
         onUse.invoke(specialAction)

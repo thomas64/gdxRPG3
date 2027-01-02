@@ -23,7 +23,6 @@ class WeaponAction(
     fun isUnableToEquip(): String? {
         return createMessageIfNotAbleToEquip()
             ?: createMessageIfNoRoomToUnequip()
-            ?: createMessageIfCostingTooMuchAp()
     }
 
     fun handle() {
@@ -77,13 +76,6 @@ class WeaponAction(
         val isReplacingTwoItems: Boolean = incompatibleItemToUnequip != null
             && hero.getInventoryItem(selectedEquipment.group) != null
         return selectedEquipment.isUnequipping || isReplacingTwoItems
-    }
-
-    private fun createMessageIfCostingTooMuchAp(): String? {
-        return when {
-            currentParticipant.currentAP < switchWeaponAp -> "Not enough AP!"
-            else -> null
-        }
     }
 
 }

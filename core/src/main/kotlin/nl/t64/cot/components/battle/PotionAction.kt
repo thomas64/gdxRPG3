@@ -47,20 +47,12 @@ class PotionAction(
             isPreBattle -> "It can only be used during the battle!"
             currentParticipant.hasApDebt -> "${character.name} already used one this turn!"
             currentParticipant.currentAP >= AP_CAP -> "${character.name} is already at maximum AP!"
-            else -> getReasonWhyUnableToPay()
+            else -> null
         }
     }
 
     private fun getReasonWhyUnableToDrinkRegularPotion(): String? {
-        return if (character.canUsePotion(selectedPotion.inventoryItem)) {
-            getReasonWhyUnableToPay()
-        } else {
-            "It would have no effect!"
-        }
-    }
-
-    private fun getReasonWhyUnableToPay(): String? {
-        return if (currentParticipant.currentAP < potionAp) "Not enough AP!" else null
+        return if (character.canUsePotion(selectedPotion.inventoryItem)) null else "It would have no effect!"
     }
 
     private fun getApCostText(): String {

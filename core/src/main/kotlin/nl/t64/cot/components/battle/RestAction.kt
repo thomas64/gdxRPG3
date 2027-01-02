@@ -19,9 +19,7 @@ class RestAction(
         """
 
     fun isAble(): Pair<Boolean, String> {
-        return if (currentParticipant.currentAP < 1) {
-            Pair(false, (message + "Not enough AP!").trimIndent())
-        } else if (character.currentHp == character.maximumHp) {
+        return if (character.currentHp == character.maximumHp) {
             Pair(false, (message + "Already at maximum HP.").trimIndent())
         } else {
             Pair(true, (message + "Do you want to rest? ($apCost AP)").trimIndent())

@@ -24,7 +24,7 @@ open class Strike(
     }
 
     override fun createPreviewMessage(): String {
-        val weapon: InventoryItem = currentWeapon ?: return createNoWeaponMessage()
+        val weapon: InventoryItem = currentWeapon!!
         return if (preferenceManager.isCombatDetailsOn) createDetailedMessage(weapon) else createShortMessage(weapon)
     }
 
