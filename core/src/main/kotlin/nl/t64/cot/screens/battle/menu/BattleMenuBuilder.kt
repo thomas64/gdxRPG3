@@ -35,6 +35,8 @@ private const val LEGEND_HORIZONTAL_PADDING: Float = 10f
 private const val LEGEND_VERTICAL_PADDING: Float = 7f
 private const val LEGEND_ENTRY_SPACING: Float = 6f
 private const val ABILITY_PREVIEW_GAP: Float = 60f
+private const val BATTLE_FIELD_TOP: Float = 194f
+private const val TURN_ORDER_BOTTOM: Float = 984f
 
 class BattleMenuBuilder(
     private val advantageImageBuilder: AdvantageImageBuilder
@@ -119,7 +121,7 @@ class BattleMenuBuilder(
     fun createAbilityPreviewPanel(previewMessage: String, targetTable: Table): AbilityPreviewPanel {
         return AbilityPreviewPanel(previewMessage).apply {
             x = (Gdx.graphics.width - width) / 2f
-            y = (targetTable.y - ABILITY_PREVIEW_GAP - height).coerceAtLeast(0f)
+            placeBelowOrOver(targetTable)
         }
     }
 
@@ -178,6 +180,12 @@ class BattleMenuBuilder(
     }
 
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    private fun AbilityPreviewPanel.placeBelowOrOver(targetTable: Table) {
+        val yBelowTarget: Float = targetTable.y - ABILITY_PREVIEW_GAP - this.height
+        val yOverTarget: Float = (BATTLE_FIELD_TOP + TURN_ORDER_BOTTOM - this.height) / 2f
+        this.y = if (yBelowTarget >= BATTLE_FIELD_TOP) yBelowTarget else yOverTarget
+    }
 
     private fun Table.placeAboveBattleField() {
         background = combined

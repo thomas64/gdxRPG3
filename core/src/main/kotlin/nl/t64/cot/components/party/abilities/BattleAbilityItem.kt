@@ -5,7 +5,6 @@ import nl.t64.cot.components.battle.*
 import nl.t64.cot.components.party.inventory.InventoryGroup
 import nl.t64.cot.components.party.inventory.InventoryItem
 import nl.t64.cot.components.party.skills.SkillItemId
-import nl.t64.cot.splitIntoLines
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
@@ -21,7 +20,6 @@ private const val CRIT_DAMAGE_MULTIPLIER = 1.5f
 
 private const val MENU_LINE_WIDTH: Int = 30
 private const val SP_FIELD_WIDTH: Int = 8
-private const val MAXIMUM_NAME_LINE_LENGTH: Int = 16
 private const val TRIM_MARGIN_PREFIX: String = "                   |"
 
 abstract class BattleAbilityItem(
@@ -271,35 +269,32 @@ abstract class BattleAbilityItem(
 
     protected fun createResourceCost(): String {
         val resource: ResourceType = abilityItem.requiredResource
-        return "1 ${resource.title} (${createOwnedText(resource)})"
+        return "1 ${resource.title} ${createOwnedText(resource)}"
     }
 
     private fun createOwnedText(resource: ResourceType): String {
-        val ownedText = "have ${gameData.inventory.getTotalOfItem(resource.id)}"
+        val ownedText = "from ${gameData.inventory.getTotalOfItem(resource.id)}"
         return if (hasEnoughResources()) ownedText else "[FIREBRICK]$ownedText[GRAY]"
     }
 
-    protected fun createEquipmentLines(title: String, item: InventoryItem): String {
-        val nameLines: String = item.name.splitIntoLines(MAXIMUM_NAME_LINE_LENGTH)
-            .joinToString(createNextLineBelow(title))
-        return "$title$nameLines ${item.getDurabilityText()}"
+    protected fun createEquipmentText(item: InventoryItem): String {
+        return "[GRAY]${item.name} ${item.getDurabilityText()}[BLACK]"
     }
 
-    private fun createNextLineBelow(title: String): String {
-        return System.lineSeparator() + TRIM_MARGIN_PREFIX + " ".repeat(title.length)
+    protected fun createAdvantageText(): String {
+        return getAdvantageOver(target.character).toTextWithIcon()
     }
 
     protected fun createNoWeaponMessage(): String {
         return """
             $name
-
             No weapon equipped.
             ${WeaponAdvantage.DISADVANTAGE.toTextWithIcon()}
         """.trimIndent()
     }
 
-    protected fun createEffectiveMessage(): String {
-        return getAdvantageOver(target.character).toTextWithIcon() + System.lineSeparator() + TRIM_MARGIN_PREFIX
+    protected fun String.withNextLine(): String {
+        return this + System.lineSeparator() + TRIM_MARGIN_PREFIX
     }
 
     protected fun getMultiplierForVisual(multiplier: Float): String {

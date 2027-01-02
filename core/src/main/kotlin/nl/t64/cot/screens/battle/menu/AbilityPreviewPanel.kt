@@ -18,7 +18,7 @@ class AbilityPreviewPanel(message: String) : Table() {
             minHeight = 0f
         }
         pad(VERTICAL_PADDING, HORIZONTAL_PADDING, VERTICAL_PADDING, HORIZONTAL_PADDING)
-        add(createLabelWithTextEffects(message.trimEnd(), Align.left))
+        add(createLabelWithTextEffects(message, Align.left))
         pack()
     }
 

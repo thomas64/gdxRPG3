@@ -24,23 +24,20 @@ class ShieldBash(
     }
 
     override fun createPreviewMessage(): String {
-        return currentShield?.let {
-            val defense: Int = it.getAttributeOfCalcAttributeId(CalcAttributeId.DEFENSE)
-            """
-                $name
-                ${WeaponAdvantage.NEUTRAL.toTextWithIcon()}
+        val shield: InventoryItem = currentShield ?: return createNoShieldMessage()
+        return """
+            $name
+            ${createEquipmentText(shield)}
+            ${createAdvantageText()}
 
-                Hit:    100 %
-                Damage: ${String.format("%3d", defense)}
-                Crit:     0 %
-
-                [GRAY]${createEquipmentLines("Shield: ", it)}[BLACK]
-            """.trimIndent().trimMargin()
-        } ?: createNoShieldMessage()
+            Hit:    100 %
+            Damage: ${String.format("%3d", getShieldDefense())}
+            Crit:     0 %
+        """.trimIndent()
     }
 
     override fun calculateExpectedHpChange(): Int {
-        return -currentShield!!.getAttributeOfCalcAttributeId(CalcAttributeId.DEFENSE)
+        return -getShieldDefense()
     }
 
     override fun isWeaponAllowed(): Boolean {
@@ -69,14 +66,16 @@ class ShieldBash(
     }
 
     override fun handleSuccess(attackData: AttackData) {
-        val damageDone: Int = currentShield!!.getAttributeOfCalcAttributeId(CalcAttributeId.DEFENSE)
-        inflictDamage(damageDone, attackData)
+        inflictDamage(getShieldDefense(), attackData)
+    }
+
+    private fun getShieldDefense(): Int {
+        return currentShield!!.getAttributeOfCalcAttributeId(CalcAttributeId.DEFENSE)
     }
 
     private fun createNoShieldMessage(): String {
         return """
             $name
-
             No shield equipped.
         """.trimIndent()
     }
